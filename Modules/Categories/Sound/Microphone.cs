@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Sound/Microphone.cs
+ * Vorx  Modules/Categories/Sound/Microphone.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,26 +24,26 @@ using Photon.Voice;
 using Photon.Voice.Unity;
 using Photon.Voice.Unity.UtilityScripts;
 using POpusCodec.Enums;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Voice;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Voice;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Windows.Speech;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Libraries.Audio.Transcription;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.Players;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Libraries.Audio.Transcription;
+using static Vorx.Modules.Classes.GunLibrary;
 using Object = UnityEngine.Object;
 
-namespace iiMenu.Modules.Categories.Sound
+namespace Vorx.Modules.Categories.Sound
 {
     public static class Microphone
     {

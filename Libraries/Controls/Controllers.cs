@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Controls/Controllers.cs
+/*
+ * Vorx  Libraries/Controls/Controllers.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +20,8 @@
  */
 
 using GorillaLocomotion;
-using iiMenu.Core;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -32,7 +32,7 @@ using UnityEngine.XR;
 using Valve.VR;
 using CommonUsages = UnityEngine.XR.CommonUsages;
 
-namespace iiMenu.Libraries.Controls
+namespace Vorx.Libraries.Controls
 {
     public static class Controllers
     {

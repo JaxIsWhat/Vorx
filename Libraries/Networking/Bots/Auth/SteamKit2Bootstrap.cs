@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/Bots/Auth/SteamKit2Bootstrap.cs
+ * Vorx  Libraries/Networking/Bots/Auth/SteamKit2Bootstrap.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,10 +20,10 @@
  */
 
 using System;
-using iiMenu.Libraries.Core;
-using Logs = iiMenu.Core.Logs;
+using Vorx.Libraries.Core;
+using Logs = Vorx.Core.Logs;
 
-namespace iiMenu.Libraries.Networking.Bots.Auth
+namespace Vorx.Libraries.Networking.Bots.Auth
 {
     /// <summary>
     /// Fetches SteamKit2 through NugetLoader on first use and hands the loaded

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Rigs/HandTaps.cs
+ * Vorx  Patches/Rigs/HandTaps.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ using HarmonyLib;
 using System;
 using UnityEngine;
 
-namespace iiMenu.Patches.Rigs
+namespace Vorx.Patches.Rigs
 {
     [HarmonyPatch(typeof(VRRigSerializer), nameof(VRRigSerializer.OnHandTapRPCShared))]
     public class HandTaps

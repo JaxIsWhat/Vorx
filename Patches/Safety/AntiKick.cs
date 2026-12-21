@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Safety/AntiKick.cs
+/*
+ * Vorx  Patches/Safety/AntiKick.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,10 +21,10 @@
 
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Extensions;
+using Vorx.Extensions;
 using System.Linq;
 
-namespace iiMenu.Patches.Safety
+namespace Vorx.Patches.Safety
 {
     [HarmonyPatch(typeof(PhotonNetwork), nameof(PhotonNetwork.OnEvent))]
     public class AntiKick

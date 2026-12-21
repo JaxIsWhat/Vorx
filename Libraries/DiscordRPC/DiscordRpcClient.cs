@@ -1,13 +1,13 @@
-using iiMenu.Libraries.DiscordRPC.Entities;
-using iiMenu.Libraries.DiscordRPC.Exceptions;
-using iiMenu.Libraries.DiscordRPC.IO;
-using iiMenu.Libraries.DiscordRPC.Logging;
-using iiMenu.Libraries.DiscordRPC.Message;
-using iiMenu.Libraries.DiscordRPC.RPC;
-using iiMenu.Libraries.DiscordRPC.RPC.Commands;
+using Vorx.Libraries.DiscordRPC.Entities;
+using Vorx.Libraries.DiscordRPC.Exceptions;
+using Vorx.Libraries.DiscordRPC.IO;
+using Vorx.Libraries.DiscordRPC.Logging;
+using Vorx.Libraries.DiscordRPC.Message;
+using Vorx.Libraries.DiscordRPC.RPC;
+using Vorx.Libraries.DiscordRPC.RPC.Commands;
 using System;
 
-namespace iiMenu.Libraries.DiscordRPC
+namespace Vorx.Libraries.DiscordRPC
 {
     public sealed class DiscordRpcClient : IDisposable
     {

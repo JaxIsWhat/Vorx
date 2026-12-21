@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Netcode/RoomConnection.cs
+ * Vorx  Patches/Netcode/RoomConnection.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using HarmonyLib;
-using iiMenu.Modules;
+using Vorx.Modules;
 
-namespace iiMenu.Patches.Netcode
+namespace Vorx.Patches.Netcode
 {
     public class RoomConnection
     {
@@ -32,7 +32,7 @@ namespace iiMenu.Patches.Netcode
             public static bool Prefix(string roomName, RoomConfig opts, int regionIndex = -1)
             {
                 if (Manager.GetIndex("Anti Link").enabled)
-                    iiMenu.Modules.Categories.Safety.ApplyAntiLink();
+                    Vorx.Modules.Categories.Safety.ApplyAntiLink();
 
                 if (Manager.GetIndex("Unlock Fan Club Subscription").enabled)
                 {

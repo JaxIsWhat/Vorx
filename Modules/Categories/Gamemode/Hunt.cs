@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Gamemode/Hunt.cs
+ * Vorx  Modules/Categories/Gamemode/Hunt.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,18 +21,18 @@
 
 using GorillaExtensions;
 using GorillaGameModes;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.Players;
+using static Vorx.Extensions.Players;
 using Object = UnityEngine.Object;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules.Categories.Gamemode
+namespace Vorx.Modules.Categories.Gamemode
 {
     public static class Hunt
     {
@@ -125,7 +125,7 @@ namespace iiMenu.Modules.Categories.Gamemode
             foreach (var pair in relevant)
             {
                 if (!huntTags.TryGetValue(pair.Key, out GameObject nameTag))
-                    huntTags.Add(pair.Key, nameTag = Visual.CreateNameTag("iiMenu_HuntTag"));
+                    huntTags.Add(pair.Key, nameTag = Visual.CreateNameTag("Vorx_HuntTag"));
 
                 TextMeshPro tmp = nameTag.GetOrAddComponent<TextMeshPro>();
                 tmp.SafeSetText(pair.Value);

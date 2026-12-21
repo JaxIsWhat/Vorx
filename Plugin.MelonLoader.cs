@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Plugin.MelonLoader.cs
+ * Vorx  Plugin.MelonLoader.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 using MelonLoader;
-using iiMenu.Core;
+using Vorx.Core;
 
-[assembly: MelonInfo(typeof(iiMenu.PluginMelonLoader), iiMenu.PluginInfo.Name, iiMenu.PluginInfo.Version, "Goldentrophy Software")]
+[assembly: MelonInfo(typeof(Vorx.PluginMelonLoader), Vorx.PluginInfo.Name, Vorx.PluginInfo.Version, "Vorx")]
 [assembly: MelonOptionalDependencies("BepInEx")]
-namespace iiMenu
+namespace Vorx
 {
     public class PluginMelonLoader : MelonMod
     {

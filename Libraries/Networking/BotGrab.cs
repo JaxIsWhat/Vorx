@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/BotGrab.cs
+ * Vorx  Libraries/Networking/BotGrab.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using UnityEngine;
-using iiMenu.Core;
+using Vorx.Core;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     /// <summary>
     /// Pick up and throw bot physics, integrated on the main client.

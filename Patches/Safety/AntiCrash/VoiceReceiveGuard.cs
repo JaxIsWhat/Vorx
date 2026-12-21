@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using Photon.Voice;
 
-namespace iiMenu.Patches.Safety.AntiCrash
+namespace Vorx.Patches.Safety.AntiCrash
 {
     [HarmonyPatch(typeof(PhotonTransportProtocol), nameof(PhotonTransportProtocol.onVoiceEvent))]
     internal static class VoiceEnvelopeGuard

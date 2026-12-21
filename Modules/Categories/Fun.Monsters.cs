@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Fun.Monsters.cs
+ * Vorx  Modules/Categories/Fun.Monsters.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,20 +21,20 @@
 
 using GorillaTag;
 using GorillaTagScripts;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Modules.Classes.GunLibrary;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static partial class Fun
     {

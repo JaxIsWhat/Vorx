@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Backend/Preferences.cs
+ * Vorx  Backend/Preferences.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,18 +33,18 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using Valve.Newtonsoft.Json;
-using static iiMenu.Core.Security;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Modules.Manager;
-using Soundboard = iiMenu.Modules.Categories.Sound.Soundboard;
+using static Vorx.Core.Security;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Modules.Manager;
+using Soundboard = Vorx.Modules.Categories.Sound.Soundboard;
 
-namespace iiMenu.Backend
+namespace Vorx.Backend
 {
     public static class Preferences
     {
-        private const string FileName = "iiMenu_Preferences.json";
-        private const string LegacyFileName = "iiMenu_Preferences.txt";
+        private const string FileName = "Vorx_Preferences.json";
+        private const string LegacyFileName = "Vorx_Preferences.txt";
         internal static bool DisableAutoSave = false;
 
         private const int MinWriteIntervalMs = 250;
@@ -722,7 +722,7 @@ namespace iiMenu.Backend
         [RunOnLaunch(LaunchPriority.DonationState)]
         public static void LoadDonationState()
         {
-            acceptedDonations = Bootstrapper.FirstLaunch || File.Exists($"{PluginInfo.BaseDirectory}/iiMenu_HideDonationButton.txt");
+            acceptedDonations = Bootstrapper.FirstLaunch || File.Exists($"{PluginInfo.BaseDirectory}/Vorx_HideDonationButton.txt");
         }
     }
 }

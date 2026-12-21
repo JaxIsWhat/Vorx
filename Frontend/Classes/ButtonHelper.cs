@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/Classes/ButtonHelper.cs
+/*
+ * Vorx  Frontend/Classes/ButtonHelper.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,12 +19,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Backend;
-using iiMenu.Modules;
+using Vorx.Backend;
+using Vorx.Modules;
 using System;
 using UnityEngine;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public static class ButtonHelper
     {
@@ -75,14 +75,14 @@ namespace iiMenu.Frontend.Classes
                 var names = getNames();
                 if (names == null || names.Length == 0)
                 {
-                    button.displayName = $"{label} {iiMenu.Extensions.Strings.Bracket("green", "Loading..")}";
+                    button.displayName = $"{label} {Vorx.Extensions.Strings.Bracket("green", "Loading..")}";
                     return;
                 }
 
                 int v = CurrentIndex(names);
                 button.value = names[v];
 
-                button.displayName = $"{label} {iiMenu.Extensions.Strings.Bracket("green", names[v])}";
+                button.displayName = $"{label} {Vorx.Extensions.Strings.Bracket("green", names[v])}";
             }
 
             button.onValueChanged = () =>
@@ -174,7 +174,7 @@ namespace iiMenu.Frontend.Classes
                 button.value = v;
 
                 if (display != null)
-                    button.displayName = $"{label} {iiMenu.Extensions.Strings.Bracket("green", display(v))}";
+                    button.displayName = $"{label} {Vorx.Extensions.Strings.Bracket("green", display(v))}";
             }
 
             button.onValueChanged = () =>

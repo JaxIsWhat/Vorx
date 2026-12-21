@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/SIGadgetPatches.cs
+ * Vorx  Patches/SIGadgetPatches.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ using HarmonyLib;
 using GorillaGameModes;
 using System.Collections.Generic;
 
-namespace iiMenu.Patches
+namespace Vorx.Patches
 {
     /// <summary>
     /// Gadget stat modifiers for super infection gadgets. Each toggle is driven by
@@ -42,7 +42,7 @@ namespace iiMenu.Patches
         {
             private static void Postfix(SIGadgetWristJet __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
 
                 if (thrusterOgVertical == 0f)
@@ -75,7 +75,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetDashYoyo __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (noYoyoCooldown)
                 {
@@ -106,7 +106,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetStilt __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (!stiltOriginals.TryGetValue(__instance, out float[] og))
                 {
@@ -152,7 +152,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetChargeBlaster __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() == GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() == GameModeType.SuperInfect)
                     __instance.fireCooldown = noBlasterCooldown ? 0.0001f : 0.2f;
             }
         }
@@ -163,7 +163,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetCooldownBlaster __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() == GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() == GameModeType.SuperInfect)
                     __instance.fireCooldown = noBlasterCooldown ? 0.0001f : 0.5f;
             }
         }
@@ -197,7 +197,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetLaserZipline __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (!ziplineOriginals.TryGetValue(__instance, out object[] og))
                 {
@@ -236,7 +236,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetAirGrab __instance)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (!airGrabOriginals.TryGetValue(__instance, out object[] og))
                 {
@@ -275,7 +275,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetAirJuke __instance)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (!airJukeOriginals.TryGetValue(__instance, out object[] og))
                 {
@@ -327,7 +327,7 @@ namespace iiMenu.Patches
             // Credits to Malachi_New <@1276116949893517363>
             private static void Postfix(SIGadgetTentacleArm __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (!tentacleOriginals.TryGetValue(__instance, out float ogSpeed))
                 {
@@ -357,7 +357,7 @@ namespace iiMenu.Patches
         {
             private static void Postfix(SIGadgetPlatformDeployer __instance, float dt)
             {
-                if (iiMenu.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
+                if (Vorx.Core.ManagerRegistry.GorillaGameManager.GameType() != GameModeType.SuperInfect)
                     return;
                 if (!platformOriginals.TryGetValue(__instance, out int ogUses))
                 {

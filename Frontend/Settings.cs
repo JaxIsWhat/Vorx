@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/Settings.cs
+/*
+ * Vorx  Frontend/Settings.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,11 +19,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -31,10 +31,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Video;
-using static iiMenu.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Resources.Fonts;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
     public static class Settings
     {
@@ -107,8 +107,8 @@ namespace iiMenu.Frontend
         public static bool doubleMenu;
         // Double Menu only makes sense for the flat layout, so circle, diamond and the retro themes keep it off
         public static bool DoubleMenuActive => doubleMenu && !longMenu &&
-            iiMenu.Frontend.Classes.MenuRetroTheme.Active == iiMenu.Frontend.Classes.RetroStyle.None &&
-            !iiMenu.Frontend.Classes.MenuCircleLayout.Active;
+            Vorx.Frontend.Classes.MenuRetroTheme.Active == Vorx.Frontend.Classes.RetroStyle.None &&
+            !Vorx.Frontend.Classes.MenuCircleLayout.Active;
         // Half the width of one column when Double Menu splits the menu into two side-by-side pages
         public static float DoubleMenuColumnY => DoubleMenuActive ? (thinMenu ? 0.5f : 0.75f) * templateMenuWidth : 0f;
         // Buttons shown per page, doubled when two pages sit side by side
@@ -131,7 +131,7 @@ namespace iiMenu.Frontend
         public static int particleDotSize = 7;
         public static int particleLineSize = 2;
         // null means the outline follows the theme colors.
-        public static iiMenu.Frontend.Colors.ExtGradient outlineMenuGradient;
+        public static Vorx.Frontend.Colors.ExtGradient outlineMenuGradient;
         public static bool outlineText;
         public static UnityEngine.Color outlineColor = UnityEngine.Color.black;
         public static bool underlineText;
@@ -217,7 +217,7 @@ namespace iiMenu.Frontend
         public const int QuirkHeart = 1, QuirkSearchBar = 2, QuirkSideDisconnect = 4, QuirkSideIcons = 8, QuirkLeave = 16, QuirkSideHome = 32, QuirkIconRow = 64, QuirkBlueDisconnect = 128, QuirkGradientBrackets = 256, QuirkSearchTop = 512, QuirkCenterDisconnect = 1024, QuirkJokerTabs = 2048, QuirkBottomHome = 4096, QuirkTitleFade = 8192, QuirkDisconnectRow2 = 16384, QuirkLeftRows = 32768, QuirkNarrowDisconnect = 65536, QuirkQuickUI = 131072;
         public static string templateSubtitle;
         public static UnityEngine.GradientColorKey[] templateTitleGradient;
-        public static iiMenu.Frontend.Colors.ExtGradient templatePageColor;
+        public static Vorx.Frontend.Colors.ExtGradient templatePageColor;
         public static GradientColorKey[] templateBracketGradient;
         public static string templateFooter;
         public static string templateBackdrop, templateOrnament, templateBackdropTexture, templateBackdropInnerTexture;
@@ -227,12 +227,12 @@ namespace iiMenu.Frontend
         public static Vector2? templateSearchPos, templateSettingsIconPos;
         public static Color32? templateOrnamentColor;
         public static Color32? templateBackdropInner;
-        public static iiMenu.Frontend.Colors.ExtGradient templateDisconnectColor, templateReturnColor, templateOutlineBackground, templateOutlineButtons;
+        public static Vorx.Frontend.Colors.ExtGradient templateDisconnectColor, templateReturnColor, templateOutlineBackground, templateOutlineButtons;
         public static TMPro.TextMeshPro templateTitle;
         public static string templateTitleBase, templateTitleToken;
         public static float templateButtonWidth = 1f, templateButtonHeight = 1f;
         public static string templateResolvedName;
-        public static iiMenu.Frontend.Colors.ExtGradient templateButtonColor;
+        public static Vorx.Frontend.Colors.ExtGradient templateButtonColor;
 
         public static int _pageSize = 8;
         public static int PageSize
@@ -332,9 +332,9 @@ namespace iiMenu.Frontend
         public static string customMenuName = "Your Text Here";
         public static readonly string menuName =
 #if LEGAL
-            "<b>ii's Stupid Menu²</b> Legal";
+            "<b>Vorx</b> Legal";
 #else
-            "<b>ii's Stupid Menu²</b>";
+            "<b>Vorx</b>";
 #endif
 
         public static int? fullModAmount;

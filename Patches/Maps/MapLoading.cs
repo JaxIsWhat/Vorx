@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Maps/MapLoading.cs
+ * Vorx  Patches/Maps/MapLoading.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,9 +22,9 @@
 using GorillaTagScripts.VirtualStumpCustomMaps;
 using HarmonyLib;
 using Modio.Mods;
-using iiMenu.Modules.Categories.CustomMaps;
+using Vorx.Modules.Categories.CustomMaps;
 
-namespace iiMenu.Patches.Maps
+namespace Vorx.Patches.Maps
 {
     [HarmonyPatch(typeof(CustomMapManager), nameof(CustomMapManager.LoadMap))]
     public class MapLoading

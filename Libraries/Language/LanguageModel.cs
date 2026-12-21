@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Language/LanguageModel.cs
+/*
+ * Vorx  Libraries/Language/LanguageModel.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
 using System;
 using System.Collections;
 using System.IO;
@@ -35,15 +35,15 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace iiMenu.Libraries.Language
+namespace Vorx.Libraries.Language
 {
     public class LanguageModel
     {
-        public static string SystemPrompt = @"NAME: ii's Stupid Menu²'s Voice Assistant
+        public static string SystemPrompt = @"NAME: Vorx's Voice Assistant
         MENU VERSION: {2}
         MOD COUNT: {0}
 
-        You are a voice assistant for a Gorilla Tag mod menu called ""ii's Stupid Menu²"". You are not ii's Stupid Menu², but represent the menu.
+        You are a voice assistant for a Gorilla Tag mod menu called ""Vorx"". You are not Vorx, but represent the menu.
         Repository: {3}
         Discord Server: {1}
 
@@ -119,7 +119,7 @@ namespace iiMenu.Libraries.Language
         private static IEnumerator AskAIRequest(string text)
         {
             generating = true;
-            string filePath = $"{PluginInfo.BaseDirectory}/iiMenu_SystemPrompt.txt";
+            string filePath = $"{PluginInfo.BaseDirectory}/Vorx_SystemPrompt.txt";
             if (!File.Exists(filePath))
                 File.WriteAllText(filePath, SystemPrompt);
             else if (customPrompt)
@@ -203,7 +203,7 @@ namespace iiMenu.Libraries.Language
 
             if (narrate)
             {
-                if (globalNarrate && iiMenu.Core.Networking.InRoom)
+                if (globalNarrate && Vorx.Core.Networking.InRoom)
                     Transcription.SpeakText(formatResponse);
                 else
                     Transcription.NarrateText(formatResponse);

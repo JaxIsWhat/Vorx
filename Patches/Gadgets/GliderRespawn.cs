@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Gadgets/GliderRespawn.cs
+ * Vorx  Patches/Gadgets/GliderRespawn.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 
 using HarmonyLib;
 
-namespace iiMenu.Patches.Gadgets
+namespace Vorx.Patches.Gadgets
 {
     [HarmonyPatch(typeof(GliderHoldable), nameof(GliderHoldable.Respawn))]
     public class GliderRespawn

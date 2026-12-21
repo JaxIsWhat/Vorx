@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Building/PieceCreation.cs
+ * Vorx  Patches/Building/PieceCreation.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,9 +21,9 @@
 
 using GorillaTagScripts;
 using HarmonyLib;
-using iiMenu.Libraries.Entities;
+using Vorx.Libraries.Entities;
 
-namespace iiMenu.Patches.Building
+namespace Vorx.Patches.Building
 {
     [HarmonyPatch(typeof(BuilderTableNetworking), nameof(BuilderTableNetworking.PieceCreatedByShelfRPC))]
     public class PieceCreation

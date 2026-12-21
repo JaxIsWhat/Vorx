@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Safety/AntiGhost/DestroyPlayerEvent.cs
+/*
+ * Vorx  Patches/Safety/AntiGhost/DestroyPlayerEvent.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,11 +23,11 @@ using ExitGames.Client.Photon;
 using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using static iiMenu.Patches.PatchHandler;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using static Vorx.Patches.PatchHandler;
 
-namespace iiMenu.Patches.Safety.AntiGhost
+namespace Vorx.Patches.Safety.AntiGhost
 {
     [SecurityPatch]
     [HarmonyPatch(typeof(PhotonNetwork), nameof(PhotonNetwork.OnEvent), typeof(EventData))]

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Holdables/Balls.cs
+ * Vorx  Libraries/Holdables/Balls.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,16 +19,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.LocalPlayer;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.LocalPlayer;
 
-namespace iiMenu.Libraries.Holdables
+namespace Vorx.Libraries.Holdables
 {
     public static class Balls
     {
@@ -121,7 +121,7 @@ namespace iiMenu.Libraries.Holdables
 
         private static GameObject GetBeachBall()
         {
-            if (!iiMenu.Core.Networking.IsMasterClient)
+            if (!Vorx.Core.Networking.IsMasterClient)
             {
                 BeachBallError("You need to be the master client of the room to move the beach ball.");
                 return null;

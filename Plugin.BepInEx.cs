@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Plugin.BepInEx.cs
+ * Vorx  Plugin.BepInEx.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,10 +20,10 @@
  */
 
 using BepInEx;
-using iiMenu.Core;
+using Vorx.Core;
 using System.ComponentModel;
 
-namespace iiMenu
+namespace Vorx
 {
     [Description(PluginInfo.Description)]
     [BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]

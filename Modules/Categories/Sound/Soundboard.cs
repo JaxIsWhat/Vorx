@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Sound/Soundboard.cs
+ * Vorx  Modules/Categories/Sound/Soundboard.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,13 +20,13 @@
  */
 
 using Photon.Voice.Unity;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Patches.Voice;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Patches.Voice;
 using System;
 using System.Collections.Generic;
 using System.Collections;
@@ -38,18 +38,18 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
 using Valve.Newtonsoft.Json.Linq;
-using static iiMenu.Core.Security;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Core.Files;
+using static Vorx.Core.Security;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Core.Files;
 using Process = System.Diagnostics.Process;
 using ProcessStartInfo = System.Diagnostics.ProcessStartInfo;
 
-namespace iiMenu.Modules.Categories.Sound
+namespace Vorx.Modules.Categories.Sound
 {
     public static class Soundboard
     {

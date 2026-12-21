@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Holdables/Flowers.cs
+ * Vorx  Libraries/Holdables/Flowers.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,18 +19,18 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
+using Vorx.Core;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Modules.Categories.Fun;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Modules.Categories.Fun;
 
-namespace iiMenu.Libraries.Holdables
+namespace Vorx.Libraries.Holdables
 {
     public static class Flowers
     {
@@ -46,7 +46,7 @@ namespace iiMenu.Libraries.Holdables
             if (flower == null)
                 return null;
 
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 return flower;
 
             RequestableOwnershipGuard guard = flower.worldShareableInstance.guard;
@@ -105,7 +105,7 @@ namespace iiMenu.Libraries.Holdables
             if (flowerObject == null)
                 return;
 
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
             {
                 Ownership.blacklistedGuards.Clear();
                 return;

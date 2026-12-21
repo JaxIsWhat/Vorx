@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/Core.cs
+/*
+ * Vorx  Frontend/Core.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,22 +22,22 @@
 using GorillaExtensions;
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
-using iiMenu.Modules.Classes;
-using MenuCircleLayout = iiMenu.Frontend.Classes.MenuCircleLayout;
-using MenuRetroTheme = iiMenu.Frontend.Classes.MenuRetroTheme;
-using RetroStyle = iiMenu.Frontend.Classes.RetroStyle;
-using iiMenu.Patches.Voice;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
+using Vorx.Modules.Classes;
+using MenuCircleLayout = Vorx.Frontend.Classes.MenuCircleLayout;
+using MenuRetroTheme = Vorx.Frontend.Classes.MenuRetroTheme;
+using RetroStyle = Vorx.Frontend.Classes.RetroStyle;
+using Vorx.Patches.Voice;
 using System;
 using System.Runtime.CompilerServices;
 using System.Collections;
@@ -48,25 +48,25 @@ using UnityEngine;
 using UnityEngine.TextCore;
 using UnityEngine.UI;
 using UnityEngine.XR;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Overpowered;
-using static iiMenu.Modules.Classes.GunLibrary;
-using static iiMenu.Modules.Manager;
-using Audio = iiMenu.Modules.Categories.Sound.Audio;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Random;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Overpowered;
+using static Vorx.Modules.Classes.GunLibrary;
+using static Vorx.Modules.Manager;
+using Audio = Vorx.Modules.Categories.Sound.Audio;
 using Random = UnityEngine.Random;
-using Soundboard = iiMenu.Modules.Categories.Sound.Soundboard;
+using Soundboard = Vorx.Modules.Categories.Sound.Soundboard;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
     public class Core : MonoBehaviour
     {
@@ -254,7 +254,7 @@ namespace iiMenu.Frontend
 
                 if (animatedTitle && title != null)
                 {
-                    string targetString = doCustomName ? NoRichtextTags(FormatMenuName(customMenuName)) : templateResolvedName ?? "ii's Stupid Menu";
+                    string targetString = doCustomName ? NoRichtextTags(FormatMenuName(customMenuName)) : templateResolvedName ?? "Vorx";
                     int length = (int)Mathf.PingPong(Time.time / 0.25f, targetString.Length + 1);
                     title.text = length > 0 ? targetString[..length] : "";
                 }
@@ -865,7 +865,7 @@ namespace iiMenu.Frontend
             {
                 if (buttonSpriteSheet != null) return buttonSpriteSheet;
                 buttonSpriteSheet = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
-                buttonSpriteSheet.name = "iiMenu_SpriteSheet";
+                buttonSpriteSheet.name = "Vorx_SpriteSheet";
 
                 var textureList = new List<Texture2D>();
                 var spriteDataList = new List<(string name, int index)>();
@@ -1206,7 +1206,7 @@ result = result.Where(b => b.legal || b.label);
                 if (!System.IO.File.Exists(path))
                 {
                     System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
-                    using var stream = typeof(Core).Assembly.GetManifestResourceStream("iiMenu.Resources.Server.Audio.Mods.Fun.Soundboard.Sounds.carol.ogg");
+                    using var stream = typeof(Core).Assembly.GetManifestResourceStream("Vorx.Resources.Server.Audio.Mods.Fun.Soundboard.Sounds.carol.ogg");
                     using var file = System.IO.File.Create(path);
                     stream.CopyTo(file);
                 }
@@ -1567,10 +1567,10 @@ result = result.Where(b => b.legal || b.label);
             if (backdropCache.TryGetValue(cacheKey, out Mesh cached))
                 return cached;
 
-            Mesh source = iiMenu.Libraries.Core.Assets.LoadAsset<Mesh>(name);
+            Mesh source = Vorx.Libraries.Core.Assets.LoadAsset<Mesh>(name);
             if (source == null)
             {
-                GameObject model = iiMenu.Libraries.Core.Assets.LoadAsset<GameObject>(name);
+                GameObject model = Vorx.Libraries.Core.Assets.LoadAsset<GameObject>(name);
                 MeshFilter filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
                 source = filter != null ? filter.sharedMesh : null;
             }
@@ -1898,7 +1898,7 @@ result = result.Where(b => b.legal || b.label);
 
             // A fully transparent theme has nothing to fade between. Drawing the lerp would show the button as an opaque
             // (white) block until the click ends, so hand it straight to the normal colors, which keep it hidden.
-            iiMenu.Frontend.Classes.ButtonCollider owner = render != null ? render.GetComponent<iiMenu.Frontend.Classes.ButtonCollider>() : null;
+            Vorx.Frontend.Classes.ButtonCollider owner = render != null ? render.GetComponent<Vorx.Frontend.Classes.ButtonCollider>() : null;
             ExtGradient restoreColors = owner != null ? owner.templateColors : null;
             ExtGradient toColors = restoreColors ?? buttonColors[to];
 
@@ -2064,7 +2064,7 @@ result = result.Where(b => b.legal || b.label);
             AddRef(backgroundColor); AddRef(menuBackgroundColor); AddRef(outlineMenuGradient);
             AddRef(buttonColors[0]); AddRef(buttonColors[1]);
             for (int i = 0; i < textColors.Length; i++) AddRef(textColors[i]);
-            AddRef(customMenuBackgroundImage); AddRef(customWatermark); AddRef(iiMenu.Frontend.Resources.Fonts.activeFont);
+            AddRef(customMenuBackgroundImage); AddRef(customWatermark); AddRef(Vorx.Frontend.Resources.Fonts.activeFont);
 
             Add(themeType); Add(arrowType); Add(menuShape); Add(seasonalThemeIndex); Add(pageButtonType); Add(characterDistance); Add(pcBackgroundIndex);
             Add(menuThickness.GetHashCode()); Add(roundingAmount.GetHashCode()); Add(menuAlpha.GetHashCode()); Add(menuScale.GetHashCode());
@@ -2107,8 +2107,8 @@ result = result.Where(b => b.legal || b.label);
                 if (MenuSignature() != builtSignature) return false;
 
                 // Check everything first so a refusal never leaves the menu half updated
-                var buttons = new List<iiMenu.Frontend.Classes.ButtonCollider>();
-                foreach (iiMenu.Frontend.Classes.ButtonCollider collider in menuLayout.GetComponentsInChildren<iiMenu.Frontend.Classes.ButtonCollider>(true))
+                var buttons = new List<Vorx.Frontend.Classes.ButtonCollider>();
+                foreach (Vorx.Frontend.Classes.ButtonCollider collider in menuLayout.GetComponentsInChildren<Vorx.Frontend.Classes.ButtonCollider>(true))
                 {
                     if (!collider.tracked) continue;
 
@@ -2121,7 +2121,7 @@ result = result.Where(b => b.legal || b.label);
 
                 if (buttons.Count == 0) return false;
 
-                foreach (iiMenu.Frontend.Classes.ButtonCollider collider in buttons)
+                foreach (Vorx.Frontend.Classes.ButtonCollider collider in buttons)
                 {
                     Module module = Manager.GetIndex(collider.relatedText);
                     Renderer render = collider.GetComponent<Renderer>();

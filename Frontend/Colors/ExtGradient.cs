@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/Colors/ExtGradient.cs
+ * Vorx  Frontend/Colors/ExtGradient.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,15 +19,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
+using Vorx.Core;
+using Vorx.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.Random;
+using static Vorx.Extensions.Random;
 
-namespace iiMenu.Frontend.Colors
+namespace Vorx.Frontend.Colors
 {
     public class ExtGradient
     {

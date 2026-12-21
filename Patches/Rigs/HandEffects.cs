@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Rigs/HandEffects.cs
+ * Vorx  Patches/Rigs/HandEffects.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,11 +21,11 @@
 
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Core;
+using Vorx.Core;
 using UnityEngine;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Patches.Rigs
+namespace Vorx.Patches.Rigs
 {
     [HarmonyPatch(typeof(VRRig), nameof(VRRig.SetHandEffectData))]
     public class HandEffects

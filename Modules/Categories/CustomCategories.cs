@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/CustomCategories.cs
+ * Vorx  Modules/Categories/CustomCategories.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,16 +19,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Backend;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
+using Vorx.Backend;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
 using System.Collections.Generic;
 using System.Linq;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class CustomCategories
     {

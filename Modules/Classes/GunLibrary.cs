@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Classes/GunLibrary.cs
+/*
+ * Vorx  Modules/Classes/GunLibrary.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,20 +19,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend;
-using iiMenu.Frontend.Classes;
-using iiMenu.Libraries.Controls;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend;
+using Vorx.Frontend.Classes;
+using Vorx.Libraries.Controls;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Classes
+namespace Vorx.Modules.Classes
 {
     public static class GunLibrary
     {
@@ -82,7 +82,7 @@ namespace iiMenu.Modules.Classes
                 return;
 
             lastGunWarning = list;
-            iiMenu.Libraries.Interface.Notifications.SendFormat("yellow", "WARNING", $"You have {gunModsThisFrame.Count} gun mods enabled: {list}. These mods may collide.");
+            Vorx.Libraries.Interface.Notifications.SendFormat("yellow", "WARNING", $"You have {gunModsThisFrame.Count} gun mods enabled: {list}. These mods may collide.");
         }
 
         public static void Aim(Action<(RaycastHit Ray, GameObject NewPointer)> action, GunSettings settings = null)
@@ -284,7 +284,7 @@ namespace iiMenu.Modules.Classes
             if (disableGunLine) return (Ray, GunPointer);
             if (GunLine == null)
             {
-                GameObject line = new GameObject("iiMenu_GunLine");
+                GameObject line = new GameObject("Vorx_GunLine");
                 GunLine = line.AddComponent<LineRenderer>();
             }
 

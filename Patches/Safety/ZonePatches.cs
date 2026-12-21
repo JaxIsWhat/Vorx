@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/ZonePatches.cs
+ * Vorx  Patches/Safety/ZonePatches.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,10 +22,10 @@
 using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Extensions;
+using Vorx.Extensions;
 using System.Linq;
 
-namespace iiMenu.Patches.Safety
+namespace Vorx.Patches.Safety
 {
     /// <summary>
     /// App Quit On Enter. Hooks the zone state send: when zone sync is sent to a

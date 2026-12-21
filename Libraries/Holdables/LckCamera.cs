@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Holdables/LckCamera.cs
+/*
+ * Vorx  Libraries/Holdables/LckCamera.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,24 +21,24 @@
 
 using GorillaExtensions;
 using GorillaLocomotion.Climbing;
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Modules.Categories.Fun;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Manager = iiMenu.Modules.Manager;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Modules.Categories.Fun;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
+using Manager = Vorx.Modules.Manager;
 using Object = UnityEngine.Object;
 
-namespace iiMenu.Libraries.Holdables
+namespace Vorx.Libraries.Holdables
 {
     public static class LckCamera
     {
@@ -53,7 +53,7 @@ namespace iiMenu.Libraries.Holdables
             LckSocialCameraManager manager = ManagerRegistry.LckSocialCameraManager;
             LckSocialCamera camera = manager == null ? null : tablet ? manager._networkedTablet : manager._networkedCococam;
 
-            if (camera == null && !iiMenu.Core.Networking.InRoom)
+            if (camera == null && !Vorx.Core.Networking.InRoom)
             {
                 CameraError("Join a room first, your social camera only exists online.");
                 return null;
@@ -103,7 +103,7 @@ namespace iiMenu.Libraries.Holdables
             ball.SetActive(active);
 
             if (active && mockCoroutine == null)
-                mockCoroutine = iiMenu.Libraries.Core.Coroutines.instance.StartCoroutine(HideMocks());
+                mockCoroutine = Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(HideMocks());
         }
 
         private static IEnumerator HideMocks()
@@ -163,7 +163,7 @@ namespace iiMenu.Libraries.Holdables
                 LckSocialCamera camera = GetSocialCamera(!cameraSpamType);
                 if (camera == null) return;
 
-                GameObject cameraSpamObject = new GameObject("iiMenu_CameraSpamObject");
+                GameObject cameraSpamObject = new GameObject("Vorx_CameraSpamObject");
                 cameraSpamObject.transform.localScale = Vector3.one * 0.2f;
                 cameraSpamObject.layer = References.PhysicsLayer;
 
@@ -246,7 +246,7 @@ namespace iiMenu.Libraries.Holdables
                 {
                     grabbingCamera = false;
 
-                    GameObject bugSpamObject = new GameObject("iiMenu_BugSpamObject");
+                    GameObject bugSpamObject = new GameObject("Vorx_BugSpamObject");
                     bugSpamObject.transform.localScale = Vector3.one * 0.2f;
                     bugSpamObject.layer = References.PhysicsLayer;
 

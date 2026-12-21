@@ -1,6 +1,6 @@
-﻿using iiMenu.Libraries.DiscordRPC.Message;
+using Vorx.Libraries.DiscordRPC.Message;
 
-namespace iiMenu.Libraries.DiscordRPC
+namespace Vorx.Libraries.DiscordRPC
 {
     public delegate void OnReadyEvent(object sender, ReadyMessage args);
 

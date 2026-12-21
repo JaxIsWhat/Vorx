@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Networking/Friends.cs
+/*
+ * Vorx  Libraries/Networking/Friends.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,13 +23,13 @@ using ExitGames.Client.Photon;
 using GorillaExtensions;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules.Categories;
-using iiMenu.Modules.Classes;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Modules.Categories;
+using Vorx.Modules.Classes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -46,22 +46,22 @@ using UnityEngine.Networking;
 using UnityEngine.Rendering;
 using Valve.Newtonsoft.Json;
 using Valve.Newtonsoft.Json.Linq;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using Console = iiMenu.Backend.Console;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.Players;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using Console = Vorx.Backend.Console;
 using JoinType = GorillaNetworking.JoinType;
-using Manager = iiMenu.Modules.Manager;
-using Module = iiMenu.Modules.Module;
-using Settings = iiMenu.Modules.Categories.Settings;
+using Manager = Vorx.Modules.Manager;
+using Module = Vorx.Modules.Module;
+using Settings = Vorx.Modules.Categories.Settings;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     [AddOnStart(AttachTo = typeof(ServerData))]
     public class Friends : MonoBehaviour
@@ -461,7 +461,7 @@ namespace iiMenu.Libraries.Networking
 
                     // A Console admin receives rigs and platforms from anyone, as if they were a friend. Nothing else.
                     bool adminView = command == "rig" || command == "platformSpawn" || command == "platformDespawn";
-                    if (!IsPlayerFriend(sender) && !(adminView && iiMenu.Backend.Console.IsAdmin)) return;
+                    if (!IsPlayerFriend(sender) && !(adminView && Vorx.Backend.Console.IsAdmin)) return;
 
                     VRRig senderRig = GetVRRigFromPlayer(sender);
                     if (senderRig == null) return;

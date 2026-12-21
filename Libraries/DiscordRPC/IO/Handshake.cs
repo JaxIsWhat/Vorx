@@ -1,6 +1,6 @@
-﻿using Valve.Newtonsoft.Json;
+using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.IO
+namespace Vorx.Libraries.DiscordRPC.IO
 {
     internal class Handshake
     {

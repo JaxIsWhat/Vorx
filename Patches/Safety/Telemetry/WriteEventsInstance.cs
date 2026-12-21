@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/Telemetry/WriteEventsInstance.cs
+ * Vorx  Patches/Safety/Telemetry/WriteEventsInstance.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,9 +23,9 @@ using HarmonyLib;
 using PlayFab.EventsModels;
 using System;
 using System.Collections.Generic;
-using static iiMenu.Patches.PatchHandler;
+using static Vorx.Patches.PatchHandler;
 
-namespace iiMenu.Patches.Safety.Telemetry
+namespace Vorx.Patches.Safety.Telemetry
 {
     /// <summary>
     /// The static PlayFabEventsAPI calls are covered elsewhere. The session/focus tracker talks to the

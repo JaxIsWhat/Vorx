@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/PatchHandler.cs
+ * Vorx  Patches/PatchHandler.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,15 +20,15 @@
  */
 
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 
-namespace iiMenu.Patches
+namespace Vorx.Patches
 {
     public class PatchHandler
     {

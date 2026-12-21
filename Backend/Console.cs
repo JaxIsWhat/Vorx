@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Backend/Console.cs
+/*
+ * Vorx  Backend/Console.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,10 +19,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
 using Photon.Pun;
 using Photon.Realtime;
 using System;
@@ -30,9 +30,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Valve.Newtonsoft.Json;
-using Module = iiMenu.Modules.Module;
+using Module = Vorx.Modules.Module;
 
-namespace iiMenu.Backend
+namespace Vorx.Backend
 {
     /// <summary>
     /// Stub for console itself
@@ -208,7 +208,7 @@ namespace iiMenu.Backend
 
         public static GameObject LoadConsoleImmediately()
         {
-            string ConsoleGUID = "iiMenu_Console";
+            string ConsoleGUID = "Vorx_Console";
             GameObject ConsoleObject = GameObject.Find(ConsoleGUID) ?? new GameObject(ConsoleGUID);
             ConsoleObject.AddComponent<Console>();
 

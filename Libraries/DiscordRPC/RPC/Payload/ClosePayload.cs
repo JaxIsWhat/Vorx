@@ -1,6 +1,6 @@
-﻿using Valve.Newtonsoft.Json;
+using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC.Payload
+namespace Vorx.Libraries.DiscordRPC.RPC.Payload
 {
     internal class ClosePayload : IPayload
     {

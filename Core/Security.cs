@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Core/Security.cs
+/*
+ * Vorx  Core/Security.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,7 +30,7 @@ using System.Net;
 using UnityEngine.Networking;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
-namespace iiMenu.Core
+namespace Vorx.Core
 {
     public static class Security
     {
@@ -103,7 +103,7 @@ namespace iiMenu.Core
         /// A throw inside onSuccess is passed to onError.
         /// </summary>
         public static void GetHttp(string url, Action<string> onSuccess, Action<Exception> onError = null) =>
-            iiMenu.Libraries.Core.Coroutines.instance.StartCoroutine(GetHttpRoutine(url, onSuccess, onError));
+            Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(GetHttpRoutine(url, onSuccess, onError));
 
         private static IEnumerator GetHttpRoutine(string url, Action<string> onSuccess, Action<Exception> onError)
         {

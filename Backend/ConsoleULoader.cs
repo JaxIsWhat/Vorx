@@ -16,7 +16,7 @@
 //
 // Define CONSOLEU_NO_UNITY to compile the crypto and parsing parts without UnityEngine (used by the tests).
 
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/AntiCheat/GracePeriodPatch1.cs
+ * Vorx  Patches/Safety/AntiCheat/GracePeriodPatch1.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using HarmonyLib;
-using static iiMenu.Patches.PatchHandler;
+using static Vorx.Patches.PatchHandler;
 
-namespace iiMenu.Patches.Safety.AntiCheat
+namespace Vorx.Patches.Safety.AntiCheat
 {
     [SecurityPatch]
     [HarmonyPatch(typeof(GorillaNetworkPublicTestsJoin), nameof(GorillaNetworkPublicTestsJoin.GracePeriod))]

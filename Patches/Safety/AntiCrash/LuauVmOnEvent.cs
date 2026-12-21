@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/AntiCrash/LuauVmOnEvent.cs
+ * Vorx  Patches/Safety/AntiCrash/LuauVmOnEvent.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,9 +23,9 @@ using ExitGames.Client.Photon;
 using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
+using Vorx.Core;
 
-namespace iiMenu.Patches.Safety.AntiCrash
+namespace Vorx.Patches.Safety.AntiCrash
 {
     [HarmonyPatch(typeof(LuauVm), nameof(LuauVm.OnEvent))]
     public class LuauVmOnEvent

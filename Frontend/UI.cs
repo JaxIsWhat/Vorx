@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/UI.cs
+ * Vorx  Frontend/UI.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 using Photon.Pun;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Modules;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -32,14 +32,14 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using ButtonCollider = iiMenu.Frontend.Classes.ButtonCollider;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using ButtonCollider = Vorx.Frontend.Classes.ButtonCollider;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
     [AddOnStart]
     public class UI : MonoBehaviour
@@ -55,7 +55,7 @@ namespace iiMenu.Frontend
         {
             Instance = this;
             isOpen = !File.Exists(hideGUIPath);
-            uiPrefab = new GameObject("iiMenu_UI");
+            uiPrefab = new GameObject("Vorx_UI");
             AttachOverlay();
             uiPrefab.SetActive(isOpen);
         }
@@ -64,7 +64,7 @@ namespace iiMenu.Frontend
         {
             desktopOverlay = DesktopUI.Attach(uiPrefab.transform);
             if (desktopOverlay == null)
-                Logs.LogError("The ii's Stupid Menu^2 desktop interface could not load.");
+                Logs.LogError("The Vorx desktop interface could not load.");
         }
 
         private void Update()
@@ -78,7 +78,7 @@ namespace iiMenu.Frontend
 
             desktopOverlay.Refresh();
         }
-        private readonly string hideGUIPath = $"{PluginInfo.BaseDirectory}/iiMenu_HideGUI.txt";
+        private readonly string hideGUIPath = $"{PluginInfo.BaseDirectory}/Vorx_HideGUI.txt";
         private void ToggleGUI()
         {
             isOpen = !isOpen;
@@ -282,7 +282,7 @@ namespace iiMenu.Frontend
             UnityInput.GetKey(Settings.KeyboardBind) || isKeyboardPc;
 
         public static bool IsKeyboardToggled =>
-            Settings.toggleButton && Settings.toggleButtonActive && iiMenu.Frontend.Keyboard.keyboardWithToggleButton;
+            Settings.toggleButton && Settings.toggleButtonActive && Vorx.Frontend.Keyboard.keyboardWithToggleButton;
 
         public static bool IsKeyboardHeld() =>
             UnityInput.GetKey(Settings.KeyboardBind) || (inTextInput && isKeyboardPc) || IsKeyboardToggled;

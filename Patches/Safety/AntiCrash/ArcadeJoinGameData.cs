@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/AntiCrash/ArcadeJoinGameData.cs
+ * Vorx  Patches/Safety/AntiCrash/ArcadeJoinGameData.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ using System;
 using HarmonyLib;
 using Photon.Pun;
 
-namespace iiMenu.Patches.Safety.AntiCrash
+namespace Vorx.Patches.Safety.AntiCrash
 {
     // Crash: a spoofed master sends an anchorFrameTimestamp ~2e9 frames in the past,
     // so JoinGameInProgress catches up ~2 billion frames on the main thread and freezes.

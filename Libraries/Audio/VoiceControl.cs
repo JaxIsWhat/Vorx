@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Audio/VoiceControl.cs
+ * Vorx  Libraries/Audio/VoiceControl.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,16 +22,16 @@
 using ExitGames.Client.Photon;
 using Photon.Realtime;
 using Photon.Voice;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Modules.Classes;
 using System.Collections.Generic;
 using UnityEngine;
 using WebSocketSharp;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.Players;
+using static Vorx.Modules.Classes.GunLibrary;
 
-namespace iiMenu.Libraries.Audio
+namespace Vorx.Libraries.Audio
 {
     /// <summary>
     /// Spoofs Photon Voice RPC events to mute or deafen other players.

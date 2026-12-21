@@ -1,7 +1,7 @@
-﻿using iiMenu.Libraries.DiscordRPC.Entities;
+using Vorx.Libraries.DiscordRPC.Entities;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.Message
+namespace Vorx.Libraries.DiscordRPC.Message
 {
     public class ReadyMessage : IMessage
     {

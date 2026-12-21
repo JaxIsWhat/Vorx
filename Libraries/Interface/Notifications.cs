@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Interface/Notifications.cs
+/*
+ * Vorx  Libraries/Interface/Notifications.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,11 +19,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Language;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Language;
+using Vorx.Modules;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,15 +31,15 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Transcription;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Transcription;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     [AddOnStart]
     public class Notifications : MonoBehaviour
@@ -88,7 +88,7 @@ namespace iiMenu.Libraries.Interface
         {
             mainCamera = References.MainCamera.gameObject;
 
-            GameObject canvasParent = new GameObject("iiMenu_NotificationParent");
+            GameObject canvasParent = new GameObject("Vorx_NotificationParent");
             canvasParent.transform.position = mainCamera.transform.position;
 
             canvas = new GameObject("Canvas");
@@ -501,19 +501,19 @@ namespace iiMenu.Libraries.Interface
 
         public static void MasterClientSwitched()
         {
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
                 SendFormat("purple", "MASTER", "You are now master client.");
         }
 
         public static void PlayerJoined(NetPlayer player)
         {
-            if (player != iiMenu.Core.Networking.LocalPlayer && !Frontend.Settings.disablePlayerNotifications)
+            if (player != Vorx.Core.Networking.LocalPlayer && !Frontend.Settings.disablePlayerNotifications)
                 SendFormat("green", "JOIN", $"Name: {Extensions.Players.CleanPlayerName(player.NickName)}");
         }
 
         public static void PlayerLeft(NetPlayer player)
         {
-            if (player != iiMenu.Core.Networking.LocalPlayer && !Frontend.Settings.disablePlayerNotifications)
+            if (player != Vorx.Core.Networking.LocalPlayer && !Frontend.Settings.disablePlayerNotifications)
                 SendFormat("red", "LEAVE", $"Name: {Extensions.Players.CleanPlayerName(player.NickName)}");
         }
     }

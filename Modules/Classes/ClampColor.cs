@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Classes/ClampColor.cs
+ * Vorx  Modules/Classes/ClampColor.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,10 +19,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Frontend.Colors;
+using Vorx.Frontend.Colors;
 using UnityEngine;
 
-namespace iiMenu.Modules.Classes
+namespace Vorx.Modules.Classes
 {
     public class ClampColor : MonoBehaviour
     {

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Movement.cs
+ * Vorx  Modules/Categories/Movement.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,20 +28,20 @@ using GorillaLocomotion.Swimming;
 using GorillaNetworking;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Holdables;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Locomotion;
-using iiMenu.Patches.Netcode;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Holdables;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Locomotion;
+using Vorx.Patches.Netcode;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -55,27 +55,27 @@ using UnityEngine.Playables;
 using UnityEngine.Rendering;
 using UnityEngine.XR;
 using Valve.Newtonsoft.Json.Linq;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Extensions.Vectors;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Classes.GunLibrary;
-using static iiMenu.Modules.Manager;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Extensions.Vectors;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Classes.GunLibrary;
+using static Vorx.Modules.Manager;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Movement
     {
@@ -1366,7 +1366,7 @@ namespace iiMenu.Modules.Categories
             private static bool Sfx => !Manager.GetIndex("Disable Source SFX").enabled;
             private static bool Bgm => !Manager.GetIndex("Disable Source BGM").enabled;
             private static bool NetworkAll => Manager.GetIndex("Network All Source Sounds").enabled;
-            private static bool CanNetwork => iiMenu.Core.Networking.InRoom && iiMenu.Patches.Voice.VoiceRecorder.enabled;
+            private static bool CanNetwork => Vorx.Core.Networking.InRoom && Vorx.Patches.Voice.VoiceRecorder.enabled;
             private static bool NetworkedBgm => !Manager.GetIndex("Disable Source Networked BGM").enabled;
             private static bool HeadRotation => Manager.GetIndex("Source Head Rotation").enabled;
 
@@ -4885,8 +4885,8 @@ namespace iiMenu.Modules.Categories
             catch (Exception swallowed) { Logs.Debug(swallowed); }
         }
 
-        public static void EnableVelMaxBoost() => iiMenu.Patches.Locomotion.VelMaxBoost.Enabled = true;
-        public static void DisableVelMaxBoost() => iiMenu.Patches.Locomotion.VelMaxBoost.Enabled = false;
+        public static void EnableVelMaxBoost() => Vorx.Patches.Locomotion.VelMaxBoost.Enabled = true;
+        public static void DisableVelMaxBoost() => Vorx.Patches.Locomotion.VelMaxBoost.Enabled = false;
 
         public enum SelfBotMode
         {
@@ -4975,7 +4975,7 @@ namespace iiMenu.Modules.Categories
 
         private static bool InMode(params GameModeType[] modes)
         {
-            if (!iiMenu.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null)
+            if (!Vorx.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null)
                 return false;
 
             return Array.IndexOf(modes, ManagerRegistry.GorillaGameManager.GameType()) >= 0;
@@ -5242,7 +5242,7 @@ namespace iiMenu.Modules.Categories
         {
             BotTick();
 
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
             {
                 metPlayers.Clear();
                 if (!LockOwner)
@@ -5401,7 +5401,7 @@ namespace iiMenu.Modules.Categories
             if (!InMode(GameModeType.Guardian))
                 return;
 
-            NetPlayer me = iiMenu.Core.Networking.LocalPlayer;
+            NetPlayer me = Vorx.Core.Networking.LocalPlayer;
             if (me != null && GameModes.IsGuardian(me))
                 ChaseTarget(ClosestRig(rig => !IsGuardianRig(rig)));
             else
@@ -5415,7 +5415,7 @@ namespace iiMenu.Modules.Categories
             if (!InMode(GameModeType.HuntDown))
                 return;
 
-            NetPlayer target = ManagerRegistry.GorillaHuntManager.GetTargetOf(iiMenu.Core.Networking.LocalPlayer);
+            NetPlayer target = ManagerRegistry.GorillaHuntManager.GetTargetOf(Vorx.Core.Networking.LocalPlayer);
             ChaseTarget(target == null ? null : GetVRRigFromPlayer(target));
         }
 
@@ -5524,7 +5524,7 @@ namespace iiMenu.Modules.Categories
         #region Pathfinding
         public static void PathfindToClosest()
         {
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 return;
 
             UpdateStuck();
@@ -5557,7 +5557,7 @@ namespace iiMenu.Modules.Categories
             private const string BundleFile = "fn";
 
             private static string BundlePath => $"{PluginInfo.BaseDirectory}/{BundleFile}";
-            public static bool IsDownloaded => iiMenu.Libraries.Core.AssetBundleLoader.IsDownloaded(BundlePath);
+            public static bool IsDownloaded => Vorx.Libraries.Core.AssetBundleLoader.IsDownloaded(BundlePath);
 
             private enum Fingers { None, RightMiddle, BothMiddle, AllFour }
 
@@ -5784,7 +5784,7 @@ namespace iiMenu.Modules.Categories
                     return;
                 }
 
-                iiMenu.Libraries.Core.AssetBundleLoader.Ensure(BundleUrl, BundlePath, "Fortnite Emotes assets", OnBundleReady, 900);
+                Vorx.Libraries.Core.AssetBundleLoader.Ensure(BundleUrl, BundlePath, "Fortnite Emotes assets", OnBundleReady, 900);
             }
 
             private static bool EnsureDownloaded(int index)
@@ -5819,7 +5819,7 @@ namespace iiMenu.Modules.Categories
                 if (bundle != null)
                     return true;
 
-                bundle = iiMenu.Libraries.Core.AssetBundleLoader.Load(BundlePath);
+                bundle = Vorx.Libraries.Core.AssetBundleLoader.Load(BundlePath);
                 if (bundle != null)
                     return true;
 
@@ -5851,7 +5851,7 @@ namespace iiMenu.Modules.Categories
                 {
                     if (audioHost == null)
                     {
-                        audioHost = new GameObject("iiMenu_EmoteAudio");
+                        audioHost = new GameObject("Vorx_EmoteAudio");
                         audioHost.AddComponent<AudioSource>().spatialBlend = 0f;
                     }
                     return audioHost.GetComponent<AudioSource>();
@@ -6104,7 +6104,7 @@ namespace iiMenu.Modules.Categories
                     return false;
 
                 animator.enabled = true;
-                customGraph = UnityEngine.Playables.PlayableGraph.Create("iiMenu_Animation");
+                customGraph = UnityEngine.Playables.PlayableGraph.Create("Vorx_Animation");
                 customGraph.SetTimeUpdateMode(UnityEngine.Playables.DirectorUpdateMode.GameTime);
                 UnityEngine.Animations.AnimationPlayableOutput output = UnityEngine.Animations.AnimationPlayableOutput.Create(customGraph, "Animation", animator);
                 customPlayable = UnityEngine.Animations.AnimationClipPlayable.Create(customGraph, clip);

@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/Menu.cs
+/*
+ * Vorx  Frontend/Menu.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 using HarmonyLib;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Core;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,29 +35,29 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 using UnityEngine.Video;
 using UnityEngine.XR;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Modules.Manager;
-using ButtonCollider = iiMenu.Frontend.Classes.ButtonCollider;
-using MenuParticleNetwork = iiMenu.Frontend.Classes.MenuParticleNetwork;
-using MenuCircleLayout = iiMenu.Frontend.Classes.MenuCircleLayout;
-using MenuRetroTheme = iiMenu.Frontend.Classes.MenuRetroTheme;
-using RetroStyle = iiMenu.Frontend.Classes.RetroStyle;
-using MenuSeasonalDecor = iiMenu.Frontend.Classes.MenuSeasonalDecor;
-using MenuSlider = iiMenu.Frontend.Classes.MenuSlider;
-using MenuSnow = iiMenu.Frontend.Classes.MenuSnow;
-using Season = iiMenu.Frontend.Classes.Season;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.Random;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Modules.Manager;
+using ButtonCollider = Vorx.Frontend.Classes.ButtonCollider;
+using MenuParticleNetwork = Vorx.Frontend.Classes.MenuParticleNetwork;
+using MenuCircleLayout = Vorx.Frontend.Classes.MenuCircleLayout;
+using MenuRetroTheme = Vorx.Frontend.Classes.MenuRetroTheme;
+using RetroStyle = Vorx.Frontend.Classes.RetroStyle;
+using MenuSeasonalDecor = Vorx.Frontend.Classes.MenuSeasonalDecor;
+using MenuSlider = Vorx.Frontend.Classes.MenuSlider;
+using MenuSnow = Vorx.Frontend.Classes.MenuSnow;
+using Season = Vorx.Frontend.Classes.Season;
 using Random = UnityEngine.Random;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
     public static class Menu
     {
@@ -249,7 +249,7 @@ namespace iiMenu.Frontend
                     case 61:
                         if (videoPlayer == null)
                         {
-                            videoPlayer = new GameObject("iiMenu_VideoPlayer").AddComponent<VideoPlayer>();
+                            videoPlayer = new GameObject("Vorx_VideoPlayer").AddComponent<VideoPlayer>();
                             videoPlayer.playOnAwake = false;
                             videoPlayer.isLooping = true;
 
@@ -295,7 +295,7 @@ namespace iiMenu.Frontend
             if (backdropMesh != null)
             {
                 Renderer backdropRenderer = menuBackground.GetComponent<Renderer>();
-                Texture2D outerTexture = templateBackdropTexture != null ? iiMenu.Libraries.Core.Assets.LoadAsset<Texture2D>(templateBackdropTexture) : null;
+                Texture2D outerTexture = templateBackdropTexture != null ? Vorx.Libraries.Core.Assets.LoadAsset<Texture2D>(templateBackdropTexture) : null;
                 if (outerTexture != null)
                 {
                     ObjectColors backdropColors = menuBackground.GetComponent<ObjectColors>();
@@ -311,7 +311,7 @@ namespace iiMenu.Frontend
                 if (backdropMesh.subMeshCount > 1)
                 {
                     Material inner = new Material(backdropRenderer.material);
-                    Texture2D innerTexture = templateBackdropInnerTexture != null ? iiMenu.Libraries.Core.Assets.LoadAsset<Texture2D>(templateBackdropInnerTexture) : null;
+                    Texture2D innerTexture = templateBackdropInnerTexture != null ? Vorx.Libraries.Core.Assets.LoadAsset<Texture2D>(templateBackdropInnerTexture) : null;
                     if (innerTexture != null)
                     {
                         inner.shader = GameObj.FindShader("Universal Render Pipeline/Unlit");
@@ -369,7 +369,7 @@ namespace iiMenu.Frontend
                     }
                 }.AddComponent<TextMeshPro>();
                 title.font = activeFont;
-                title.text = translate ? "ii's Stupid Menu²" : "<b>ii's Stupid Menu²</b>";
+                title.text = translate ? "Vorx" : "<b>Vorx</b>";
 
                 bool templateNamed = templateMenuName != null && !doCustomName;
                 templateResolvedName = null;
@@ -399,7 +399,7 @@ namespace iiMenu.Frontend
                     "ShibaGT Dark",
                     "ShibaGT-X v5.5",
                     "ii stupid",
-                    "ii's <b>Stupid</b> Menu",
+                    "<b>Vorx</b>",
                     "bvunt menu",
                     "GorillaTaggingKid Menu",
                     "fart",
@@ -439,7 +439,7 @@ namespace iiMenu.Frontend
 
                 if (animatedTitle)
                 {
-                    string targetString = doCustomName ? NoRichtextTags(FormatMenuName(customMenuName)) : templateNamed ? NoRichtextTags(title.text) : "ii's Stupid Menu²";
+                    string targetString = doCustomName ? NoRichtextTags(FormatMenuName(customMenuName)) : templateNamed ? NoRichtextTags(title.text) : "Vorx";
                     int length = (int)Mathf.PingPong(Time.time / 0.25f, targetString.Length);
                     title.text = length > 0 ? targetString[..length] : "";
                 }
@@ -953,7 +953,7 @@ namespace iiMenu.Frontend
             }
 
             MenuRetroTheme.Apply();
-            iiMenu.Frontend.Classes.MenuScarfaceTheme.Attach(menuBackground);
+            Vorx.Frontend.Classes.MenuScarfaceTheme.Attach(menuBackground);
 
             if (particleNetwork)
                 MenuParticleNetwork.Attach(menuBackground);

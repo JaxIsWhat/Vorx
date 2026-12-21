@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Extensions/Strings.cs
+/*
+ * Vorx  Extensions/Strings.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Language;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Language;
 using System;
 using System.Collections;
 using System.Globalization;
@@ -28,13 +28,13 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Extensions
+namespace Vorx.Extensions
 {
     public static class Strings
     {
@@ -166,8 +166,8 @@ namespace iiMenu.Extensions
             Bracket(color, tag);
 
         public static string Bracket(string color, string text) =>
-            iiMenu.Frontend.Settings.templateBracketGradient != null
-                ? SpanGradient("[" + NoRichtextTags(text) + "]", iiMenu.Frontend.Settings.templateBracketGradient)
+            Vorx.Frontend.Settings.templateBracketGradient != null
+                ? SpanGradient("[" + NoRichtextTags(text) + "]", Vorx.Frontend.Settings.templateBracketGradient)
                 : $"<color=grey>[</color><color={color}>{text}</color><color=grey>]</color>";
     }
 }

@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Audio/Transcription.cs
+/*
+ * Vorx  Libraries/Audio/Transcription.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,9 +19,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Modules.Categories;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -30,13 +30,13 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
 using Valve.Newtonsoft.Json;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Core.Files;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Core.Files;
 
-namespace iiMenu.Libraries.Audio
+namespace Vorx.Libraries.Audio
 {
     public static class Transcription
     {

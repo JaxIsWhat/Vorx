@@ -1,11 +1,11 @@
-﻿using iiMenu.Libraries.DiscordRPC.Logging;
+using Vorx.Libraries.DiscordRPC.Logging;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Pipes;
 using System.Threading;
 
-namespace iiMenu.Libraries.DiscordRPC.IO
+namespace Vorx.Libraries.DiscordRPC.IO
 {
     public sealed class ManagedNamedPipeClient : INamedPipeClient
     {

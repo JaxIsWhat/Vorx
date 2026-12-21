@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Sound/Audio.cs
+ * Vorx  Modules/Categories/Sound/Audio.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,20 +23,20 @@ using ExitGames.Client.Photon;
 using Photon.Pun;
 using Photon.Realtime;
 using Photon.Voice.Unity;
-using iiMenu.Core;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Voice;
+using Vorx.Core;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Voice;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Modules.Classes.GunLibrary;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Modules.Categories.Sound
+namespace Vorx.Modules.Categories.Sound
 {
     public static class Audio
     {

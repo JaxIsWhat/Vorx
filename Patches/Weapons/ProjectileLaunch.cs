@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Weapons/ProjectileLaunch.cs
+ * Vorx  Patches/Weapons/ProjectileLaunch.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Libraries.Audio;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Core.Assets;
+using Vorx.Core;
+using Vorx.Libraries.Audio;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Core.Assets;
 
-namespace iiMenu.Patches.Weapons
+namespace Vorx.Patches.Weapons
 {
     [HarmonyPatch(typeof(ProjectileWeapon), nameof(ProjectileWeapon.LaunchProjectile))]
     public class ProjectileLaunch

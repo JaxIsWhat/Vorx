@@ -1,7 +1,7 @@
-﻿using iiMenu.Core;
+using Vorx.Core;
 using System;
 
-namespace iiMenu.Libraries.DiscordRPC.Logging
+namespace Vorx.Libraries.DiscordRPC.Logging
 {
     public class DiscordLogManager : ILogger
     {

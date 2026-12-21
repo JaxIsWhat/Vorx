@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Manager.cs
+ * Vorx  Modules/Manager.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,79 +24,79 @@ using GorillaTagScripts.ObstacleCourse;
 using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Frontend.Colors;
-using iiMenu.Frontend.Resources;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Holdables;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Language;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Categories;
-using iiMenu.Modules.Categories.Gamemode;
-using iiMenu.Modules.Categories.Regional;
-using iiMenu.Patches.Building;
-using iiMenu.Patches.Economics;
-using iiMenu.Patches.Events;
-using iiMenu.Patches.Gadgets;
-using iiMenu.Patches.Interface;
-using iiMenu.Patches.Locomotion;
-using iiMenu.Patches.Netcode;
-using iiMenu.Patches.Rigs;
-using iiMenu.Patches.Safety.AntiBan;
-using iiMenu.Patches.Safety.AntiCheat;
-using iiMenu.Patches.Safety.AntiCrash;
-using iiMenu.Patches.Safety.AntiGhost;
-using iiMenu.Patches.Safety.Telemetry;
-using iiMenu.Patches.Tagging;
-using iiMenu.Patches.Terms;
-using iiMenu.Patches.Voice;
-using iiMenu.Patches.Weapons;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Frontend.Colors;
+using Vorx.Frontend.Resources;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Holdables;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Language;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Categories;
+using Vorx.Modules.Categories.Gamemode;
+using Vorx.Modules.Categories.Regional;
+using Vorx.Patches.Building;
+using Vorx.Patches.Economics;
+using Vorx.Patches.Events;
+using Vorx.Patches.Gadgets;
+using Vorx.Patches.Interface;
+using Vorx.Patches.Locomotion;
+using Vorx.Patches.Netcode;
+using Vorx.Patches.Rigs;
+using Vorx.Patches.Safety.AntiBan;
+using Vorx.Patches.Safety.AntiCheat;
+using Vorx.Patches.Safety.AntiCrash;
+using Vorx.Patches.Safety.AntiGhost;
+using Vorx.Patches.Safety.Telemetry;
+using Vorx.Patches.Tagging;
+using Vorx.Patches.Terms;
+using Vorx.Patches.Voice;
+using Vorx.Patches.Weapons;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using static iiMenu.Backend.Preferences;
-using static iiMenu.Core.Instance;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Audio.Transcription;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Rooms;
-using static iiMenu.Modules.Categories.Settings;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Audio = iiMenu.Modules.Categories.Sound.Audio;
-using Microphone = iiMenu.Modules.Categories.Sound.Microphone;
+using static Vorx.Backend.Preferences;
+using static Vorx.Core.Instance;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Audio.Transcription;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Rooms;
+using static Vorx.Modules.Categories.Settings;
+using static Vorx.Modules.Classes.GunLibrary;
+using Audio = Vorx.Modules.Categories.Sound.Audio;
+using Microphone = Vorx.Modules.Categories.Sound.Microphone;
 using Random = UnityEngine.Random;
-using Room = iiMenu.Modules.Categories.Room;
-using Security = iiMenu.Core.Security;
-using Soundboard = iiMenu.Modules.Categories.Sound.Soundboard;
-using MidiPlayer = iiMenu.Modules.Categories.Sound.MidiPlayer;
-using Piano = iiMenu.Modules.Categories.Sound.Piano;
+using Room = Vorx.Modules.Categories.Room;
+using Security = Vorx.Core.Security;
+using Soundboard = Vorx.Modules.Categories.Sound.Soundboard;
+using MidiPlayer = Vorx.Modules.Categories.Sound.MidiPlayer;
+using Piano = Vorx.Modules.Categories.Sound.Piano;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules
+namespace Vorx.Modules
 {
-    using Cosmetics = iiMenu.Libraries.Entities.Cosmetics;
-    using Critters = iiMenu.Libraries.Entities.Critters;
+    using Cosmetics = Vorx.Libraries.Entities.Cosmetics;
+    using Critters = Vorx.Libraries.Entities.Critters;
     [HarmonyPatch(typeof(GTPlayer), nameof(GTPlayer.LateUpdate))]
     public static class Manager
     {
@@ -104,7 +104,7 @@ namespace iiMenu.Modules
         {
             ["Main"] = new[]
             {
-                new Module { name = "Join Discord", method = Important.JoinDiscord, isTogglable = false, toolTip = "Invites you to join the <b>iiDk²</b> Discord server.", legal = true},
+                new Module { name = "Join Discord", method = Important.JoinDiscord, isTogglable = false, toolTip = "Invites you to join the <b>Vorx</b> Discord server.", legal = true},
 
                 new Module { name = "Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Opens the settings tab.", legal = true},
                 new Module { name = "Friends", method =() => CurrentCategoryName = "Friends", isTogglable = false, toolTip = "Opens the friends tab.", legal = true},
@@ -277,7 +277,7 @@ namespace iiMenu.Modules
                 new Module { name = "Small-Caps Text", enableMethod =() => smallCapsText = true, disableMethod =() => smallCapsText = false, toolTip = "Turns all text into a small capital version.", legal = true},
                 new Module { name = "Redact Text", enableMethod =() => redactText = true, disableMethod =() => redactText = false, toolTip = "Redacts all text on the menu.", legal = true},
                 new Module { name = "Inner Outline Menu", enableMethod =() => innerOutline = true, disableMethod =() => innerOutline = false, toolTip = "Gives the menu an outline on the inside.", legal = true},
-                new Module { name = "Custom Menu Name", aliases = new[] { "Change Menu Name", "Custom Menu Title" }, enableMethod = Modules.Categories.Settings.CustomMenuName, disableMethod =() => doCustomName = false, toolTip = $"Changes the name of the menu to whatever. You can change the text inside of your Gorilla Tag files ({PluginInfo.BaseDirectory}/iiMenu_CustomMenuName.txt). The name can include {{page}}, {{pages}}, {{fps}}, {{category}}, {{time}}, {{ping}}, {{players}}, {{room}}, {{mods}}, {{enabled}}, {{version}} and {{name}}, which are replaced live.", legal = true},
+                new Module { name = "Custom Menu Name", aliases = new[] { "Change Menu Name", "Custom Menu Title" }, enableMethod = Modules.Categories.Settings.CustomMenuName, disableMethod =() => doCustomName = false, toolTip = $"Changes the name of the menu to whatever. You can change the text inside of your Gorilla Tag files ({PluginInfo.BaseDirectory}/Vorx_CustomMenuName.txt). The name can include {{page}}, {{pages}}, {{fps}}, {{category}}, {{time}}, {{ping}}, {{players}}, {{room}}, {{mods}}, {{enabled}}, {{version}} and {{name}}, which are replaced live.", legal = true},
                 new Module { name = "Dynamic Gradients", enableMethod =() => dynamicGradients = true, disableMethod =() => dynamicGradients = false, toolTip = "Makes gradients dynamic, showing you the full gradient instead of a pulsing color.", legal = true},
                 new Module { name = "Horizontal Gradients", enableMethod =() => { horizontalGradients = true; cacheGradients.Clear(); }, disableMethod =() => { horizontalGradients = false; cacheGradients.Clear(); }, toolTip = "Rotates the dynamic gradients by 90 degrees.", legal = true},
                 new Module { name = "Scrolling Gradients", enableMethod =() => scrollingGradients = true, disableMethod =() => scrollingGradients = false, toolTip = "Scrolls the dynamic gradients over time.", legal = true},
@@ -309,7 +309,7 @@ namespace iiMenu.Modules
                 ButtonHelper.CreateNumeric("Change Arrow Type", 0, arrowTypes.Length - 1, arrowType, Modules.Categories.Settings.ApplyArrowType, toolTip: "Changes the type of arrows on the page buttons.", legal: true),
                 ButtonHelper.CreateNumeric("Change Font Type", 0, 21, 0, Fonts.ApplyFontType, toolTip: "Changes the type of font.", legal: true),
                 new Module { name = "Rapid Font Changer", method = Modules.Categories.Settings.ChangeFontRapid, toolTip = "Changes the type of font every menu refresh.", legal = true},
-                new Module { name = "Custom Font Type", enableMethod = Modules.Categories.Settings.CustomFontType, method = Modules.Categories.Settings.PersistCustomFont, disableMethod = Modules.Categories.Settings.DisableCustomFont, toolTip = $"Changes the font type on the menu to a custom font. You can change the photo inside of your Gorilla Tag files ({PluginInfo.BaseDirectory}/iiMenu_CustomWatermark.txt).", legal = true},
+                new Module { name = "Custom Font Type", enableMethod = Modules.Categories.Settings.CustomFontType, method = Modules.Categories.Settings.PersistCustomFont, disableMethod = Modules.Categories.Settings.DisableCustomFont, toolTip = $"Changes the font type on the menu to a custom font. You can change the photo inside of your Gorilla Tag files ({PluginInfo.BaseDirectory}/Vorx_CustomWatermark.txt).", legal = true},
                 ButtonHelper.CreateNumeric("Change Font Style Type", 0, 3, Modules.Categories.Settings.fontStyleType, Fonts.ApplyFontStyleType, toolTip: "Changes the style of the font.", legal: true),
                 ButtonHelper.Create("Change Input Text Color", () => Modules.Categories.Settings.InputColorNames, Modules.Categories.Settings.inputTextColorInt, Modules.Categories.Settings.ApplyInputTextColor, "Changes the color of the input indicator next to the buttons.", legal: true),
                 new Module { name = "Vibrant Text Colors", enableMethod =() => vibrantColors = true, disableMethod =() => vibrantColors = false, toolTip = "Makes certain green and purple colors more vibrant.", legal = true},
@@ -389,7 +389,7 @@ namespace iiMenu.Modules
                 new Module { name = "Narrate Notifications", enableMethod =() => Notifications.narrateNotifications = true, disableMethod =() => Notifications.narrateNotifications = false, toolTip = "Narrates all notifications with text to speech.", legal = true},
                 new Module { name = "No Prefix Narration", enableMethod =() => Notifications.noPrefix = true, disableMethod =() => Notifications.noPrefix = false, toolTip = "Stops the prefix on notifications from narrating itself.", legal = true},
                 new Module { name = "Hide Notification Brackets", enableMethod =() => hideBrackets = true, disableMethod =() => hideBrackets = false, toolTip = "Hides brackets on all notifications.", legal = true},
-                new Module { name = "Conduct Notifications", enableMethod =() => { GetObject("Environment Objects/LocalObjects_Prefab/TreeRoom/CodeOfConductHeadingText").GetComponent<TextMeshPro>().text = "ii's Stupid Menu²"; GetObject("Environment Objects/LocalObjects_Prefab/TreeRoom/COCBodyText_TitleData").GetComponent<TextMeshPro>().richText = true; }, method =() => GetObject("Environment Objects/LocalObjects_Prefab/TreeRoom/COCBodyText_TitleData").GetComponent<TextMeshPro>().text = Notifications.notificationText.text, toolTip = "Shows notifications on the code of conduct instead.", legal = true},
+                new Module { name = "Conduct Notifications", enableMethod =() => { GetObject("Environment Objects/LocalObjects_Prefab/TreeRoom/CodeOfConductHeadingText").GetComponent<TextMeshPro>().text = "Vorx"; GetObject("Environment Objects/LocalObjects_Prefab/TreeRoom/COCBodyText_TitleData").GetComponent<TextMeshPro>().richText = true; }, method =() => GetObject("Environment Objects/LocalObjects_Prefab/TreeRoom/COCBodyText_TitleData").GetComponent<TextMeshPro>().text = Notifications.notificationText.text, toolTip = "Shows notifications on the code of conduct instead.", legal = true},
                 new Module { name = "Disable Notification Rich Text", enableMethod =() => Notifications.noRichText = true, disableMethod =() => Notifications.noRichText = false, toolTip = "Removes rich text from notifications.", legal = true},
                 new Module { name = "Disable Notifications", enableMethod =() => disableNotifications = true, disableMethod =() => disableNotifications = false, toolTip = "Disables all notifications.", legal = true},
                 new Module { name = "Disable Master Client Notifications", enableMethod =() => disableMasterClientNotifications = true, disableMethod =() => disableMasterClientNotifications = false, toolTip = "Disables all notifications regarding master client.", legal = true},
@@ -472,8 +472,8 @@ namespace iiMenu.Modules
             {
                 new Module { name = "Exit Menu Advanced Settings", method =() => CurrentCategoryName = "Menu Settings", isTogglable = false, toolTip = "Returns you back to the menu settings.", legal = true },
                 new Module { name = "Annoying Mode", enableMethod =() => annoyingMode = true, disableMethod = Modules.Categories.Settings.AnnoyingModeOff, toolTip = "Turns on the April Fools 2024 settings.", legal = true},
-                new Module { name = "Disable Usage Telemetry", enableMethod =() => Backend.Telemetry.SetDisabled(true), disableMethod =() => Backend.Telemetry.SetDisabled(false), toolTip = "Stops the menu from sending anonymous usage statistics and crash reports. See iidk.online/policy for exactly what is sent.", legal = true},
-                new Module { name = "Disable RPC Protection", enableMethod =() => iiMenu.Patches.Safety.RPC.OpRaiseEventPatch.enabled = false, disableMethod =() => iiMenu.Patches.Safety.RPC.OpRaiseEventPatch.enabled = true, toolTip = "Disables the client-side protection limiting you to sending 500 RPCs a second.", legal = true},
+                new Module { name = "Disable Usage Telemetry", enableMethod =() => Backend.Telemetry.SetDisabled(true), disableMethod =() => Backend.Telemetry.SetDisabled(false), toolTip = "Stops the menu from sending anonymous usage statistics and crash reports. See github.com/JaxIsWhat/Vorx for exactly what is sent.", legal = true},
+                new Module { name = "Disable RPC Protection", enableMethod =() => Vorx.Patches.Safety.RPC.OpRaiseEventPatch.enabled = false, disableMethod =() => Vorx.Patches.Safety.RPC.OpRaiseEventPatch.enabled = true, toolTip = "Disables the client-side protection limiting you to sending 500 RPCs a second.", legal = true},
                 new Module { name = "Legacy Menu Loading", enableMethod =() => legacyMenuLoading = true, disableMethod =() => legacyMenuLoading = false, toolTip = "Rebuilds the whole menu every time you toggle a mod, like older versions did. By default the buttons are recolored in place and the menu only rebuilds when its layout changes.", legal = true},
                 new Module { name = "Disable Board Colors", displayName = "Disable Custom Boards", enableMethod =() => CustomBoards.CustomBoardsEnabled = false, disableMethod =() => CustomBoards.CustomBoardsEnabled = true, toolTip = "Disables the board colors to look legitimate on screen share.", legal = true},
                 new Module { name = "Disable Custom Text Colors", enableMethod =() => CustomBoards.CustomBoardTextEnabled = false, disableMethod =() => CustomBoards.CustomBoardTextEnabled = true, toolTip = "Disables the text colors on the boards to make them match their original theme.", legal = true},
@@ -488,7 +488,7 @@ namespace iiMenu.Modules
                 new Module { name = "Save Preferences", method = Preferences.Save, isTogglable = false, toolTip = "Saves your preferences to a file.", legal = true},
                 new Module { name = "Load Preferences", method = Preferences.Load, isTogglable = false, toolTip = "Loads your preferences from a file.", legal = true},
                 new Module { name = "Disable Autosave", enableMethod = () => Preferences.DisableAutoSave = true, disableMethod = () => Preferences.DisableAutoSave = false, toolTip = "Disables the auto save mechanism.", legal = true},
-                new Module { name = "Import External Preferences", aliases = new[] { "Import Seralyth Settings", "Import Seralyth", "Import Poison", "Import Qubit" }, method = Preferences.ImportExternal, isTogglable = false, toolTip = "Copies your enabled mods and UI settings from iisStupidMenu, SeralythMenu, or Poison in your Gorilla Tag folder.", legal = true},
+                new Module { name = "Import External Preferences", aliases = new[] { "Import Seralyth Settings", "Import Seralyth", "Import Poison", "Import Qubit" }, method = Preferences.ImportExternal, isTogglable = false, toolTip = "Copies your enabled mods and UI settings from Vorx, SeralythMenu, or Poison in your Gorilla Tag folder.", legal = true},
                 new Module { name = "Panic", method = Modules.Categories.Settings.Panic, isTogglable = false, toolTip = "Disables every single active mod.", legal = true},
                 new Module { name = "Disorganize Menu", enableMethod = Experimental.DisorganizeMenu, disableMethod = Experimental.ReorganizeMenu, toolTip = "Moves every mod into the main page. Toggle off to restore the original layout.", legal = true},
             },
@@ -644,7 +644,7 @@ namespace iiMenu.Modules
                 new Module { name = "Create Private", method =() => CreateRoom(RandomRoomName(), false), isTogglable = false, toolTip = "Creates a private room.", legal = true},
 
                 new Module { name = "Fast Disconnect", method =() => SinglePlayer.enabled = true, disableMethod =() =>  SinglePlayer.enabled = false, toolTip = "Uses the fastest method of disconnecting possible.", legal = true},
-                new Module { name = "Join Menu Room", method =() => JoinRoom($"<$iiMenu^2_{PluginInfo.Version}>"), isTogglable = false, toolTip = "Connects you to a room that is exclusive to <b>ii's Stupid Menu²</b> users.", legal = true},
+                new Module { name = "Join Menu Room", method =() => JoinRoom($"<$Vorx_{PluginInfo.Version}>"), isTogglable = false, toolTip = "Connects you to a room that is exclusive to <b>Vorx</b> users.", legal = true},
 
                 new Module { name = "Bypass Join Room Type", enableMethod =() => JoinedRoom.enabled = true, disableMethod =() => JoinedRoom.enabled = false, toolTip = "Bypasses the immediate disconnection when trying to join a room that is in another map."},
 
@@ -695,7 +695,7 @@ namespace iiMenu.Modules
                 new Module { name = "Restart Gorilla Tag", aliases = new[] { "Restart Game", "Restart App" }, method = () => Prompt("Are you sure you want to restart Gorilla Tag?", Important.RestartGame), isTogglable = false, toolTip = "Restarts Gorilla Tag.", legal = true},
                 new Module { name = "Open Gorilla Tag Folder", method = Important.OpenGorillaTagFolder, isTogglable = false, toolTip = "Opens the folder in which your game is located.", legal = true},
 
-                new Module { name = "Discord RPC", aliases = new[] { "Self Tracker" }, method = Important.DiscordRPC, disableMethod = Important.DisableDiscordRPC, toolTip = "Gives you a indicator on Discord that you are using ii's Stupid Menu.", legal = true},
+                new Module { name = "Discord RPC", aliases = new[] { "Self Tracker" }, method = Important.DiscordRPC, disableMethod = Important.DisableDiscordRPC, toolTip = "Gives you a indicator on Discord that you are using Vorx.", legal = true},
                 new Module { name = "Media Integration", aliases = new[] { "Spotify" }, enableMethod = Important.EnsureIntegrationProgram, method = Important.MediaIntegration, disableMethod = Important.DisableMediaIntegration, toolTip = "Shows you what media you are watching/listening to in the top left. To switch media, open the menu and use your left joystick.", legal = true},
 
                 new Module { name = "Anti Hand Tap", enableMethod =() => HandTaps.enabled = true, disableMethod =() => HandTaps.enabled = false, toolTip = "Stops all hand tap sounds from being played."},
@@ -784,11 +784,11 @@ namespace iiMenu.Modules
                 new Module { name = "Exit Safety Mods", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page.", legal = true},
 
                 new Module { name = "Event Logger", enableMethod = Safety.EnableEventLogger, disableMethod = Safety.DisableEventLogger, toolTip = "Logs every network event and RPC other players send to the console, with who sent it and its arguments.", legal = true},
-                new Module { name = "Disable Mothership Socket", enableMethod =() => iiMenu.Patches.Safety.DisableMothershipSocket.enabled = true, disableMethod =() => iiMenu.Patches.Safety.DisableMothershipSocket.enabled = false, toolTip = "Stops the game from opening its Mothership notifications websocket. Takes effect on launch, so restart after toggling." },
+                new Module { name = "Disable Mothership Socket", enableMethod =() => Vorx.Patches.Safety.DisableMothershipSocket.enabled = true, disableMethod =() => Vorx.Patches.Safety.DisableMothershipSocket.enabled = false, toolTip = "Stops the game from opening its Mothership notifications websocket. Takes effect on launch, so restart after toggling." },
                 new Module { name = "Disable Crash Handler", enableMethod = Safety.DisableCrashHandler, toolTip = "Closes Unity's crash handler so crash dumps are never uploaded. Also runs at launch when saved as enabled. Crashes will not write dumps while it is off." },
-                new Module { name = "Anti Break Audio", enableMethod =() => iiMenu.Patches.Safety.AntiBreakAudio.enabled = true, disableMethod =() => iiMenu.Patches.Safety.AntiBreakAudio.enabled = false, toolTip = "Makes it so your audio wont break from modders."},
-                new Module { name = "Anti Break Movement", enableMethod =() => iiMenu.Patches.Safety.AntiBreakAudio.enabledBreakMovement = true, disableMethod =() => iiMenu.Patches.Safety.AntiBreakAudio.enabledBreakMovement = false, toolTip = "Makes it so your movement wont get broken from modders."},
-                new Module { name = "Anti Zone Kick", enableMethod =() => iiMenu.Patches.Safety.AntiBreakAudio.enabledKick = true, disableMethod =() => iiMenu.Patches.Safety.AntiBreakAudio.enabledKick = false, toolTip = "Makes it so you cant get kicked from modders using kick mods."},
+                new Module { name = "Anti Break Audio", enableMethod =() => Vorx.Patches.Safety.AntiBreakAudio.enabled = true, disableMethod =() => Vorx.Patches.Safety.AntiBreakAudio.enabled = false, toolTip = "Makes it so your audio wont break from modders."},
+                new Module { name = "Anti Break Movement", enableMethod =() => Vorx.Patches.Safety.AntiBreakAudio.enabledBreakMovement = true, disableMethod =() => Vorx.Patches.Safety.AntiBreakAudio.enabledBreakMovement = false, toolTip = "Makes it so your movement wont get broken from modders."},
+                new Module { name = "Anti Zone Kick", enableMethod =() => Vorx.Patches.Safety.AntiBreakAudio.enabledKick = true, disableMethod =() => Vorx.Patches.Safety.AntiBreakAudio.enabledKick = false, toolTip = "Makes it so you cant get kicked from modders using kick mods."},
                 new Module { name = "Watchdog Auto-Leave", method = Safety.WatchdogAutoLeave, toolTip = "Automatically leaves the room whenever a player on your watchlist joins or is already in it." },
                 new Module { name = "Watchdog Mark All", aliases = new[] { "Mark All Players" }, method = Safety.WatchdogMarkAll, isTogglable = false, toolTip = "Adds everyone currently in the room to your watchlist." },
                 new Module { name = "Watchdog Clear", method = Safety.WatchdogClear, isTogglable = false, toolTip = "Clears your watchlist." },
@@ -1368,24 +1368,24 @@ namespace iiMenu.Modules
                 new Module { name = $"Blaster Crash All {Bracket("green", "T")}", method = SIGadgets.BlasterCrashAll, disableMethod =() => ViewSerialization.OverrideSerialization = null, toolTip = "Crashes everyone in the room when holding <color=green>trigger</color> using the blasters." },
                 new Module { name = "Entity Mods", method =() => CurrentCategoryName = "Entity Mods", isTogglable = false, toolTip = "Opens the entity mods."},
 
-                new Module { name = "Infinite Thruster Fuel", enableMethod =() => iiMenu.Patches.GadgetPatches.infiniteThrusterFuel = true, disableMethod =() => iiMenu.Patches.GadgetPatches.infiniteThrusterFuel = false, toolTip = "Never runs out of fuel for the thrusters."},
-                ButtonHelper.Create("Change Thrusters Speed", () => new[] { "Normal", "Fast", "Super Fast", "Slow" }, 0, v => iiMenu.Patches.GadgetPatches.thrusterSpeedMode = v, "Changes how fast the thrusters send you when used."),
-                new Module { name = "Disable Yo-Yo Cooldown", enableMethod =() => iiMenu.Patches.GadgetPatches.noYoyoCooldown = true, disableMethod =() => iiMenu.Patches.GadgetPatches.noYoyoCooldown = false, toolTip = "Lets you use the Yo-Yo without having a cooldown."},
-                ButtonHelper.Create("Change Yo-Yo Strength", () => new[] { "Normal", "Strong", "Super Strong" }, 0, v => iiMenu.Patches.GadgetPatches.yoyoStrengthMode = v, "Changes how far the Yo-Yo launches you when used."),
-                ButtonHelper.Create("Change Yo-Yo Distance", () => new[] { "Normal", "Far", "Super Far" }, 0, v => iiMenu.Patches.GadgetPatches.yoyoDistanceMode = v, "Changes how hard the Yo-Yo gets thrown when used."),
-                ButtonHelper.Create("Change Stilt Length", () => new[] { "Normal", "Long", "Super Long", "Max" }, 0, v => iiMenu.Patches.GadgetPatches.stiltLengthMode = v, "Changes how far the stilts extend."),
-                new Module { name = "Fast Stilt Extension", enableMethod =() => iiMenu.Patches.GadgetPatches.fastStiltExtension = true, disableMethod =() => iiMenu.Patches.GadgetPatches.fastStiltExtension = false, toolTip = "Makes the extendo stilts extend faster."},
-                new Module { name = "Fast Motorized Stilt", enableMethod =() => iiMenu.Patches.GadgetPatches.fastMotorizedStilt = true, disableMethod =() => iiMenu.Patches.GadgetPatches.fastMotorizedStilt = false, toolTip = "Makes the motorized stilt spin a lot faster."},
-                new Module { name = "Anti Blaster Knockback", enableMethod =() => iiMenu.Patches.GadgetPatches.antiBlasterKnockback = true, disableMethod =() => iiMenu.Patches.GadgetPatches.antiBlasterKnockback = false, toolTip = "Stops anyone from flinging you around with the blaster."},
-                new Module { name = "Infinite Tentacle Fuel", enableMethod =() => iiMenu.Patches.GadgetPatches.infiniteTentacleFuel = true, disableMethod =() => iiMenu.Patches.GadgetPatches.infiniteTentacleFuel = false, toolTip = "Never runs out of fuel for the tentacles."},
-                ButtonHelper.Create("Change Tentacle Length", () => new[] { "Normal", "Long", "Super Long", "Very Long", "Max" }, 0, v => iiMenu.Patches.GadgetPatches.tentacleLengthMode = v, "Changes how far the tentacles go."),
-                ButtonHelper.Create("Change Tentacle Speed", () => new[] { "Normal", "Fast", "Super Fast" }, 0, v => iiMenu.Patches.GadgetPatches.tentacleSpeedMode = v, "Changes how fast you move with the tentacles."),
-                new Module { name = "Infinite Zipline Uses", enableMethod =() => iiMenu.Patches.GadgetPatches.infiniteZiplineUses = true, disableMethod =() => iiMenu.Patches.GadgetPatches.infiniteZiplineUses = false, toolTip = "Gives you infinite uses on the zipline gadget."},
-                new Module { name = "Fast Zipline", enableMethod =() => iiMenu.Patches.GadgetPatches.fastZipline = true, disableMethod =() => iiMenu.Patches.GadgetPatches.fastZipline = false, toolTip = "Makes the zipline gadget a lot faster."},
-                new Module { name = "Infinite AirGrab Uses", enableMethod =() => iiMenu.Patches.GadgetPatches.infiniteAirGrabUses = true, disableMethod =() => iiMenu.Patches.GadgetPatches.infiniteAirGrabUses = false, toolTip = "Gives you infinite uses on the AirGrab gadget."},
-                new Module { name = "No AirGrab Decay", enableMethod =() => iiMenu.Patches.GadgetPatches.noAirGrabDecay = true, disableMethod =() => iiMenu.Patches.GadgetPatches.noAirGrabDecay = false, toolTip = "Gives you unlimited time to be in the air with AirGrab."},
-                new Module { name = "Infinite AirJuke Uses", enableMethod =() => iiMenu.Patches.GadgetPatches.infiniteAirJukeUses = true, disableMethod =() => iiMenu.Patches.GadgetPatches.infiniteAirJukeUses = false, toolTip = "Gives you infinite uses on the AirJuke gadget."},
-                new Module { name = "Stronger AirJuke", enableMethod =() => iiMenu.Patches.GadgetPatches.strongerAirJuke = true, disableMethod =() => iiMenu.Patches.GadgetPatches.strongerAirJuke = false, toolTip = "Makes the AirJuke gadget a lot stronger."},
+                new Module { name = "Infinite Thruster Fuel", enableMethod =() => Vorx.Patches.GadgetPatches.infiniteThrusterFuel = true, disableMethod =() => Vorx.Patches.GadgetPatches.infiniteThrusterFuel = false, toolTip = "Never runs out of fuel for the thrusters."},
+                ButtonHelper.Create("Change Thrusters Speed", () => new[] { "Normal", "Fast", "Super Fast", "Slow" }, 0, v => Vorx.Patches.GadgetPatches.thrusterSpeedMode = v, "Changes how fast the thrusters send you when used."),
+                new Module { name = "Disable Yo-Yo Cooldown", enableMethod =() => Vorx.Patches.GadgetPatches.noYoyoCooldown = true, disableMethod =() => Vorx.Patches.GadgetPatches.noYoyoCooldown = false, toolTip = "Lets you use the Yo-Yo without having a cooldown."},
+                ButtonHelper.Create("Change Yo-Yo Strength", () => new[] { "Normal", "Strong", "Super Strong" }, 0, v => Vorx.Patches.GadgetPatches.yoyoStrengthMode = v, "Changes how far the Yo-Yo launches you when used."),
+                ButtonHelper.Create("Change Yo-Yo Distance", () => new[] { "Normal", "Far", "Super Far" }, 0, v => Vorx.Patches.GadgetPatches.yoyoDistanceMode = v, "Changes how hard the Yo-Yo gets thrown when used."),
+                ButtonHelper.Create("Change Stilt Length", () => new[] { "Normal", "Long", "Super Long", "Max" }, 0, v => Vorx.Patches.GadgetPatches.stiltLengthMode = v, "Changes how far the stilts extend."),
+                new Module { name = "Fast Stilt Extension", enableMethod =() => Vorx.Patches.GadgetPatches.fastStiltExtension = true, disableMethod =() => Vorx.Patches.GadgetPatches.fastStiltExtension = false, toolTip = "Makes the extendo stilts extend faster."},
+                new Module { name = "Fast Motorized Stilt", enableMethod =() => Vorx.Patches.GadgetPatches.fastMotorizedStilt = true, disableMethod =() => Vorx.Patches.GadgetPatches.fastMotorizedStilt = false, toolTip = "Makes the motorized stilt spin a lot faster."},
+                new Module { name = "Anti Blaster Knockback", enableMethod =() => Vorx.Patches.GadgetPatches.antiBlasterKnockback = true, disableMethod =() => Vorx.Patches.GadgetPatches.antiBlasterKnockback = false, toolTip = "Stops anyone from flinging you around with the blaster."},
+                new Module { name = "Infinite Tentacle Fuel", enableMethod =() => Vorx.Patches.GadgetPatches.infiniteTentacleFuel = true, disableMethod =() => Vorx.Patches.GadgetPatches.infiniteTentacleFuel = false, toolTip = "Never runs out of fuel for the tentacles."},
+                ButtonHelper.Create("Change Tentacle Length", () => new[] { "Normal", "Long", "Super Long", "Very Long", "Max" }, 0, v => Vorx.Patches.GadgetPatches.tentacleLengthMode = v, "Changes how far the tentacles go."),
+                ButtonHelper.Create("Change Tentacle Speed", () => new[] { "Normal", "Fast", "Super Fast" }, 0, v => Vorx.Patches.GadgetPatches.tentacleSpeedMode = v, "Changes how fast you move with the tentacles."),
+                new Module { name = "Infinite Zipline Uses", enableMethod =() => Vorx.Patches.GadgetPatches.infiniteZiplineUses = true, disableMethod =() => Vorx.Patches.GadgetPatches.infiniteZiplineUses = false, toolTip = "Gives you infinite uses on the zipline gadget."},
+                new Module { name = "Fast Zipline", enableMethod =() => Vorx.Patches.GadgetPatches.fastZipline = true, disableMethod =() => Vorx.Patches.GadgetPatches.fastZipline = false, toolTip = "Makes the zipline gadget a lot faster."},
+                new Module { name = "Infinite AirGrab Uses", enableMethod =() => Vorx.Patches.GadgetPatches.infiniteAirGrabUses = true, disableMethod =() => Vorx.Patches.GadgetPatches.infiniteAirGrabUses = false, toolTip = "Gives you infinite uses on the AirGrab gadget."},
+                new Module { name = "No AirGrab Decay", enableMethod =() => Vorx.Patches.GadgetPatches.noAirGrabDecay = true, disableMethod =() => Vorx.Patches.GadgetPatches.noAirGrabDecay = false, toolTip = "Gives you unlimited time to be in the air with AirGrab."},
+                new Module { name = "Infinite AirJuke Uses", enableMethod =() => Vorx.Patches.GadgetPatches.infiniteAirJukeUses = true, disableMethod =() => Vorx.Patches.GadgetPatches.infiniteAirJukeUses = false, toolTip = "Gives you infinite uses on the AirJuke gadget."},
+                new Module { name = "Stronger AirJuke", enableMethod =() => Vorx.Patches.GadgetPatches.strongerAirJuke = true, disableMethod =() => Vorx.Patches.GadgetPatches.strongerAirJuke = false, toolTip = "Makes the AirJuke gadget a lot stronger."},
 
                 new Module { master = true, name = "Break SuperGameMode", method = SIGadgets.BreakSuperGameMode, isTogglable = false, toolTip = "Makes the terminals unusable, items wont spawn, and cant claim resources. Requires master client."},
                 new Module { name = "Disable Map Barriers", method = SIGadgets.DisableMapBarriers, isTogglable = false, toolTip = "Removes the map barriers in super infection."},
@@ -1882,7 +1882,7 @@ namespace iiMenu.Modules
                 new Module { master = true, name = "Zone Instant Crash Touch", aliases = new[] { "Crash Touch", "App Quit Touch" }, method = Master.ZoneAppQuitTouch, toolTip = "Touch someone to instantly crash them."},
                 new Module { master = true, name = "Zone Instant Crash On Touch", aliases = new[] { "Crash On Touch", "App Quit On Touch" }, method = Master.ZoneAppQuitOnTouch, toolTip = "When someone touches you, they will instantly crash."},
                 new Module { master = true, name = "Zone Instant Crash Aura", aliases = new[] { "Crash Aura", "App Quit Aura" }, method = Master.InstantCrashAura, toolTip = "Instantly crashes everyone that comes near you."},
-                new Module { master = true, name = "Zone Instant Crash On Enter", aliases = new[] { "Crash On Enter", "App Quit On Enter" }, enableMethod =() => iiMenu.Patches.Safety.AppQuitOnEnter.enabled = true, disableMethod =() => iiMenu.Patches.Safety.AppQuitOnEnter.enabled = false, toolTip = "When someone enters your zone, they will instantly crash."},
+                new Module { master = true, name = "Zone Instant Crash On Enter", aliases = new[] { "Crash On Enter", "App Quit On Enter" }, enableMethod =() => Vorx.Patches.Safety.AppQuitOnEnter.enabled = true, disableMethod =() => Vorx.Patches.Safety.AppQuitOnEnter.enabled = false, toolTip = "When someone enters your zone, they will instantly crash."},
 
                 new Module { master = true, name = "Beach Score Orange", method =() => Master.BeachScore(1), isTogglable = false, legacy = true, toolTip = "Makes the orange team in beach score by 1. Requires master client."},
                 new Module { master = true, name = "Beach Score Blue", method =() => Master.BeachScore(0), isTogglable = false, legacy = true, toolTip = "Makes the blue team in beach score by 1. Requires master client."},
@@ -1890,11 +1890,11 @@ namespace iiMenu.Modules
                 new Module { name = "Arcade Teleporter Effect Spam", method = Fun.ArcadeTeleporterEffectSpam, toolTip = "Spams the effects on the virtual stump teleporters in the arcade when holding <color=green>trigger</color>."},
                 new Module { name = "Stump Teleporter Effect Spam", method = Fun.StumpTeleporterEffectSpam, toolTip = "Spams the effects on the virtual stump teleporter in forest when holding <color=green>trigger</color>."},
 
-                new Module { name = "Unload Map Gun", method = iiMenu.Modules.Categories.Legacy.UnloadMapGun, legacy = true, toolTip = "Forcefully unloads the current custom map when your hand points at someone." },
-                new Module { name = "Unload Map All", aliases = new[] { "Force Unload Custom Map" }, method = iiMenu.Modules.Categories.Legacy.ForceUnloadCustomMap, isTogglable = false, legacy = true, toolTip = "Forcefully unloads the current custom map for everyone." },
-                new Module { name = "Unload Map Aura", method = iiMenu.Modules.Categories.Legacy.UnloadMapAura, legacy = true, toolTip = "Forcefully unloads the current custom map whenever someone gets near you." },
-                new Module { name = "Serversided Size Changer", method = iiMenu.Modules.Categories.Legacy.SizeChanger, enableMethod = iiMenu.Modules.Categories.Legacy.SizeChanger, disableMethod = iiMenu.Modules.Categories.Legacy.DisableSizeChanger, legacy = true, toolTip = "Increase your size by holding <color=green>trigger</color>, and decrease your size by holding <color=green>grip</color>. Everyone can see you grow or shrink." },
-                new Module { name = "Long Name", method = iiMenu.Modules.Categories.Legacy.LongName, isTogglable = false, legacy = true, toolTip = "Makes your name really long." },
+                new Module { name = "Unload Map Gun", method = Vorx.Modules.Categories.Legacy.UnloadMapGun, legacy = true, toolTip = "Forcefully unloads the current custom map when your hand points at someone." },
+                new Module { name = "Unload Map All", aliases = new[] { "Force Unload Custom Map" }, method = Vorx.Modules.Categories.Legacy.ForceUnloadCustomMap, isTogglable = false, legacy = true, toolTip = "Forcefully unloads the current custom map for everyone." },
+                new Module { name = "Unload Map Aura", method = Vorx.Modules.Categories.Legacy.UnloadMapAura, legacy = true, toolTip = "Forcefully unloads the current custom map whenever someone gets near you." },
+                new Module { name = "Serversided Size Changer", method = Vorx.Modules.Categories.Legacy.SizeChanger, enableMethod = Vorx.Modules.Categories.Legacy.SizeChanger, disableMethod = Vorx.Modules.Categories.Legacy.DisableSizeChanger, legacy = true, toolTip = "Increase your size by holding <color=green>trigger</color>, and decrease your size by holding <color=green>grip</color>. Everyone can see you grow or shrink." },
+                new Module { name = "Long Name", method = Vorx.Modules.Categories.Legacy.LongName, isTogglable = false, legacy = true, toolTip = "Makes your name really long." },
 
 
                 new Module { name = "Guardian Kick Gun", method = Overpowered.GuardianKickGun, legacy = true, toolTip = "Kicks whoever your hand desires if you're the guardian." },
@@ -2063,10 +2063,10 @@ namespace iiMenu.Modules
                 new Module { name = "Lava Splash Aura", method = Fun.LavaSplashAura, toolTip = "Splashes lava around you at random positions, if you're near the lava forest map." },
                 new Module { name = "Lava Splash Gun", method = Fun.LavaSplashGun, toolTip = "Splashes lava wherever your hand desires, if you're near the lava forest map." },
                 new Module { name = "Spaz Lava", method = Master.SpazLava, toolTip = "Spazzes out the lava, rapidly flooding and draining it." },
-                new Module { name = "Kill Bees", method = iiMenu.Modules.Categories.Legacy.KillBees, isTogglable = false, toolTip = "Sends the bees to hell. Only works during a bee swarm event." },
-                new Module { name = "Anger Bees Self", method = iiMenu.Modules.Categories.Legacy.AngerBees, isTogglable = false, toolTip = "Angers the bees on you. Only works during a bee swarm event." },
-                new Module { name = "Anger Bees Gun", method = iiMenu.Modules.Categories.Legacy.AngerBeesGun, toolTip = "Angers the bees wherever your hand desires. Only works during a bee swarm event." },
-                new Module { name = "Anger Bees All", method = iiMenu.Modules.Categories.Legacy.AngerBeesAll, isTogglable = false, toolTip = "Angers the bees on everyone. Only works during a bee swarm event." },
+                new Module { name = "Kill Bees", method = Vorx.Modules.Categories.Legacy.KillBees, isTogglable = false, toolTip = "Sends the bees to hell. Only works during a bee swarm event." },
+                new Module { name = "Anger Bees Self", method = Vorx.Modules.Categories.Legacy.AngerBees, isTogglable = false, toolTip = "Angers the bees on you. Only works during a bee swarm event." },
+                new Module { name = "Anger Bees Gun", method = Vorx.Modules.Categories.Legacy.AngerBeesGun, toolTip = "Angers the bees wherever your hand desires. Only works during a bee swarm event." },
+                new Module { name = "Anger Bees All", method = Vorx.Modules.Categories.Legacy.AngerBeesAll, isTogglable = false, toolTip = "Angers the bees on everyone. Only works during a bee swarm event." },
             },
             ["Regional Mods"] = new[]
             {
@@ -2474,7 +2474,7 @@ namespace iiMenu.Modules
                 ButtonHelper.Create("Impossible Colors Combo", () => RigColorFX.PresetNames, RigColorFX.PresetIndex, i => RigColorFX.PresetIndex = i, "Which broken color combo to use. Client side only.", true),
                 new Module { name = "Neon Rig Color", clientSided = true, enableMethod = RigColorFX.StartNeon, method = RigColorFX.ApplyNeon, disableMethod = RigColorFX.StopNeon, toolTip = "Colors your rig your normal color times the neon multiplier. Client side only, nobody else sees it.", legal = true},
                 ButtonHelper.CreateNumeric("Neon Multiplier", 1, 50, RigColorFX.NeonMultiplier, v => RigColorFX.NeonMultiplier = v, v => v + "x", "How many times brighter your neon rig color is.", true),
-                new Module { name = "Become \"goldentrophy\"", method =() => Fun.BecomePlayer("goldentrophy", new Color32(255, 128, 0, 255)), isTogglable = false, toolTip = "Sets your name to \"goldentrophy\" and color to orange." },
+                new Module { name = "Become \"Vorx\"", method =() => Fun.BecomePlayer("Vorx", new Color32(255, 128, 0, 255)), isTogglable = false, toolTip = "Sets your name to \"Vorx\" and color to orange." },
                 new Module { name = "Become \"NOESCAPE\"", method =() => Fun.BecomePlayer("NOESCAPE", Color.black), isTogglable = false, toolTip = "Sets your name to \"NOESCAPE\" and color to black." },
                 new Module { name = "Become \"H1D3\"", method =() => Fun.BecomePlayer("H1D3", Color.black), isTogglable = false, toolTip = "Sets your name to \"H1D3\" and color to black." },
                 new Module { name = "Become \"PBBV\"", method =() => Fun.BecomePlayer("PBBV", new Color32(230, 127, 102, 255)), isTogglable = false, toolTip = "Sets your name to \"PBBV\" and color to salmon." },
@@ -2834,7 +2834,7 @@ namespace iiMenu.Modules
                 new Module { master = true, name = "Zone Table Crash Gun", method = Overpowered.ZoneTableCrashGun, toolTip = "Crashes whoever your hand desires with a poisoned zone table stream."},
                 new Module { master = true, name = "Zone Table Crash All", method = Overpowered.ZoneTableCrashAll, isTogglable = false, toolTip = "Crashes everyone with a poisoned zone table stream."},
                 new Module { master = true, name = "Set Master Client", method = Overpowered.SetMasterClientByKick, isTogglable = false, detected = true, toolTip = "Kicks everyone above you on the leaderboard from the top down until you have master client."},
-                new Module { master = true, name = "Auto Try Get Zone Auth", enableMethod =() => iiMenu.Patches.Safety.AutoZoneAuth.enabled = true, disableMethod =() => iiMenu.Patches.Safety.AutoZoneAuth.enabled = false, toolTip = "When you go into a map by yourself, you will have zone auth."},
+                new Module { master = true, name = "Auto Try Get Zone Auth", enableMethod =() => Vorx.Patches.Safety.AutoZoneAuth.enabled = true, disableMethod =() => Vorx.Patches.Safety.AutoZoneAuth.enabled = false, toolTip = "When you go into a map by yourself, you will have zone auth."},
                 new Module { master = true, name = "Spaz Targets", method = Overpowered.TargetSpam, toolTip = "Gives the targets a seizure."},
                 new Module { master = true, name = "Log Spam All", method = Overpowered.LogSpamAll, disableMethod = Overpowered.DisableLogSpamAll, toolTip = "Teleports your rig to random map join triggers, filling everyone logs with errors."},
                 new Module { master = true, name = "Log Spam All V2", method = Overpowered.LogSpamTargets, toolTip = "Cycles the target range scores, filling everyone logs with errors. Requires master client."},
@@ -3151,7 +3151,7 @@ namespace iiMenu.Modules
                 new Module { name = "Search", method = Modules.Categories.Settings.Search, isTogglable = false, toolTip = "Lets you search for specific mods.", legal = true},
                 new Module { name = "Global Return", method = Modules.Categories.Settings.GlobalReturn, isTogglable = false, toolTip = "Returns you to the previous category.", legal = true},
                 new Module { name = "Info Screen", method = Modules.Categories.Settings.Debug, enableMethod = Modules.Categories.Settings.ShowDebug, disableMethod = Modules.Categories.Settings.HideDebug, toolTip = "Shows game and modding related information.", legal = true},
-                new Module { name = "Donate Button", method =() => { Notifications.Clear(); acceptedDonations = true; File.WriteAllText($"{PluginInfo.BaseDirectory}/iiMenu_HideDonationButton.txt", "true"); Prompt($"If you like this menu and would like to support, you should join our Patreon! ", () => Files.Start(PluginInfo.DonateMaster)); }, isTogglable = false, toolTip = "An advertisement for iiMenu's Patreon.", legal = true},
+                new Module { name = "Donate Button", method =() => { Notifications.Clear(); acceptedDonations = true; File.WriteAllText($"{PluginInfo.BaseDirectory}/Vorx_HideDonationButton.txt", "true"); Prompt($"If you like this menu and would like to support, you should check out the project on GitHub! ", () => Files.Start(PluginInfo.DonateMaster)); }, isTogglable = false, toolTip = "A link to the Vorx project page.", legal = true},
                 new Module { name = "Update Button", method =() => UpdatePrompt(), isTogglable = false, toolTip = "Prompts you to update the menu.", legal = true },
 
                 new Module { name = "Accept Prompt", method =() => { Notifications.Clear(); if (inTextInput) Modules.Categories.Settings.DestroyKeyboard(); CurrentPrompt.AcceptAction?.Invoke(); Modules.Categories.Settings.StopCurrentPrompt(); }, isTogglable = false, legal = true},
@@ -3224,7 +3224,7 @@ namespace iiMenu.Modules
                 new Module { name = "Smart Anti Report", enableMethod = Safety.EnableSmartAntiReport, disableMethod = Safety.DisableSmartAntiReport, toolTip = "Makes the anti report mods only activate in non-modded public lobbies."},
                 new Module { name = "Remember Reporters", method = Safety.FlagKnownReporters, enableMethod =() => Safety.rememberReporters = true, disableMethod =() => { Safety.rememberReporters = false; Safety.ClearReporterFlags(); }, toolTip = "Remembers who the anti report mods catch. When they are in a room again, their name turns red and you get a warning." },
                 new Module { name = "Anti Mute Button", enableMethod =() => Safety.antiMute = true, disableMethod =() => Safety.antiMute = false, toolTip = "Includes the mute button with the anti report mods." },
-                new Module { name = "Anti Force Friend", enableMethod =() => iiMenu.Patches.Safety.AntiForceFriend.enabled = true, disableMethod =() => iiMenu.Patches.Safety.AntiForceFriend.enabled = false, toolTip = "Prevents modders from instantly friending you through the friend machine without your consent." }
+                new Module { name = "Anti Force Friend", enableMethod =() => Vorx.Patches.Safety.AntiForceFriend.enabled = true, disableMethod =() => Vorx.Patches.Safety.AntiForceFriend.enabled = false, toolTip = "Prevents modders from instantly friending you through the friend machine without your consent." }
             },
 
             ["Temporary Category"] = new Module[] { },
@@ -3364,7 +3364,7 @@ namespace iiMenu.Modules
             {
                 new Module { name = "Exit External Photon Bots", method =() => CurrentCategoryName = "Movement Mods", isTogglable = false, toolTip = "Returns you back to the movement mods.", legal = true},
 
-                new Module { name = "Enable External Photon Bots", method = ExternalPhotonBots.Tick, enableMethod = ExternalPhotonBots.Enable, disableMethod = ExternalPhotonBots.Disable, toolTip = "Runs real external bot clients through the full auth chain. Accounts go in iisStupidMenu/PhotonBots/External/Accounts.", legal = true},
+                new Module { name = "Enable External Photon Bots", method = ExternalPhotonBots.Tick, enableMethod = ExternalPhotonBots.Enable, disableMethod = ExternalPhotonBots.Disable, toolTip = "Runs real external bot clients through the full auth chain. Accounts go in Vorx/PhotonBots/External/Accounts.", legal = true},
                 new Module { name = "External Photon Bots Status", label = true, displayName = "External Photon Bots are off", legal = true},
 
                 new Module { name = "External Bot Room", method =() => PromptText("What room should the bots join? Leave blank to use current room.", () => ExternalPhotonBots.Room = keyboardInput.IsNullOrEmpty() ? Core.Networking.RoomName : keyboardInput, null, "Done", "Cancel"), isTogglable = false, toolTip = "The room the external bots join. Case sensitive.", legal = true},
@@ -3489,17 +3489,17 @@ namespace iiMenu.Modules
             {
                 new Module { name = "Exit Credits", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page.", legal = true},
 
-                new Module { name = "iiDk", method =() => Files.Start("https://tianjo.cc/iidk"), isTogglable = false, toolTip = "iiDk is the creator of ii's <b>Stupid</b> Menu and its squared sequel, and has been working on it since 2023. He is also the current owner of iiDk², the Discord server.", legal = true},
-                new Module { name = "Kingofnetflix", isTogglable = false, toolTip = "Kingofnetflix is the creator of <b>Seralyth (Menu)</b>, and was a developer for the original ii's <b>Stupid</b> Menu. Quit modding and the modding community August 2026." },
-                new Module { name = "Twig", method =() => Files.Start("https://github.com/Twigcore"), isTogglable = false, toolTip = "Twig is the current owner of ii's Stupid Menu^2, previously a developer of ii's Stupid Menu^2." },
-                new Module { name = "D.10", method =() => Files.Start("https://tianjo.cc/openai"), isTogglable = false, toolTip = "D.10 is a current developer for ii's Stupid Menu^2, he mainly works on the frontend and mods." },
+                new Module { name = "Vorx", method =() => Files.Start("https://github.com/JaxIsWhat"), isTogglable = false, toolTip = "Vorx is the project behind <b>Vorx</b>, maintained by the community since 2023. The Discord server is linked from the project page.", legal = true},
+                new Module { name = "Kingofnetflix", isTogglable = false, toolTip = "Kingofnetflix is the creator of <b>Seralyth (Menu)</b>, and was a developer for the original <b>Vorx</b>. Quit modding and the modding community August 2026." },
+                new Module { name = "Twig", method =() => Files.Start("https://github.com/Twigcore"), isTogglable = false, toolTip = "Twig is the current owner of Vorx, previously a developer of Vorx." },
+                new Module { name = "D.10", method =() => Files.Start("https://tianjo.cc/openai"), isTogglable = false, toolTip = "D.10 is a current developer for Vorx, he mainly works on the frontend and mods." },
 
-                new Module { name = "Joseph", method =() => Files.Start("https://github.com/josephabyt"), isTogglable = false, toolTip = "Joseph has contributed to ii's <b>Stupid</b> Menu. He is the creator of many mods, like the debug screen, extenders, disable menu title, steam refund timer, and many more."},
-                new Module { name = "DrPerky", method =() => Files.Start("https://github.com/DrPerkyLegit"), isTogglable = false, toolTip = "DrPerky has contributed to ii's <b>Stupid</b> Menu. He helped me rewrite all of the visual mods."},
-                new Module { name = "ShibaGT", method =() => Files.Start("https://github.com/ShibaGT"), isTogglable = false, toolTip = "ShibaGT has contributed to ii's <b>Stupid</b> Menu. He gave me a coroutine manager, and created minor things for the menu."},
-                new Module { name = "TestofficialXD", method =() => Files.Start("https://github.com/TestofficialXD"), isTogglable = false, toolTip = "TestofficialXD has contributed to ii's <b>Stupid</b> Menu. He wrote the initial critter mods, and gave me the idea for Tag Sounds."},
-                new Module { name = "Leetus", method =() => Files.Start("https://github.com/leetus"), isTogglable = false, toolTip = "Leetus has contributed to ii's <b>Stupid</b> Menu. He made minor optimizations to mods in the menu."},
-                new Module { name = "ZlothY", method =() => Files.Start("https://github.com/ZlothY29IQ"), isTogglable = false, toolTip = "ZlothY has contributed to the original ii's <b>Stupid</b> Menu, and gave Kingofnetflix ideas and help throughout parts of <b>Seralyth (Menu)</b>."},
+                new Module { name = "Joseph", method =() => Files.Start("https://github.com/josephabyt"), isTogglable = false, toolTip = "Joseph has contributed to <b>Vorx</b>. He is the creator of many mods, like the debug screen, extenders, disable menu title, steam refund timer, and many more."},
+                new Module { name = "DrPerky", method =() => Files.Start("https://github.com/DrPerkyLegit"), isTogglable = false, toolTip = "DrPerky has contributed to <b>Vorx</b>. He helped me rewrite all of the visual mods."},
+                new Module { name = "ShibaGT", method =() => Files.Start("https://github.com/ShibaGT"), isTogglable = false, toolTip = "ShibaGT has contributed to <b>Vorx</b>. He gave me a coroutine manager, and created minor things for the menu."},
+                new Module { name = "TestofficialXD", method =() => Files.Start("https://github.com/TestofficialXD"), isTogglable = false, toolTip = "TestofficialXD has contributed to <b>Vorx</b>. He wrote the initial critter mods, and gave me the idea for Tag Sounds."},
+                new Module { name = "Leetus", method =() => Files.Start("https://github.com/leetus"), isTogglable = false, toolTip = "Leetus has contributed to <b>Vorx</b>. He made minor optimizations to mods in the menu."},
+                new Module { name = "ZlothY", method =() => Files.Start("https://github.com/ZlothY29IQ"), isTogglable = false, toolTip = "ZlothY has contributed to the original <b>Vorx</b>, and gave Kingofnetflix ideas and help throughout parts of <b>Seralyth (Menu)</b>."},
                 new Module { name = "Lucy", method =() => Files.Start("https://github.com/LucyLikesBananas"), isTogglable = false, toolTip = "Lucy helped with the virtual stump mods."},
                 new Module { name = "Seb", method =() => Files.Start("https://github.com/sebdasloth"), isTogglable = false, toolTip = "Seb helped with visual mods like <b>Wet World</b> and rig glows."},
                 new Module { name = "Cha554",method =() => Files.Start("https://github.com/Cha554"), isTogglable = false, toolTip = "Cha554 helped with development of Qubit, the base project."},
@@ -3832,7 +3832,7 @@ namespace iiMenu.Modules
         {
             if (!allowLegacy)
             {
-                iiMenu.Libraries.Core.Assets.LoadSoundFromURL($"{PluginInfo.ServerResourcePath}/Audio/Menu/danger.ogg", "Audio/Menu/danger.ogg", clip => Play2DAudio(clip, buttonClickVolume / 10f));
+                Vorx.Libraries.Core.Assets.LoadSoundFromURL($"{PluginInfo.ServerResourcePath}/Audio/Menu/danger.ogg", "Audio/Menu/danger.ogg", clip => Play2DAudio(clip, buttonClickVolume / 10f));
                 Prompt("The mods in this category are from older versions of the game and may not work, may be unstable, or may behave unexpectedly. Are you sure you would like to continue?",
                     () =>
                     {
@@ -4346,7 +4346,7 @@ namespace iiMenu.Modules
                     }
             }
 
-            iiMenu.Libraries.Interface.Notifications.arraylistVersion++;
+            Vorx.Libraries.Interface.Notifications.arraylistVersion++;
 
             if (!clickGUI)
                 SoftReloadMenu();
@@ -4808,7 +4808,7 @@ namespace iiMenu.Modules
     }
 }
 
-namespace iiMenu.Modules
+namespace Vorx.Modules
 {
 public class UpdateButtonText : MonoBehaviour
 {
@@ -4961,7 +4961,7 @@ public class UpdateButtonText : MonoBehaviour
             targetButtonText = targetButtonText.Replace(" <color=grey>[</color><color=green>", $" <color=grey>[</color><color={inputTextColor}>");
 
         if (button.master)
-            targetButtonText += $" {Bracket(iiMenu.Core.Networking.IsMasterClient ? inputTextColor : "red", "Master")}";
+            targetButtonText += $" {Bracket(Vorx.Core.Networking.IsMasterClient ? inputTextColor : "red", "Master")}";
 
         if (button.subscription)
             targetButtonText += $" {Bracket(GorillaTagScripts.SubscriptionManager.IsLocalSubscribed() ? inputTextColor : "yellow", "VIM")}";

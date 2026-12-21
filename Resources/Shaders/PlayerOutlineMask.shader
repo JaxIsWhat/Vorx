@@ -1,4 +1,4 @@
-Shader "iiMenu/PlayerOutlineMask"
+Shader "Vorx/PlayerOutlineMask"
 {
     SubShader
     {
@@ -14,11 +14,11 @@ Shader "iiMenu/PlayerOutlineMask"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
-            #pragma multi_compile _ IIMENU_STEREO_INSTANCING IIMENU_STEREO_MULTIVIEW
+            #pragma multi_compile _ VORX_STEREO_INSTANCING VORX_STEREO_MULTIVIEW
             #pragma target 3.5
-            #if defined(IIMENU_STEREO_INSTANCING)
+            #if defined(VORX_STEREO_INSTANCING)
             #define STEREO_INSTANCING_ON 1
-            #elif defined(IIMENU_STEREO_MULTIVIEW)
+            #elif defined(VORX_STEREO_MULTIVIEW)
             #define STEREO_MULTIVIEW_ON 1
             #endif
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"

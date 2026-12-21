@@ -1,4 +1,4 @@
-﻿namespace iiMenu.Libraries.DiscordRPC
+namespace Vorx.Libraries.DiscordRPC
 {
     [System.Flags]
     public enum EventType

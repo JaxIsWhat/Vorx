@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Entities/Grabbing.cs
+ * Vorx  Libraries/Entities/Grabbing.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,18 +19,18 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Categories;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Locomotion;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Categories;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Locomotion;
 using UnityEngine;
 using WebSocketSharp;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.Players;
+using static Vorx.Modules.Classes.GunLibrary;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// Forcibly grabbing other players' hands (and the mods that fling, bring or crash them once grabbed).
@@ -57,7 +57,7 @@ namespace iiMenu.Libraries.Entities
             {
                 if (!rig.isLocal)
                 {
-                    if (rig.leftHandLink.grabbedPlayer == iiMenu.Core.Networking.LocalPlayer || rig.rightHandLink.grabbedPlayer == iiMenu.Core.Networking.LocalPlayer)
+                    if (rig.leftHandLink.grabbedPlayer == Vorx.Core.Networking.LocalPlayer || rig.rightHandLink.grabbedPlayer == Vorx.Core.Networking.LocalPlayer)
                     {
                         bool grabbedOnLeft = References.LocalRig.leftHandLink.grabbedPlayer == rig.GetPlayer();
                         if (grabbedOnLeft ? rig.leftIndex.calcT > 0 : rig.rightIndex.calcT > 0)
@@ -96,7 +96,7 @@ namespace iiMenu.Libraries.Entities
             var localLink = isLeftHand ? References.LocalRig.leftHandLink : References.LocalRig.rightHandLink;
             var remoteLink = isLeftHand ? rig.leftHandLink : rig.rightHandLink;
 
-            if (remoteLink.grabbedPlayer != iiMenu.Core.Networking.LocalPlayer)
+            if (remoteLink.grabbedPlayer != Vorx.Core.Networking.LocalPlayer)
             {
                 if (grabDelay == 0)
                     grabDelay = remoteLink.rejectGrabsUntilTimestamp > Time.time ? remoteLink.rejectGrabsUntilTimestamp : Time.time + 1f;

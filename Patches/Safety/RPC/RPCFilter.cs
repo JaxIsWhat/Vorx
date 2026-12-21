@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/RPC/RPCFilter.cs
+ * Vorx  Patches/Safety/RPC/RPCFilter.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,11 +22,11 @@
 using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Collections.Generic;
 
-namespace iiMenu.Patches.Safety.RPC
+namespace Vorx.Patches.Safety.RPC
 {
     [HarmonyPatch(typeof(PhotonNetwork), nameof(PhotonNetwork.RPC), typeof(PhotonView), typeof(string), typeof(RpcTarget), typeof(Player), typeof(bool), typeof(object[]))]
     public class RPCFilter

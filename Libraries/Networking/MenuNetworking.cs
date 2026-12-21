@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/MenuNetworking.cs
+ * Vorx  Libraries/Networking/MenuNetworking.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,32 +19,32 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Modules;
-using iiMenu.Frontend.Colors;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Modules;
+using Vorx.Frontend.Colors;
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     /// <summary>
-    /// Shares a compact copy of the local menu through the player's custom properties (iisStupidMenu) and draws the
+    /// Shares a compact copy of the local menu through the player's custom properties (Vorx) and draws the
     /// menus of other users on their hands. Everything read from other players is untrusted: it is length-capped,
     /// stripped of rich text and clamped before it is used.
     /// </summary>
     [AddOnStart]
     public class MenuNetworking : MonoBehaviour
     {
-        public const string PropertyKey = "iisStupidMenu";
+        public const string PropertyKey = "Vorx";
 
         // Set by the Menu Networking mod. Off by default: nothing is sent or read until it is on.
         public static bool Enabled;
@@ -138,7 +138,7 @@ namespace iiMenu.Libraries.Networking
             Flag(27, backgroundColor.transparent);
             Flag(28, Frontend.Keyboard.disableSearchButton);
             Flag(29, disableReturnButton);
-            Flag(30, iiMenu.Modules.Categories.Settings.ShowHomeButton);
+            Flag(30, Vorx.Modules.Categories.Settings.ShowHomeButton);
             Flag(31, enableDebugButton);
 
             return string.Join(";",
@@ -169,7 +169,7 @@ namespace iiMenu.Libraries.Networking
                 Frontend.Keyboard.characterDistance.ToString(CultureInfo.InvariantCulture),
                 ColorUtility.ToHtmlStringRGBA(outlineColor),
                 fontCycle.ToString(CultureInfo.InvariantCulture),
-                iiMenu.Modules.Categories.Settings.fontStyleType.ToString(CultureInfo.InvariantCulture),
+                Vorx.Modules.Categories.Settings.fontStyleType.ToString(CultureInfo.InvariantCulture),
                 innerOutline || themeType == 32 ? "1" : "0");
         }
 
@@ -702,7 +702,7 @@ namespace iiMenu.Libraries.Networking
         private static void AddIcon(RemoteMenu remote, Transform canvas, string icon, Vector3 position, Color color, ExtGradient gradient)
         {
             if (!iconTextures.TryGetValue(icon, out Texture2D texture) || texture == null)
-                iconTextures[icon] = texture = iiMenu.Libraries.Core.Assets.LoadTextureFromResource($"{PluginInfo.ClientResourcePath}.{icon}.png");
+                iconTextures[icon] = texture = Vorx.Libraries.Core.Assets.LoadTextureFromResource($"{PluginInfo.ClientResourcePath}.{icon}.png");
 
             GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             UnityEngine.Object.Destroy(quad.GetComponent<MeshCollider>());
@@ -829,7 +829,7 @@ namespace iiMenu.Libraries.Networking
             float distance = stretch ? 0.1f : 0.8f / pageSize;
             float buttonSize = remote.Has(4) ? 0.1f : distance;
 
-            remote.root = new GameObject("iiMenu_RemoteMenu");
+            remote.root = new GameObject("Vorx_RemoteMenu");
             remote.layout = new GameObject("Layout").transform;
             remote.layout.SetParent(remote.root.transform, false);
             remote.layout.localRotation = MenuLayoutRotation;
@@ -949,7 +949,7 @@ namespace iiMenu.Libraries.Networking
 
                 if (!remote.Has(25))
                 {
-                    watermarkTexture ??= iiMenu.Libraries.Core.Assets.LoadTextureFromResource($"{PluginInfo.ClientResourcePath}.icon.png");
+                    watermarkTexture ??= Vorx.Libraries.Core.Assets.LoadTextureFromResource($"{PluginInfo.ClientResourcePath}.icon.png");
 
                     GameObject watermark = GameObject.CreatePrimitive(PrimitiveType.Quad);
                     UnityEngine.Object.Destroy(watermark.GetComponent<MeshCollider>());
@@ -1011,7 +1011,7 @@ namespace iiMenu.Libraries.Networking
         private static string FormatName(RemoteMenu remote, VRRig rig)
         {
             if (remote.template.Length == 0)
-                return "ii's Stupid Menu²";
+                return "Vorx";
 
             string name = remote.template;
             name = name.Replace("{page}", (remote.page + 1).ToString());

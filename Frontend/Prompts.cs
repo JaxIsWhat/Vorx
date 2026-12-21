@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/Prompts.cs
+/*
+ * Vorx  Frontend/Prompts.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,9 +19,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
@@ -29,17 +29,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Core.Files;
-using ButtonCollider = iiMenu.Frontend.Classes.ButtonCollider;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Core.Files;
+using ButtonCollider = Vorx.Frontend.Classes.ButtonCollider;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
     public static class Prompts
     {
@@ -122,7 +122,7 @@ namespace iiMenu.Frontend
                     case "webm":
                     case "mov":
                         {
-                            promptVideoPlayer = new GameObject("iiMenu_PromptVideoPlayer").AddComponent<VideoPlayer>();
+                            promptVideoPlayer = new GameObject("Vorx_PromptVideoPlayer").AddComponent<VideoPlayer>();
                             promptVideoPlayer.playOnAwake = false;
                             promptVideoPlayer.isLooping = true;
 

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Classes/OGTexturesDriver.cs
+ * Vorx  Modules/Classes/OGTexturesDriver.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,14 +21,14 @@
 
 #pragma warning disable CS0162
 
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
-namespace iiMenu.Modules.Classes
+namespace Vorx.Modules.Classes
 {
     [DefaultExecutionOrder(31000)]
     public class OGTexturesDriver : MonoBehaviour

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Plugin.cs
+ * Vorx  Plugin.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,22 +19,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
+using Vorx.Core;
 using UnityEngine;
 
-namespace iiMenu
+namespace Vorx
 {
     public static class Plugin
     {
         public static void Inject()
         {
-            var go = new GameObject("iiMenu");
+            var go = new GameObject("Vorx");
             go.AddComponent<Injector>();
         }
 
         public static void InjectDontDestroy()
         {
-            var go = new GameObject("iiMenu");
+            var go = new GameObject("Vorx");
             Object.DontDestroyOnLoad(go);
             go.AddComponent<Injector>();
         }

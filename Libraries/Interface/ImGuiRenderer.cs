@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Interface/ImGuiRenderer.cs
+ * Vorx  Libraries/Interface/ImGuiRenderer.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,10 +20,10 @@
  */
 
 using ImGuiNET;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Controls;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Controls;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,11 +33,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.XR;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 using Vec2 = System.Numerics.Vector2;
 using Vec4 = System.Numerics.Vector4;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     // Draws Dear ImGui into a RenderTexture. In VR the texture sits on a quad in the world and is clicked with the hand ray, on PC it is drawn over the screen.
     public class ImGuiRenderer : MonoBehaviour
@@ -93,7 +93,7 @@ namespace iiMenu.Libraries.Interface
 
             Shader shader = GameObj.FindShader("Sprites/Default") ?? GameObj.FindShader("UI/Default");
             drawMaterial = new Material(shader) { mainTexture = fontTexture };
-            commands = new CommandBuffer { name = "iiMenu_ImGui" };
+            commands = new CommandBuffer { name = "Vorx_ImGui" };
 
             if (XRSettings.isDeviceActive)
                 CreateQuad();
@@ -358,10 +358,10 @@ namespace iiMenu.Libraries.Interface
         {
             ImGui.SetNextWindowPos(Vec2.Zero);
             ImGui.SetNextWindowSize(new Vec2(TextureWidth, TextureHeight));
-            ImGui.Begin($"ii's Stupid Menu v{PluginInfo.Version}", ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoBringToFrontOnFocus);
+            ImGui.Begin($"Vorx v{PluginInfo.Version}", ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoBringToFrontOnFocus);
 
-            string searchLabel = iiMenu.Frontend.Keyboard.isSearching
-                ? $"Search: {iiMenu.Frontend.Keyboard.keyboardInput}{(Time.frameCount / 45 % 2 == 0 ? "|" : " ")}"
+            string searchLabel = Vorx.Frontend.Keyboard.isSearching
+                ? $"Search: {Vorx.Frontend.Keyboard.keyboardInput}{(Time.frameCount / 45 % 2 == 0 ? "|" : " ")}"
                 : "Search mods...";
 
             if (ImGui.Button(searchLabel, new Vec2(-1f, 0f)))
@@ -411,7 +411,7 @@ namespace iiMenu.Libraries.Interface
 
         private static IEnumerable<Module> CurrentModules()
         {
-            string search = iiMenu.Frontend.Keyboard.isSearching ? iiMenu.Frontend.Keyboard.keyboardInput.Replace(" ", "") : "";
+            string search = Vorx.Frontend.Keyboard.isSearching ? Vorx.Frontend.Keyboard.keyboardInput.Replace(" ", "") : "";
 
             if (search.Length > 0)
                 return Manager.modules.Values.SelectMany(list => list).Where(module => module != null && !module.label &&

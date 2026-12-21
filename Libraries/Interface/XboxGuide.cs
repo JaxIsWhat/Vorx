@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Interface/XboxGuide.cs
+/*
+ * Vorx  Libraries/Interface/XboxGuide.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,9 +34,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.XR;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     // A menu styled after the Xbox 360 Guide: tab strips on either side, a white list in the middle and button hints along the bottom
     public class XboxGuide : MonoBehaviour
@@ -98,7 +98,7 @@ namespace iiMenu.Libraries.Interface
         private bool previousVisible;
 
         public static GameObject CreateMenuObject() =>
-            new GameObject("iiMenu_XboxGuide").AddComponent<XboxGuide>().gameObject;
+            new GameObject("Vorx_XboxGuide").AddComponent<XboxGuide>().gameObject;
 
         public static void Enable()
         {
@@ -223,7 +223,7 @@ namespace iiMenu.Libraries.Interface
         private static TextMeshProUGUI Label(Transform parent, string text, Vector2 position, Vector2 size, float fontSize, Color color, TextAlignmentOptions alignment, FontStyles style = FontStyles.Normal)
         {
             TextMeshProUGUI label = NewRect("Label", parent, position, size).gameObject.AddComponent<TextMeshProUGUI>();
-            label.SafeSetFont(iiMenu.Frontend.Resources.Fonts.activeFont);
+            label.SafeSetFont(Vorx.Frontend.Resources.Fonts.activeFont);
             label.text = text;
             label.fontSize = fontSize;
             label.color = color;

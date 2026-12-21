@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/Telemetry/BacktraceSendReport.cs
+ * Vorx  Patches/Safety/Telemetry/BacktraceSendReport.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,9 +21,9 @@
 
 using Backtrace.Unity;
 using HarmonyLib;
-using static iiMenu.Patches.PatchHandler;
+using static Vorx.Patches.PatchHandler;
 
-namespace iiMenu.Patches.Safety.Telemetry
+namespace Vorx.Patches.Safety.Telemetry
 {
     /// <summary>
     /// Stops Backtrace crash uploads. SendReport is the one stable method every live report funnels

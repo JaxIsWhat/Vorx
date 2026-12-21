@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Categories/Room.cs
+/*
+ * Vorx  Modules/Categories/Room.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,40 +21,40 @@
 
 using GorillaNetworking;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Libraries.Networking.Rooms;
-using static iiMenu.Modules.Categories.Overpowered;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Libraries.Networking.Rooms;
+using static Vorx.Modules.Categories.Overpowered;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Room
     {
         #region Methods
         public static void KickNetTriggers()
         {
-            if (!iiMenu.Core.Networking.InRoom) return;
+            if (!Vorx.Core.Networking.InRoom) return;
 
             PhotonNetwork.CurrentRoom.IsVisible = true;
-            GameObject triggers = iiMenu.Extensions.GameObj.GetObject("Environment Objects/TriggerZones_Prefab/JoinRoomTriggers_Prefab");
+            GameObject triggers = Vorx.Extensions.GameObj.GetObject("Environment Objects/TriggerZones_Prefab/JoinRoomTriggers_Prefab");
             if (triggers != null)
                 triggers.SetActive(false);
         }
 
         public static void FixNetTriggers()
         {
-            if (!iiMenu.Core.Networking.InRoom) return;
+            if (!Vorx.Core.Networking.InRoom) return;
 
             PhotonNetwork.CurrentRoom.IsVisible = false;
-            GameObject triggers = iiMenu.Extensions.GameObj.GetObject("Environment Objects/TriggerZones_Prefab/JoinRoomTriggers_Prefab");
+            GameObject triggers = Vorx.Extensions.GameObj.GetObject("Environment Objects/TriggerZones_Prefab/JoinRoomTriggers_Prefab");
             if (triggers != null)
                 triggers.SetActive(true);
         }
@@ -180,7 +180,7 @@ namespace iiMenu.Modules.Categories
                 return;
 
             lobbyHopperDelay = Time.time + LobbyHopperInterval;
-            iiMenu.Libraries.Networking.Rooms.JoinRandom();
+            Vorx.Libraries.Networking.Rooms.JoinRandom();
         }
 
         public static void QueueRoom(string roomName)

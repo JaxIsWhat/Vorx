@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Gadgets/ChargeBlasterFire.cs
+ * Vorx  Patches/Gadgets/ChargeBlasterFire.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,14 +20,14 @@
  */
 
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Extensions;
+using Vorx.Core;
+using Vorx.Extensions;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.GameModes;
 
-namespace iiMenu.Patches.Gadgets
+namespace Vorx.Patches.Gadgets
 {
     [HarmonyPatch(typeof(SIGadgetChargeBlaster), nameof(SIGadgetChargeBlaster.FireProjectile))]
     public class ChargeBlasterFire

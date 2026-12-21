@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Safety/DisableMothershipSocket.cs
+/*
+ * Vorx  Patches/Safety/DisableMothershipSocket.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using HarmonyLib;
-using static iiMenu.Patches.PatchHandler;
+using static Vorx.Patches.PatchHandler;
 
-namespace iiMenu.Patches.Safety
+namespace Vorx.Patches.Safety
 {
     [PatchOnAwake]
     [HarmonyPatch(typeof(MothershipClientApiUnity), nameof(MothershipClientApiUnity.OpenNotificationsSocket))]

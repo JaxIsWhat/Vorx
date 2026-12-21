@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Regional/MiscMap.cs
+ * Vorx  Modules/Categories/Regional/MiscMap.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,18 +24,18 @@ using GorillaTagScripts.ScavengerHunt;
 using System.Linq;
 using Voxels;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Modules.Classes;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Security = iiMenu.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Classes.GunLibrary;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Modules.Categories.Regional
+namespace Vorx.Modules.Categories.Regional
 {
     public static class MiscMap
     {

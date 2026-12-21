@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Entities/GameEntities.cs
+ * Vorx  Libraries/Entities/GameEntities.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,27 +22,27 @@
 using Ionic.Zlib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Networking;
+using Vorx.Modules;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Extensions.Vectors;
-using static iiMenu.Libraries.Entities.Critters;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.Serialization;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Extensions.Vectors;
+using static Vorx.Libraries.Entities.Critters;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.Serialization;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// Low level helpers for spawning and crashing GameEntityManager entities (Ghost Reactor, Super Infection, custom maps).
@@ -76,7 +76,7 @@ namespace iiMenu.Libraries.Entities
         public static void CreateItem(object target, int hash, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angVelocity, long sendData = 0L, GameEntityManager manager = null)
         {
             GameEntityManager gameEntityManager = manager ?? ManagerRegistry.GameEntityManager;
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 if (gameEntityManager.m_RpcSpamChecks.m_callLimiters[(int)GameEntityManager.RPC.CreateItem].CanCallNow())
                 {
@@ -187,7 +187,7 @@ namespace iiMenu.Libraries.Entities
                     if (CritterCoroutine != null)
                         Coroutines.instance.StopCoroutine(CritterCoroutine);
 
-                    CritterCoroutine = Coroutines.instance.StartCoroutine(iiMenu.Modules.Categories.Overpowered.RopeEnableRig());
+                    CritterCoroutine = Coroutines.instance.StartCoroutine(Vorx.Modules.Categories.Overpowered.RopeEnableRig());
                 }
 
                 if (Vector3.Distance(entity.transform.position, ServerPos) < maxDistance && gameEntityManager.m_RpcSpamChecks.m_callLimiters[(int)GameEntityManager.RPC.CreateItem].CanCallNow())
@@ -204,7 +204,7 @@ namespace iiMenu.Libraries.Entities
         public static void CreateItems(object target, int[] hashes, Vector3[] positions, Quaternion[] rotations, long[] sendData = null, GameEntityManager manager = null)
         {
             GameEntityManager gameEntityManager = manager ?? ManagerRegistry.GameEntityManager;
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 if (gameEntityManager.m_RpcSpamChecks.m_callLimiters[(int)GameEntityManager.RPC.CreateItems].CanCallNow())
                 {

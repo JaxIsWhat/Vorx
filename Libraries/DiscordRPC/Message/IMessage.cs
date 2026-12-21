@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace iiMenu.Libraries.DiscordRPC.Message
+namespace Vorx.Libraries.DiscordRPC.Message
 {
     public abstract class IMessage
     {

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Gamemode/Paintbrawl.cs
+ * Vorx  Modules/Categories/Gamemode/Paintbrawl.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,21 +21,21 @@
 
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Libraries.Controls.Controllers;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Extensions.Players;
+using static Vorx.Libraries.Controls.Controllers;
 using Object = UnityEngine.Object;
 
-namespace iiMenu.Modules.Categories.Gamemode
+namespace Vorx.Modules.Categories.Gamemode
 {
     public static class Paintbrawl
     {
@@ -193,10 +193,10 @@ namespace iiMenu.Modules.Categories.Gamemode
         }
 
         public static void NoPaintbrawlCooldown() =>
-            iiMenu.Libraries.Networking.GameModes.SetPaintbrawlCooldowns(0f, 0f, 0f);
+            Vorx.Libraries.Networking.GameModes.SetPaintbrawlCooldowns(0f, 0f, 0f);
 
         public static void RestorePaintbrawlCooldown() =>
-            iiMenu.Libraries.Networking.GameModes.SetPaintbrawlCooldowns(0.5f, 0.2f, 1.5f);
+            Vorx.Libraries.Networking.GameModes.SetPaintbrawlCooldowns(0.5f, 0.2f, 1.5f);
 
         // Credits to Malachi_New <@1276116949893517363>
         public static void TeamBattle()

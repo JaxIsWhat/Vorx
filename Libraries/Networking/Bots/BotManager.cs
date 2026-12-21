@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/Bots/BotManager.cs
+ * Vorx  Libraries/Networking/Bots/BotManager.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace iiMenu.Libraries.Networking.Bots
+namespace Vorx.Libraries.Networking.Bots
 {
     /// <summary>
     /// Keeps the BotApi registry in sync with the live bot systems and provides

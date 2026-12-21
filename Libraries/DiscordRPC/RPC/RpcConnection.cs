@@ -1,16 +1,16 @@
-using iiMenu.Libraries.DiscordRPC.Entities;
-using iiMenu.Libraries.DiscordRPC.Helper;
-using iiMenu.Libraries.DiscordRPC.IO;
-using iiMenu.Libraries.DiscordRPC.Logging;
-using iiMenu.Libraries.DiscordRPC.Message;
-using iiMenu.Libraries.DiscordRPC.RPC.Commands;
-using iiMenu.Libraries.DiscordRPC.RPC.Payload;
+using Vorx.Libraries.DiscordRPC.Entities;
+using Vorx.Libraries.DiscordRPC.Helper;
+using Vorx.Libraries.DiscordRPC.IO;
+using Vorx.Libraries.DiscordRPC.Logging;
+using Vorx.Libraries.DiscordRPC.Message;
+using Vorx.Libraries.DiscordRPC.RPC.Commands;
+using Vorx.Libraries.DiscordRPC.RPC.Payload;
 using System;
 using System.Collections.Generic;
 using System.Threading;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC
+namespace Vorx.Libraries.DiscordRPC.RPC
 {
     internal class RpcConnection : IDisposable
     {

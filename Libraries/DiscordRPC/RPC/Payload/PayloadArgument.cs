@@ -1,7 +1,7 @@
-﻿using Valve.Newtonsoft.Json;
+using Valve.Newtonsoft.Json;
 using Valve.Newtonsoft.Json.Linq;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC.Payload
+namespace Vorx.Libraries.DiscordRPC.RPC.Payload
 {
     internal class ArgumentPayload : IPayload
     {

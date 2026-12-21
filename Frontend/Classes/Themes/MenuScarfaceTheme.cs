@@ -1,13 +1,13 @@
-using iiMenu.Extensions;
-using iiMenu.Modules;
+using Vorx.Extensions;
+using Vorx.Modules;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Modules.Categories.Settings;
+using static Vorx.Frontend.Settings;
+using static Vorx.Modules.Categories.Settings;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public sealed class MenuScarfaceTheme : MonoBehaviour
     {
@@ -46,8 +46,8 @@ namespace iiMenu.Frontend.Classes
             {
                 title.text = "SCARFACE";
                 title.fontStyle = FontStyles.Bold;
-                if (iiMenu.Frontend.Resources.Fonts.Anton != null)
-                    title.font = iiMenu.Frontend.Resources.Fonts.Anton;
+                if (Vorx.Frontend.Resources.Fonts.Anton != null)
+                    title.font = Vorx.Frontend.Resources.Fonts.Anton;
             }
 
             Shader shader = Shader.Find("Sprites/Default");

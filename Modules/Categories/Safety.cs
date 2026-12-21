@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Safety.cs
+ * Vorx  Modules/Categories/Safety.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,13 +21,13 @@
 
 using ExitGames.Client.Photon;
 using GorillaExtensions;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Patches.Netcode;
-using iiMenu.Patches.Safety.AntiBan;
-using iiMenu.Patches.Safety.AntiCheat;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Patches.Netcode;
+using Vorx.Patches.Safety.AntiBan;
+using Vorx.Patches.Safety.AntiCheat;
 using Photon.Pun;
 using Photon.Realtime;
 using Photon.Voice.Unity;
@@ -37,20 +37,20 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
-using Microphone = iiMenu.Modules.Categories.Sound.Microphone;
+using Microphone = Vorx.Modules.Categories.Sound.Microphone;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Safety
     {
@@ -245,7 +245,7 @@ namespace iiMenu.Modules.Categories
                 if (!CheckAutoBanListForName.CheckBanList(PhotonNetwork.LocalPlayer.NickName))
                 {
                     Notifications.SendFormat("red", "WARNING", $"Your name, {PhotonNetwork.LocalPlayer.NickName}, is not allowed. It has been reset for your safety.");
-                    ChangeName(iiMenu.Extensions.Random.RandomString(8));
+                    ChangeName(Vorx.Extensions.Random.RandomString(8));
                 }
             }
 
@@ -509,7 +509,7 @@ namespace iiMenu.Modules.Categories
                 }
 
                 if (!antiReportTags.ContainsKey(rig))
-                    antiReportTags.Add(rig, Visual.CreateNameTag("iiMenu_AntiReportTag"));
+                    antiReportTags.Add(rig, Visual.CreateNameTag("Vorx_AntiReportTag"));
 
                 GameObject tag = antiReportTags[rig];
                 TMPro.TextMeshPro tmp = tag.GetOrAddComponent<TMPro.TextMeshPro>();
@@ -1299,7 +1299,7 @@ namespace iiMenu.Modules.Categories
 
         public static void ChangeIdentityCustom()
         {
-            string[] names = { "goldentrophy", "me" };
+            string[] names = { "Vorx", "me" };
             Color[] colors = { new Color32(255, 128, 0, 255), Color.white };
 
             string fileName = $"{PluginInfo.BaseDirectory}/CustomIdentities.txt";
@@ -1310,7 +1310,7 @@ namespace iiMenu.Modules.Categories
                 colors = data[1].Split(";").Select(HexToColor).ToArray();
             }
             else
-                File.WriteAllText(fileName, "iiMenu;me\nff8000;ffffff");
+                File.WriteAllText(fileName, "Vorx;me\nff8000;ffffff");
 
             string name = names[Random.Range(0, names.Length)];
             Color color = colors[Random.Range(0, colors.Length)];
@@ -1457,7 +1457,7 @@ namespace iiMenu.Modules.Categories
             Important.lastSteam = playerOnSteam;
         }
 
-        private static readonly string watchlistPath = $"{PluginInfo.BaseDirectory}/iiMenu_Watchlist.txt";
+        private static readonly string watchlistPath = $"{PluginInfo.BaseDirectory}/Vorx_Watchlist.txt";
         private static HashSet<string> watchlist;
         private static float watchdogDelay;
 
@@ -1505,7 +1505,7 @@ namespace iiMenu.Modules.Categories
 
                 watchdogDelay = Time.time + 5f;
                 Notifications.SendFormat("red", "WATCHDOG", "A watched player is here. Leaving.");
-                iiMenu.Libraries.Networking.Rooms.JoinRandom();
+                Vorx.Libraries.Networking.Rooms.JoinRandom();
                 break;
             }
         }

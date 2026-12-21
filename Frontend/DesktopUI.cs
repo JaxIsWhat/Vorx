@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/DesktopUI.cs
+/*
+ * Vorx  Frontend/DesktopUI.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,26 +20,26 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Libraries.Networking;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Core.Assets;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Core.Assets;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
 
     public sealed class DesktopUI : MonoBehaviour
@@ -119,7 +119,7 @@ namespace iiMenu.Frontend
             textInput = canvas.Find("ControlUI/TextInput")?.GetComponent<TMP_InputField>();
 
             if (textInput != null)
-                textInput.text = "goldentrophy";
+                textInput.text = "Vorx";
 
             Button queueButton = canvas.Find("ControlUI/QueueButton")?.GetComponent<Button>();
             queueButton?.onClick.AddListener(() => Room.QueueRoom(textInput?.text ?? ""));
@@ -395,7 +395,7 @@ namespace iiMenu.Frontend
                 if (title != null) title.color = textColors[0].GetCurrentColor();
             }
 
-            if (!(Time.time > uiUpdateDelay || seenArraylistVersion != iiMenu.Libraries.Interface.Notifications.arraylistVersion)) return;
+            if (!(Time.time > uiUpdateDelay || seenArraylistVersion != Vorx.Libraries.Interface.Notifications.arraylistVersion)) return;
 
             Texture2D watermarkTexture = customWatermark ?? watermarkImage;
             if (watermark != null && watermarkTexture != null && (watermark.sprite == null || watermark.sprite.texture == null || watermark.sprite.texture != watermarkTexture))
@@ -435,7 +435,7 @@ namespace iiMenu.Frontend
             }
 
             uiUpdateDelay = Time.time + (advancedArraylist ? 0.1f : 0.5f);
-            seenArraylistVersion = iiMenu.Libraries.Interface.Notifications.arraylistVersion;
+            seenArraylistVersion = Vorx.Libraries.Interface.Notifications.arraylistVersion;
 
             List<string> enabledMods = new List<string>();
             foreach (KeyValuePair<string, Module[]> category in Manager.modules)

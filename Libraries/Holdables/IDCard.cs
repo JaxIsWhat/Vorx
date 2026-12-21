@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Holdables/IDCard.cs
+ * Vorx  Libraries/Holdables/IDCard.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,15 +19,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Libraries.Controls.Controllers;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Libraries.Controls.Controllers;
 
-namespace iiMenu.Libraries.Holdables
+namespace Vorx.Libraries.Holdables
 {
     /// <summary>
     /// Mods that control the beach ID card holdable.
@@ -58,7 +58,7 @@ namespace iiMenu.Libraries.Holdables
 
             if (!card.IsMyItem() && (card.Dropped() || (int)card.currentState == 0))
             {
-                if (!iiMenu.Core.Networking.IsMasterClient)
+                if (!Vorx.Core.Networking.IsMasterClient)
                 {
                     Notifications.SendFormat("yellow", "ID CARD", "Trying to get ownership of the card, please be patient.");
                     return false;
@@ -68,7 +68,7 @@ namespace iiMenu.Libraries.Holdables
                 return false;
             }
 
-            if (card.IsMyItem() || !iiMenu.Core.Networking.InRoom)
+            if (card.IsMyItem() || !Vorx.Core.Networking.InRoom)
             {
                 References.LocalRig.enabled = true;
                 card.maxDistanceFromOriginBeforeRespawn = float.MaxValue;

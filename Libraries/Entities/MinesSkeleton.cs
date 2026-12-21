@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Entities/MinesSkeleton.cs
+ * Vorx  Libraries/Entities/MinesSkeleton.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,12 +19,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
+using static Vorx.Extensions.GameObj;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// Mods that control the Second Look Skeleton, the ghost inside the mines maze.

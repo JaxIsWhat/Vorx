@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace iiMenu.Libraries.DiscordRPC.IO
+namespace Vorx.Libraries.DiscordRPC.IO
 {
     public static class PipeLocation
     {

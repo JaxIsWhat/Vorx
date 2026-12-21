@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Classes/WetWorldDriver.cs
+ * Vorx  Modules/Classes/WetWorldDriver.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,8 +21,8 @@
 
 #pragma warning disable CS0162
 
-using iiMenu.Core;
-using iiMenu.Frontend;
+using Vorx.Core;
+using Vorx.Frontend;
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -31,7 +31,7 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace iiMenu.Modules.Classes
+namespace Vorx.Modules.Classes
 {
     [DefaultExecutionOrder(32000)]
     public class WetWorldDriver : MonoBehaviour

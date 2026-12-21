@@ -1,8 +1,8 @@
-﻿using iiMenu.Libraries.DiscordRPC.Converters;
+using Vorx.Libraries.DiscordRPC.Converters;
 using Valve.Newtonsoft.Json;
 using Valve.Newtonsoft.Json.Linq;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC.Payload
+namespace Vorx.Libraries.DiscordRPC.RPC.Payload
 {
     internal class EventPayload : IPayload
     {

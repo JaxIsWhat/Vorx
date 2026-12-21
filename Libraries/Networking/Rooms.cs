@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Networking/Rooms.cs
+/*
+ * Vorx  Libraries/Networking/Rooms.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,21 +23,21 @@ using GorillaGameModes;
 using GorillaNetworking;
 using GorillaTagScripts;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Categories;
 using System;
 using System.Collections;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using static iiMenu.Extensions.Random;
+using static Vorx.Extensions.Random;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     public static class Rooms
     {
@@ -46,7 +46,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void JoinRandom()
         {
-            if (iiMenu.Core.Networking.InRoom)
+            if (Vorx.Core.Networking.InRoom)
             {
                 ManagerRegistry.NetworkSystem.ReturnToSinglePlayer();
                 Coroutines.instance.StartCoroutine(JoinRandomDelay());
@@ -132,7 +132,7 @@ namespace iiMenu.Libraries.Networking
 
         public static async Task ForceCreateRoom(string name, RoomConfig options)
         {
-            if (iiMenu.Core.Networking.InRoom)
+            if (Vorx.Core.Networking.InRoom)
                 await ManagerRegistry.NetworkSystem.ReturnToSinglePlayer();
 
             await (ManagerRegistry.NetworkSystem as NetworkSystemPUN).TryCreateRoom(name, options);

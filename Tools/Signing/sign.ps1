@@ -1,4 +1,4 @@
-param([switch]$Keygen, [int]$Serial, [string[]]$Domains, [string]$Key = "$env:USERPROFILE/.iimenu/cloudpatch_private.xml")
+param([switch]$Keygen, [int]$Serial, [string[]]$Domains, [string]$Key = "$env:USERPROFILE/.vorx/cloudpatch_private.xml")
 
 if ($Keygen) {
     if (Test-Path $Key) { throw "Key already exists at $Key" }

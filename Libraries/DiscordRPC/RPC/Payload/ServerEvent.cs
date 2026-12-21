@@ -1,6 +1,6 @@
-﻿using iiMenu.Libraries.DiscordRPC.Converters;
+using Vorx.Libraries.DiscordRPC.Converters;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC.Payload
+namespace Vorx.Libraries.DiscordRPC.RPC.Payload
 {
     internal enum ServerEvent
     {

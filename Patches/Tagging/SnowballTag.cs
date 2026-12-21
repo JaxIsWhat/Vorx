@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Tagging/SnowballTag.cs
+ * Vorx  Patches/Tagging/SnowballTag.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 using HarmonyLib;
-using iiMenu.Extensions;
-using iiMenu.Modules.Categories.Gamemode;
+using Vorx.Extensions;
+using Vorx.Modules.Categories.Gamemode;
 using UnityEngine;
 
-namespace iiMenu.Patches.Tagging
+namespace Vorx.Patches.Tagging
 {
     [HarmonyPatch(typeof(SlingshotProjectile), nameof(SlingshotProjectile.OnTriggerEnter))]
     public class SnowballTag

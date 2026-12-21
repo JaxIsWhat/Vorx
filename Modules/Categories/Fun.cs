@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Fun.cs
+ * Vorx  Modules/Categories/Fun.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,19 +27,19 @@ using GorillaLocomotion.Swimming;
 using GorillaNetworking;
 using GorillaTagScripts;
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Holdables;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
-using iiMenu.Patches.Rigs;
-using iiMenu.Patches.Voice;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Holdables;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
+using Vorx.Patches.Rigs;
+using Vorx.Patches.Voice;
 using Photon.Pun;
 using Photon.Realtime;
 using Photon.Voice;
@@ -53,34 +53,34 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.Rendering;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Transcription;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Entities.Blocks;
-using static iiMenu.Libraries.Entities.Cosmetics;
-using static iiMenu.Libraries.Holdables.Bugs;
-using static iiMenu.Libraries.Holdables.Hoverboards;
-using static iiMenu.Libraries.Holdables.LckCamera;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Audio = iiMenu.Modules.Categories.Sound.Audio;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Transcription;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Entities.Blocks;
+using static Vorx.Libraries.Entities.Cosmetics;
+using static Vorx.Libraries.Holdables.Bugs;
+using static Vorx.Libraries.Holdables.Hoverboards;
+using static Vorx.Libraries.Holdables.LckCamera;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
+using Audio = Vorx.Modules.Categories.Sound.Audio;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
-using Microphone = iiMenu.Modules.Categories.Sound.Microphone;
+using Microphone = Vorx.Modules.Categories.Sound.Microphone;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
-using Soundboard = iiMenu.Modules.Categories.Sound.Soundboard;
+using Security = Vorx.Core.Security;
+using Soundboard = Vorx.Modules.Categories.Sound.Soundboard;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static partial class Fun
     {
@@ -832,7 +832,7 @@ namespace iiMenu.Modules.Categories
         {
             if (FreeCamObject == null)
             {
-                FreeCamObject = new GameObject("iiMenu_CameraObj");
+                FreeCamObject = new GameObject("Vorx_CameraObj");
                 FreeCamObject.transform.position = References.HeadCollider.transform.position;
             }
 
@@ -857,7 +857,7 @@ namespace iiMenu.Modules.Categories
         {
             if (FreeCamObject == null)
             {
-                FreeCamObject = new GameObject("iiMenu_CameraObj");
+                FreeCamObject = new GameObject("Vorx_CameraObj");
                 FreeCamObject.transform.position = References.HeadCollider.transform.position;
             }
 
@@ -873,7 +873,7 @@ namespace iiMenu.Modules.Categories
         {
             if (FreeCamObject == null)
             {
-                FreeCamObject = new GameObject("iiMenu_CameraObj");
+                FreeCamObject = new GameObject("Vorx_CameraObj");
                 FreeCamObject.transform.position = References.HeadCollider.transform.position;
             }
 
@@ -889,7 +889,7 @@ namespace iiMenu.Modules.Categories
         {
             if (FreeCamObject == null)
             {
-                FreeCamObject = new GameObject("iiMenu_CameraObj");
+                FreeCamObject = new GameObject("Vorx_CameraObj");
                 FreeCamObject.transform.position = References.HeadCollider.transform.position;
             }
 
@@ -968,7 +968,7 @@ namespace iiMenu.Modules.Categories
                 {
                     if (FreeCamObject == null)
                     {
-                        FreeCamObject = new GameObject("iiMenu_CameraObj");
+                        FreeCamObject = new GameObject("Vorx_CameraObj");
                         FreeCamObject.transform.position = References.HeadCollider.transform.position;
                     }
 
@@ -1141,7 +1141,7 @@ namespace iiMenu.Modules.Categories
 
         public static void AutoReporting()
         {
-            if (!iiMenu.Core.Networking.InRoom || autoReportList.Count == 0)
+            if (!Vorx.Core.Networking.InRoom || autoReportList.Count == 0)
                 return;
 
             foreach (NetPlayer player in ManagerRegistry.NetworkSystem.PlayerListOthers)
@@ -1803,7 +1803,7 @@ namespace iiMenu.Modules.Categories
         public static void ApplySplashSize(int index) => SplashSize = SplashSizeValues[index];
 
         public static void CustomVirtualStumpVideo() =>
-            virtualStumpAd ??= new GameObject("iiMenu_VirtualStumpAd").AddComponent<VirtualStumpAd>();
+            virtualStumpAd ??= new GameObject("Vorx_VirtualStumpAd").AddComponent<VirtualStumpAd>();
 
         public static void DisableCustomVirtualStumpVideo()
         {
@@ -2210,7 +2210,7 @@ namespace iiMenu.Modules.Categories
                     case 0:
                         {
                             ThrowableBug targetBug = bug;
-                            GameObject bugSpamObject = new GameObject("iiMenu_BugSpamObject");
+                            GameObject bugSpamObject = new GameObject("Vorx_BugSpamObject");
                             bugSpamObject.transform.localScale = Vector3.one * 0.2f;
                             bugSpamObject.layer = References.PhysicsLayer;
 
@@ -2244,7 +2244,7 @@ namespace iiMenu.Modules.Categories
                     case 1:
                         {
                             ThrowableBug targetBug = firefly;
-                            GameObject bugSpamObject = new GameObject("iiMenu_FireflySpamObject");
+                            GameObject bugSpamObject = new GameObject("Vorx_FireflySpamObject");
                             bugSpamObject.transform.localScale = Vector3.one * 0.2f;
                             bugSpamObject.layer = References.PhysicsLayer;
 
@@ -2284,7 +2284,7 @@ namespace iiMenu.Modules.Categories
                             if (camera == null)
                                 break;
 
-                            GameObject cameraSpamObject = new GameObject("iiMenu_CameraSpamObject");
+                            GameObject cameraSpamObject = new GameObject("Vorx_CameraSpamObject");
                             cameraSpamObject.transform.localScale = Vector3.one * 0.2f;
                             cameraSpamObject.layer = References.PhysicsLayer;
 
@@ -2309,7 +2309,7 @@ namespace iiMenu.Modules.Categories
 
                             rigidbody.useGravity = !Manager.GetIndex("Zero Gravity Bugs").enabled;
 
-                            iiMenu.Libraries.Holdables.LckCamera.Drive(camera, true);
+                            Vorx.Libraries.Holdables.LckCamera.Drive(camera, true);
 
                             camera.gameObject.GetOrAddComponent<ClampPosition>().targetTransform = cameraSpamObject.transform;
 
@@ -2326,7 +2326,7 @@ namespace iiMenu.Modules.Categories
                             if (camera == null)
                                 break;
 
-                            GameObject cameraSpamObject = new GameObject("iiMenu_CameraSpamObject");
+                            GameObject cameraSpamObject = new GameObject("Vorx_CameraSpamObject");
                             cameraSpamObject.transform.localScale = Vector3.one * 0.2f;
                             cameraSpamObject.layer = References.PhysicsLayer;
 
@@ -2351,7 +2351,7 @@ namespace iiMenu.Modules.Categories
 
                             rigidbody.useGravity = !Manager.GetIndex("Zero Gravity Bugs").enabled;
 
-                            iiMenu.Libraries.Holdables.LckCamera.Drive(camera, true);
+                            Vorx.Libraries.Holdables.LckCamera.Drive(camera, true);
 
                             camera.gameObject.GetOrAddComponent<ClampPosition>().targetTransform = cameraSpamObject.transform;
 
@@ -2687,7 +2687,7 @@ namespace iiMenu.Modules.Categories
             NameCycle(new[] { RandomString(8) });
         public static void EnableCustomNameCycle()
         {
-            var path = $"{PluginInfo.BaseDirectory}/iiMenu_CustomNameCycle.txt";
+            var path = $"{PluginInfo.BaseDirectory}/Vorx_CustomNameCycle.txt";
             if (File.Exists(path))
             {
                 names = File.ReadAllText(path)
@@ -5002,7 +5002,7 @@ $@"{largeNewLine}
             {
                 var room = PhotonNetwork.CurrentRoom?.Name;
                 if (string.IsNullOrEmpty(room)) { Notifications.Send("not in a room", 2); return; }
-                iiMenu.Libraries.Networking.Rooms.JoinRoom(room, GorillaNetworking.JoinType.Solo);
+                Vorx.Libraries.Networking.Rooms.JoinRoom(room, GorillaNetworking.JoinType.Solo);
                 Notifications.Send("rejoining " + room, 2);
             }
             catch { Notifications.Send("rejoin failed", 2); }
@@ -5028,7 +5028,7 @@ $@"{largeNewLine}
         public static int TeleportDistanceIndex = 10;
         public static int LaunchStrengthIndex = 14;
         public static void SetTagRadius(int v) => TagRadiusIndex = v;
-        public static void SetVelBoost(int v) { VelBoostIndex = v; iiMenu.Patches.Locomotion.VelMaxBoost.Multiplier = v / 10f; }
+        public static void SetVelBoost(int v) { VelBoostIndex = v; Vorx.Patches.Locomotion.VelMaxBoost.Multiplier = v / 10f; }
         public static void SetJaronaForce(int v) => JaronaForceIndex = v;
         public static void SetTeleportDistance(int v) => TeleportDistanceIndex = v;
         public static void SetLaunchStrength(int v) => LaunchStrengthIndex = v;

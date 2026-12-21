@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Audio/Voices.cs
+/*
+ * Vorx  Libraries/Audio/Voices.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 using Photon.Voice;
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace iiMenu.Libraries.Audio
+namespace Vorx.Libraries.Audio
 {
     public class Voices : IAudioReader<float>
     {
@@ -272,7 +272,7 @@ namespace iiMenu.Libraries.Audio
                     MuteMicrophone = disableMicrophone,
                     Volume = clipVolume,
                     Speed = clipSpeed,
-                    Looping = iiMenu.Modules.Categories.Sound.Soundboard.LoopAudio
+                    Looping = Vorx.Modules.Categories.Sound.Soundboard.LoopAudio
                 };
 
                 lock (audioClipsLock)

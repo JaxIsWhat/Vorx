@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Safety/Web/Patch_HttpClient.cs
+/*
+ * Vorx  Patches/Safety/Web/Patch_HttpClient.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace iiMenu.Patches.Safety.Web
+namespace Vorx.Patches.Safety.Web
 {
     [PatchHandler.SecurityPatch]
     [HarmonyPatch(typeof(HttpClient), nameof(HttpClient.SendAsync), new[] { typeof(HttpRequestMessage), typeof(CancellationToken) })]
@@ -40,7 +40,7 @@ namespace iiMenu.Patches.Safety.Web
 
                 var response = new HttpResponseMessage(HttpStatusCode.Forbidden)
                 {
-                    Content = new StringContent("This request has been blocked by ii's Stupid Menu^2, as it has been marked as a unsafe site.")
+                    Content = new StringContent("This request has been blocked by Vorx, as it has been marked as a unsafe site.")
                 };
 
                 __result = Task.FromResult(response);

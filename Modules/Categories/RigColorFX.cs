@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/RigColorFX.cs
+ * Vorx  Modules/Categories/RigColorFX.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using UnityEngine;
-using iiMenu.Core;
+using Vorx.Core;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     /// <summary>
     /// Client-side rig color effects: extreme "cursed" color combos (NaN, ±infinity,

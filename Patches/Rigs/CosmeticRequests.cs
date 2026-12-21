@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Rigs/CosmeticRequests.cs
+ * Vorx  Patches/Rigs/CosmeticRequests.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,16 +22,16 @@
 using GorillaNetworking;
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Networking;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Networking;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
 
-namespace iiMenu.Patches.Rigs
+namespace Vorx.Patches.Rigs
 {
-    using Cosmetics = iiMenu.Libraries.Entities.Cosmetics;
+    using Cosmetics = Vorx.Libraries.Entities.Cosmetics;
     [HarmonyPatch(typeof(VRRig), nameof(VRRig.RequestCosmetics))]
     public class CosmeticRequests
     {

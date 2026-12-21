@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Sound/MidiPlayer.cs
+ * Vorx  Modules/Categories/Sound/MidiPlayer.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,23 +20,23 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace iiMenu.Modules.Categories.Sound
+namespace Vorx.Modules.Categories.Sound
 {
     /// <summary>
     /// A fully networked MIDI player that plays Standard MIDI Files through the
     /// game's own hand tap / crystal / piano / drum sounds (RPC_PlayHandTap).
-    /// Drop .mid, .mod, .xm, .it, .mptm, .s3m or .med files into iisStupidMenu/MIDI and press Reload MIDIs.
+    /// Drop .mid, .mod, .xm, .it, .mptm, .s3m or .med files into Vorx/MIDI and press Reload MIDIs.
     /// </summary>
     public static class MidiPlayer
     {
@@ -251,7 +251,7 @@ namespace iiMenu.Modules.Categories.Sound
             if (networked && Networking.InRoom)
             {
                 References.MyRigView?.SendRPC("RPC_PlayHandTap", RpcTarget.All, index, false, volume);
-                iiMenu.Core.Security.RPCProtection();
+                Vorx.Core.Security.RPCProtection();
             }
             else
             {
@@ -372,7 +372,7 @@ namespace iiMenu.Modules.Categories.Sound
                 Manager.CurrentCategoryName = "MIDI Library";
             }
 
-            iiMenu.Core.Security.GetHttp($"{PluginInfo.ServerResourcePath}/MIDI/MidiLibrary.json", json =>
+            Vorx.Core.Security.GetHttp($"{PluginInfo.ServerResourcePath}/MIDI/MidiLibrary.json", json =>
             {
                 var library = Valve.Newtonsoft.Json.Linq.JArray.Parse(json);
 
@@ -422,7 +422,7 @@ namespace iiMenu.Modules.Categories.Sound
 
         private static IEnumerator DownloadThenReload(string url, string filePath, string fileName, string displayName)
         {
-            yield return iiMenu.Libraries.Core.Assets.DownloadToFile(url, filePath, fileName);
+            yield return Vorx.Libraries.Core.Assets.DownloadToFile(url, filePath, fileName);
             if (File.Exists(filePath))
             {
                 Notifications.SendFormat("green", "MIDI", "Downloaded " + displayName + ".");

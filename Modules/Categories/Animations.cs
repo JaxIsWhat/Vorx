@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Animations.cs
+ * Vorx  Modules/Categories/Animations.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,20 +19,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.XR;
-using Logs = iiMenu.Core.Logs;
+using Logs = Vorx.Core.Logs;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Animations
     {

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Core/AssetBundleLoader.cs
+ * Vorx  Libraries/Core/AssetBundleLoader.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,12 +23,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using iiMenu.Libraries.Interface;
+using Vorx.Libraries.Interface;
 using UnityEngine;
-using static iiMenu.Frontend.Prompts;
-using Logs = iiMenu.Core.Logs;
+using static Vorx.Frontend.Prompts;
+using Logs = Vorx.Core.Logs;
 
-namespace iiMenu.Libraries.Core
+namespace Vorx.Libraries.Core
 {
     /// <summary>
     /// Fetches external AssetBundles at runtime and hands back the loaded bundle. A mod that ships content

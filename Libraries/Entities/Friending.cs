@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Entities/Friending.cs
+ * Vorx  Libraries/Entities/Friending.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
+using Vorx.Core;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
+using static Vorx.Extensions.GameObj;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// Exploits the friending station. The master normally only broadcasts
@@ -51,7 +51,7 @@ namespace iiMenu.Libraries.Entities
 
         public static void ForceFriend()
         {
-            if (!forceFriendEnabled || !iiMenu.Core.Networking.InRoom)
+            if (!forceFriendEnabled || !Vorx.Core.Networking.InRoom)
                 return;
 
             if (Time.time < nextForceFriend)

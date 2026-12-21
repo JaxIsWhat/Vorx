@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Interface/DropdownMenu.cs
+/*
+ * Vorx  Libraries/Interface/DropdownMenu.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -36,9 +36,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.XR;
 using Valve.Newtonsoft.Json;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     public class DropdownMenu : MonoBehaviour
     {
@@ -114,7 +114,7 @@ namespace iiMenu.Libraries.Interface
         private bool previousVisible;
 
         public static GameObject CreateMenuObject() =>
-            new GameObject("iiMenu_Dropdown").AddComponent<DropdownMenu>().gameObject;
+            new GameObject("Vorx_Dropdown").AddComponent<DropdownMenu>().gameObject;
 
         public static void Enable()
         {
@@ -183,7 +183,7 @@ namespace iiMenu.Libraries.Interface
             HeaderTexture.Apply();
         }
 
-        private static string SavePath => Path.Combine(PluginInfo.BaseDirectory, "iiMenu_Dropdown.json");
+        private static string SavePath => Path.Combine(PluginInfo.BaseDirectory, "Vorx_Dropdown.json");
 
         private class SavedWindow
         {
@@ -360,7 +360,7 @@ namespace iiMenu.Libraries.Interface
             rect.SetParent(parent, false);
             Place(rect, x, y, width, height);
             TextMeshProUGUI label = rect.gameObject.AddComponent<TextMeshProUGUI>();
-            label.SafeSetFont(iiMenu.Frontend.Resources.Fonts.activeFont);
+            label.SafeSetFont(Vorx.Frontend.Resources.Fonts.activeFont);
             label.text = text;
             label.fontSize = size;
             label.color = color;

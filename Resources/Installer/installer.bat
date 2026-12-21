@@ -6,13 +6,13 @@ setlocal enabledelayedexpansion
 chcp ANSI >nul
 
 cls
-title ii's Stupid Menu^^2 Installer // [#---------] Getting directory
+title Vorx Installer // [#---------] Getting directory
 color 0e
 
-set "RELEASE_API=https://tianjo.cc/api/v1/repos/goldentrophy/iis.Stupid.Menu/releases/latest"
-set "CONFIG_URL=https://tianjo.cc/goldentrophy/iis.Stupid.Menu/raw/branch/master/Resources/Git/BepInEx.cfg"
+set "RELEASE_API=https://api.github.com/repos/JaxIsWhat/Vorx/releases/latest"
+set "CONFIG_URL=https://raw.githubusercontent.com/JaxIsWhat/Vorx/master/Resources/Git/BepInEx.cfg"
 set "BEPINEX_URL=https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip"
-set "PLUGIN_NAME=iis_Stupid_Menu.dll"
+set "PLUGIN_NAME=Vorx.dll"
 
 :: Thanks to tdcvoid for telling me the new path for Oculus
 set "gamePath="
@@ -44,7 +44,7 @@ set "zipPath=%TEMP%\BPNX54234.zip"
 
 color 0e
 cls
-title ii's Stupid Menu^^2 Installer // [###-------] Downloading BepInEx
+title Vorx Installer // [###-------] Downloading BepInEx
 curl -fL "%BEPINEX_URL%" -o "%zipPath%"
 if errorlevel 1 (
     color 0c
@@ -54,7 +54,7 @@ if errorlevel 1 (
 )
 
 cls
-title ii's Stupid Menu^^2 Installer // [####------] Extracting BepInEx
+title Vorx Installer // [####------] Extracting BepInEx
 powershell -NoProfile -Command "Expand-Archive -Path '%zipPath%' -DestinationPath '%gamePath%' -Force"
 del "%zipPath%"
 
@@ -62,11 +62,11 @@ if not exist "%gamePath%\BepInEx\config" mkdir "%gamePath%\BepInEx\config"
 if not exist "%gamePath%\BepInEx\plugins" mkdir "%gamePath%\BepInEx\plugins"
 
 cls
-title ii's Stupid Menu^^2 Installer // [#####-----] Downloading latest config
+title Vorx Installer // [#####-----] Downloading latest config
 curl -fL "%CONFIG_URL%" -o "%gamePath%\BepInEx\config\BepInEx.cfg"
 
 cls
-title ii's Stupid Menu^^2 Installer // [#######---] Fetching latest release
+title Vorx Installer // [#######---] Fetching latest release
 set "pluginUrl="
 for /f "usebackq delims=" %%i in (`powershell -NoProfile -Command "(Invoke-RestMethod -Uri '%RELEASE_API%').assets | Where-Object { $_.name -eq '%PLUGIN_NAME%' } | Select-Object -First 1 -ExpandProperty browser_download_url"`) do set "pluginUrl=%%i"
 
@@ -78,8 +78,8 @@ if not defined pluginUrl (
 )
 
 cls
-title ii's Stupid Menu^^2 Installer // [########--] Downloading menu
-curl -fL "%pluginUrl%" -o "%gamePath%\BepInEx\plugins\ii's Stupid Menu.dll"
+title Vorx Installer // [########--] Downloading menu
+curl -fL "%pluginUrl%" -o "%gamePath%\BepInEx\plugins\Vorx.dll"
 if errorlevel 1 (
     color 0c
     echo Failed to download the latest release of the menu, please report to Discord
@@ -88,7 +88,7 @@ if errorlevel 1 (
 )
 
 cls
-title ii's Stupid Menu^^2 Installer // [##########] Finished
+title Vorx Installer // [##########] Finished
 echo Congratulations, you now have the menu!
 
 pause

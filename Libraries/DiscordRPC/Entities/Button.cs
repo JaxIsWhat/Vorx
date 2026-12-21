@@ -1,9 +1,9 @@
-﻿using iiMenu.Libraries.DiscordRPC.Exceptions;
+using Vorx.Libraries.DiscordRPC.Exceptions;
 using System;
 using System.Text;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.Entities
+namespace Vorx.Libraries.DiscordRPC.Entities
 {
     public class Button
     {

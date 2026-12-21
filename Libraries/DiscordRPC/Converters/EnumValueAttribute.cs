@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace iiMenu.Libraries.DiscordRPC.Converters
+namespace Vorx.Libraries.DiscordRPC.Converters
 {
     internal class EnumValueAttribute : Attribute
     {

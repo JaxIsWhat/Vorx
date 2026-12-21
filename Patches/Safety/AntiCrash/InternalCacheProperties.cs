@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/AntiCrash/InternalCacheProperties.cs
+ * Vorx  Patches/Safety/AntiCrash/InternalCacheProperties.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
 
-namespace iiMenu.Patches.Safety.AntiCrash
+namespace Vorx.Patches.Safety.AntiCrash
 {
     [HarmonyPatch(typeof(RoomInfo), nameof(RoomInfo.InternalCacheProperties))]
     public class InternalCacheProperties

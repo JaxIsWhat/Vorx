@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Audio/Sounds.cs
+/*
+ * Vorx  Libraries/Audio/Sounds.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,16 +19,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Core.Assets;
+using static Vorx.Core.Security;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Core.Assets;
 
-namespace iiMenu.Libraries.Audio
+namespace Vorx.Libraries.Audio
 {
     public static class Sounds
     {
@@ -291,7 +291,7 @@ namespace iiMenu.Libraries.Audio
                 {
                     case int rpcId:
                         References.LocalRig.PlayHandTapLocal(rpcId, rightHand, buttonClickVolume / 10f);
-                        if (iiMenu.Core.Networking.InRoom && serversidedButtonSounds)
+                        if (Vorx.Core.Networking.InRoom && serversidedButtonSounds)
                             References.MyRigView?.SendRPC("RPC_PlayHandTap", RpcTarget.Others, rpcId, rightHand, Mathf.Clamp(buttonClickVolume / 10f, 0f, 0.1f));
                         RPCProtection();
                         break;

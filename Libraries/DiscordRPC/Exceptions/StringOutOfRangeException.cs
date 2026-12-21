@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace iiMenu.Libraries.DiscordRPC.Exceptions
+namespace Vorx.Libraries.DiscordRPC.Exceptions
 {
     public class StringOutOfRangeException : Exception
     {

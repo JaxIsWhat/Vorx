@@ -1,6 +1,6 @@
-﻿using iiMenu.Libraries.DiscordRPC.RPC.Payload;
+using Vorx.Libraries.DiscordRPC.RPC.Payload;
 
-namespace iiMenu.Libraries.DiscordRPC.Message
+namespace Vorx.Libraries.DiscordRPC.Message
 {
     public class SubscribeMessage : IMessage
     {

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Admin.cs
+ * Vorx  Modules/Categories/Admin.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,33 +21,33 @@
 
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Modules.Categories.Experimental;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Console = iiMenu.Backend.Console;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Modules.Categories.Experimental;
+using static Vorx.Modules.Classes.GunLibrary;
+using Console = Vorx.Backend.Console;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Admin
     {
@@ -185,7 +185,7 @@ namespace iiMenu.Modules.Categories
             conductBoard.color = stumpTextColor;
             conductBoard.fontStyle = activeFontStyle;
 
-            iiMenu.Frontend.Core.FollowMenuSettings(conductBoard);
+            Vorx.Frontend.Core.FollowMenuSettings(conductBoard);
             if (showStumpUsers)
             {
                 if (PhotonNetwork.InRoom && ConsoleU.Loader.IsLocalAdmin && Time.unscaledTime >= nextStumpUserRefresh)
@@ -254,7 +254,7 @@ namespace iiMenu.Modules.Categories
             }
 
             string thankYouText = $"Thanks for using {(doCustomName ? Frontend.Core.FormatMenuName(customMenuName) : menuName)}!\n\nMenu status: " + conductStatus
-                + "\nMenu users online: " + iiMenu.Backend.ServerData.onlineUsers;
+                + "\nMenu users online: " + Vorx.Backend.ServerData.onlineUsers;
 
             if (conductBoard.text != thankYouText)
                 conductBoard.text = thankYouText;
@@ -385,7 +385,7 @@ namespace iiMenu.Modules.Categories
 
                 if (!menuUserTags.TryGetValue(rig, out GameObject tag))
                 {
-                    tag = new GameObject("iiMenu_MenuUserTag");
+                    tag = new GameObject("Vorx_MenuUserTag");
                     TextMeshPro text = tag.AddComponent<TextMeshPro>();
                     text.alignment = TMPro.TextAlignmentOptions.Center;
                     text.fontSize = 4.8f;

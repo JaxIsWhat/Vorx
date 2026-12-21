@@ -1,6 +1,6 @@
-﻿using iiMenu.Libraries.DiscordRPC.Entities;
+using Vorx.Libraries.DiscordRPC.Entities;
 
-namespace iiMenu.Libraries.DiscordRPC.Message
+namespace Vorx.Libraries.DiscordRPC.Message
 {
     public class PresenceMessage : IMessage
     {

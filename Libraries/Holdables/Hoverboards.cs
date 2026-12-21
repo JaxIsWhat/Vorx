@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Holdables/Hoverboards.cs
+/*
+ * Vorx  Libraries/Holdables/Hoverboards.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,27 +20,27 @@
  */
 
 using GorillaExtensions;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
 using Photon.Pun;
 using Photon.Realtime;
 using System;
 using System.Collections;
 using UnityEngine;
 using WebSocketSharp;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Fun;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Security = iiMenu.Core.Security;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Fun;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Libraries.Holdables
+namespace Vorx.Libraries.Holdables
 {
     public static class Hoverboards
     {
@@ -182,7 +182,7 @@ namespace iiMenu.Libraries.Holdables
         {
             ViewSerialization.OverrideSerialization = () =>
             {
-                if (iiMenu.Core.Networking.InRoom)
+                if (Vorx.Core.Networking.InRoom)
                 {
                     MassSerialize(true, new[] { References.LocalRig.GetPhotonView() });
 

@@ -1,4 +1,4 @@
-﻿namespace iiMenu.Libraries.DiscordRPC.Entities
+namespace Vorx.Libraries.DiscordRPC.Entities
 {
     public enum ActivityType
     {

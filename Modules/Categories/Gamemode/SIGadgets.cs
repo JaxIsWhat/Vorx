@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Gamemode/SIGadgets.cs
+ * Vorx  Modules/Categories/Gamemode/SIGadgets.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,33 +21,33 @@
 
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
-using static iiMenu.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.GameObj;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
-using static iiMenu.Core.Security;
-using Manager = iiMenu.Modules.Manager;
-using Module = iiMenu.Modules.Module;
+using Security = Vorx.Core.Security;
+using static Vorx.Core.Security;
+using Manager = Vorx.Modules.Manager;
+using Module = Vorx.Modules.Module;
 
-namespace iiMenu.Modules.Categories.Gamemode
+namespace Vorx.Modules.Categories.Gamemode
 {
     public static class SIGadgets
     {
@@ -805,7 +805,7 @@ namespace iiMenu.Modules.Categories.Gamemode
         // Credits to Malachi_New <@1276116949893517363>
         public static void BreakAudioAll()
         {
-            List<Player> inZone = PhotonNetwork.PlayerList.Where(p => p.IsLocal == false && InGhostReactor(iiMenu.Extensions.Players.GetVRRigFromPlayer(p))).ToList();
+            List<Player> inZone = PhotonNetwork.PlayerList.Where(p => p.IsLocal == false && InGhostReactor(Vorx.Extensions.Players.GetVRRigFromPlayer(p))).ToList();
             if (inZone.Count == 0)
             {
                 Notifications.SendFormat("red", "ERROR", "People must be in ghost reactor.");
@@ -858,7 +858,7 @@ namespace iiMenu.Modules.Categories.Gamemode
         /// </summary>
         public static void InstantCrashAll()
         {
-            List<Player> inZone = PhotonNetwork.PlayerList.Where(p => p.IsLocal == false && InGhostReactor(iiMenu.Extensions.Players.GetVRRigFromPlayer(p))).ToList();
+            List<Player> inZone = PhotonNetwork.PlayerList.Where(p => p.IsLocal == false && InGhostReactor(Vorx.Extensions.Players.GetVRRigFromPlayer(p))).ToList();
             if (inZone.Count == 0)
             {
                 Notifications.SendFormat("red", "ERROR", "People must be in ghost reactor.");
@@ -1036,7 +1036,7 @@ namespace iiMenu.Modules.Categories.Gamemode
         public static void EntityBrowser()
         {
             entityBrowserReturnCategory = Manager.CurrentCategoryName;
-            Fun.rememberdirectory = iiMenu.Frontend.Settings.pageNumber;
+            Fun.rememberdirectory = Vorx.Frontend.Settings.pageNumber;
 
             List<Module> buttons = new List<Module>
             {
@@ -1061,7 +1061,7 @@ namespace iiMenu.Modules.Categories.Gamemode
 
         public static void CloseEntityBrowser()
         {
-            iiMenu.Frontend.Settings.pageNumber = Fun.rememberdirectory;
+            Vorx.Frontend.Settings.pageNumber = Fun.rememberdirectory;
             Manager.CurrentCategoryName = string.IsNullOrEmpty(entityBrowserReturnCategory) ? "Ghost Reactor Mods" : entityBrowserReturnCategory;
         }
 

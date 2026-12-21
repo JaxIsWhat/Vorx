@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Core/AddOnStartAttribute.cs
+ * Vorx  Core/AddOnStartAttribute.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
-namespace iiMenu.Core
+namespace Vorx.Core
 {
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public sealed class AddOnStartAttribute : Attribute
@@ -64,7 +64,7 @@ namespace iiMenu.Core
                 }
                 catch (Exception ex)
                 {
-                    iiMenu.Core.Logs.LogError($"Failed to add {type.FullName}: {ex}");
+                    Vorx.Core.Logs.LogError($"Failed to add {type.FullName}: {ex}");
                 }
             }
         }

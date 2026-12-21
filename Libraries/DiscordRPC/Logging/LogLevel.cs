@@ -1,4 +1,4 @@
-﻿namespace iiMenu.Libraries.DiscordRPC.Logging
+namespace Vorx.Libraries.DiscordRPC.Logging
 {
     public enum LogLevel
     {

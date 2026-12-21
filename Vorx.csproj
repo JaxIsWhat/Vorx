@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>ii's Stupid Menu</AssemblyName>
+    <AssemblyName>Vorx</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     
     <TargetFramework>netstandard2.1</TargetFramework>
@@ -13,15 +13,15 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Legal'">
-    <AssemblyName>ii's Stupid Menu Legal</AssemblyName>
+    <AssemblyName>Vorx Legal</AssemblyName>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Legal Debug'">
-    <AssemblyName>ii's Stupid Menu Legal</AssemblyName>
+    <AssemblyName>Vorx Legal</AssemblyName>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'LEGAL_DEBUG'">
-    <AssemblyName>ii's Stupid Menu Legal</AssemblyName>
+    <AssemblyName>Vorx Legal</AssemblyName>
   </PropertyGroup>
   
   <PropertyGroup> 
@@ -591,9 +591,9 @@
       <BuildBanana Condition="Exists('$(BananaDll)') and ('$(RebuildBridges)' == 'true' or !Exists('$(BridgeDir)BananaOS.dll'))">true</BuildBanana>
     </PropertyGroup>
     <MakeDir Directories="$(BridgeDir)" />
-    <Exec Command="dotnet build &quot;Bridges/ComputerInterface/iiMenu.ComputerInterface.csproj&quot; -c Release -o &quot;$(BridgeOut)&quot; -p:ModDll=&quot;$(CiDll)&quot; -v:q -nologo" Condition="'$(BuildCi)' == 'true'" />
-    <Copy SourceFiles="$(BridgeOut)iiMenu.ComputerInterface.dll" DestinationFiles="$(BridgeDir)ComputerInterface.dll" Condition="'$(BuildCi)' == 'true'" />
-    <Exec Command="dotnet build &quot;Bridges/BananaOS/iiMenu.BananaOS.csproj&quot; -c Release -o &quot;$(BridgeOut)&quot; -p:ModDll=&quot;$(BananaDll)&quot; -v:q -nologo" Condition="'$(BuildBanana)' == 'true'" />
-    <Copy SourceFiles="$(BridgeOut)iiMenu.BananaOS.dll" DestinationFiles="$(BridgeDir)BananaOS.dll" Condition="'$(BuildBanana)' == 'true'" />
+    <Exec Command="dotnet build &quot;Bridges/ComputerInterface/Vorx.ComputerInterface.csproj&quot; -c Release -o &quot;$(BridgeOut)&quot; -p:ModDll=&quot;$(CiDll)&quot; -v:q -nologo" Condition="'$(BuildCi)' == 'true'" />
+    <Copy SourceFiles="$(BridgeOut)Vorx.ComputerInterface.dll" DestinationFiles="$(BridgeDir)ComputerInterface.dll" Condition="'$(BuildCi)' == 'true'" />
+    <Exec Command="dotnet build &quot;Bridges/BananaOS/Vorx.BananaOS.csproj&quot; -c Release -o &quot;$(BridgeOut)&quot; -p:ModDll=&quot;$(BananaDll)&quot; -v:q -nologo" Condition="'$(BuildBanana)' == 'true'" />
+    <Copy SourceFiles="$(BridgeOut)Vorx.BananaOS.dll" DestinationFiles="$(BridgeDir)BananaOS.dll" Condition="'$(BuildBanana)' == 'true'" />
   </Target>
 </Project>

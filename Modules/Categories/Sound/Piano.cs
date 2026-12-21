@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Sound/Piano.cs
+ * Vorx  Modules/Categories/Sound/Piano.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,10 +19,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Frontend.Classes;
+using Vorx.Frontend.Classes;
 using System.Collections.Generic;
 
-namespace iiMenu.Modules.Categories.Sound
+namespace Vorx.Modules.Categories.Sound
 {
     /// <summary>
     /// A playable piano: one button per note, played through the same

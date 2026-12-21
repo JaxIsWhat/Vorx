@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/GameModes.cs
+ * Vorx  Libraries/Networking/GameModes.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,16 +22,16 @@
 using GorillaGameModes;
 using GorillaTagScripts;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     public static class GameModes
     {
@@ -39,7 +39,7 @@ namespace iiMenu.Libraries.Networking
         {
             List<NetPlayer> infected = new List<NetPlayer>();
 
-            if (!iiMenu.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null)
+            if (!Vorx.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null)
                 return infected;
 
             switch (ManagerRegistry.GorillaGameManager.GameType())
@@ -90,8 +90,8 @@ namespace iiMenu.Libraries.Networking
                                 .Select(dummy => (NetPlayer)dummy)
                         );
 
-                        if (ManagerRegistry.NetworkSystem?.LocalPlayer != null && !infected.Contains(iiMenu.Core.Networking.LocalPlayer))
-                            infected.Add(iiMenu.Core.Networking.LocalPlayer);
+                        if (ManagerRegistry.NetworkSystem?.LocalPlayer != null && !infected.Contains(Vorx.Core.Networking.LocalPlayer))
+                            infected.Add(Vorx.Core.Networking.LocalPlayer);
                     }
                     break;
             }
@@ -101,7 +101,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void AddInfected(NetPlayer plr)
         {
-            if (!iiMenu.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
+            if (!Vorx.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
                 return;
 
             switch (ManagerRegistry.GorillaGameManager.GameType())
@@ -141,7 +141,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void RemoveInfected(NetPlayer plr)
         {
-            if (!iiMenu.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
+            if (!Vorx.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
                 return;
 
             switch (ManagerRegistry.GorillaGameManager.GameType())
@@ -191,7 +191,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void AddRock(NetPlayer plr)
         {
-            if (!iiMenu.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
+            if (!Vorx.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
                 return;
 
             switch (ManagerRegistry.GorillaGameManager.GameType())
@@ -223,7 +223,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void RemoveRock(NetPlayer plr)
         {
-            if (!iiMenu.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
+            if (!Vorx.Core.Networking.InRoom || ManagerRegistry.GorillaGameManager == null || plr == null)
                 return;
 
             switch (ManagerRegistry.GorillaGameManager.GameType())
@@ -262,7 +262,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void SetPaintbrawlHealth(NetPlayer target, int health)
         {
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 SetPaintbrawlHealth(target.ActorNumber, health);
                 return;
@@ -291,7 +291,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void KillPaintbrawlPlayer(NetPlayer target)
         {
-            if (!iiMenu.Core.Networking.IsMasterClient)
+            if (!Vorx.Core.Networking.IsMasterClient)
                 ReportPaintbrawlHit(target);
             else
                 SetPaintbrawlHealth(target.ActorNumber, 0);
@@ -318,7 +318,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void SetGuardian(NetPlayer target)
         {
-            if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+            if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
             if (IsGuardian(target))
                 return;
 
@@ -339,12 +339,12 @@ namespace iiMenu.Libraries.Networking
         private static float guardianTapDelay;
         public static void BecomeGuardian()
         {
-            if (iiMenu.Core.Networking.InRoom)
+            if (Vorx.Core.Networking.InRoom)
             {
                 if (ManagerRegistry.GorillaGameManager.GameType() != GameModeType.Guardian)
                     return;
 
-                if (iiMenu.Core.Networking.IsMasterClient)
+                if (Vorx.Core.Networking.IsMasterClient)
                 {
                     if (!References.LocalRig.enabled)
                         References.LocalRig.enabled = true;
@@ -358,7 +358,7 @@ namespace iiMenu.Libraries.Networking
                         if (tgi.manager && tgi.manager.photonView && !tgi.isChangingPositions)
                         {
                             GorillaGuardianZoneManager zoneManager = tgi.zoneManager;
-                            if (!IsGuardian(iiMenu.Core.Networking.LocalPlayer) && zoneManager.IsZoneValid() && tgi.manager)
+                            if (!IsGuardian(Vorx.Core.Networking.LocalPlayer) && zoneManager.IsZoneValid() && tgi.manager)
                             {
                                 References.LocalRig.enabled = false;
                                 References.LocalRig.transform.position = tgi.transform.position;
@@ -384,19 +384,19 @@ namespace iiMenu.Libraries.Networking
         #region Prop Hunt
         public static void SetPropHuntHandDistance(float distance)
         {
-            if (iiMenu.Core.Networking.InRoom && ManagerRegistry.GorillaGameManager.GameType() == GameModeType.PropHunt)
+            if (Vorx.Core.Networking.InRoom && ManagerRegistry.GorillaGameManager.GameType() == GameModeType.PropHunt)
                 ManagerRegistry.GorillaPropHuntGameManager.m_ph_hand_follow_distance = distance;
         }
 
         public static void SetPropHuntRoundStart(int millis)
         {
-            if (iiMenu.Core.Networking.InRoom && ManagerRegistry.GorillaGameManager.GameType() == GameModeType.PropHunt)
+            if (Vorx.Core.Networking.InRoom && ManagerRegistry.GorillaGameManager.GameType() == GameModeType.PropHunt)
                 ManagerRegistry.GorillaPropHuntGameManager._ph_timeRoundStartedMillis = millis;
         }
 
         public static void RandomizePropHuntSeed()
         {
-            if (iiMenu.Core.Networking.InRoom && ManagerRegistry.GorillaGameManager.GameType() == GameModeType.PropHunt)
+            if (Vorx.Core.Networking.InRoom && ManagerRegistry.GorillaGameManager.GameType() == GameModeType.PropHunt)
                 ManagerRegistry.GorillaPropHuntGameManager._ph_randomSeed = UnityEngine.Random.Range(1, int.MaxValue);
         }
         #endregion
@@ -428,7 +428,7 @@ namespace iiMenu.Libraries.Networking
         {
             GameEntityManager gameEntityManager = manager ?? ManagerRegistry.GameEntityManager;
             if (gameEntityManager.IsAuthority())
-                (manager ?? ManagerRegistry.GameEntityManager).photonView.RPC("GrabEntityRPC", RpcTarget.All, new object[] { gameEntity.id, isLeftHand, BitPackUtils.PackHandPosRotForNetwork(localPosition, localRotation), iiMenu.Core.Networking.LocalPlayer.GetPlayer() });
+                (manager ?? ManagerRegistry.GameEntityManager).photonView.RPC("GrabEntityRPC", RpcTarget.All, new object[] { gameEntity.id, isLeftHand, BitPackUtils.PackHandPosRotForNetwork(localPosition, localRotation), Vorx.Core.Networking.LocalPlayer.GetPlayer() });
             else
                 (manager ?? ManagerRegistry.GameEntityManager).RequestGrabEntity(gameEntity.id, isLeftHand, localPosition, localRotation);
         }
@@ -437,7 +437,7 @@ namespace iiMenu.Libraries.Networking
         {
             GameEntityManager gameEntityManager = manager ?? ManagerRegistry.GameEntityManager;
             if (gameEntityManager.IsAuthority())
-                gameEntityManager.photonView.RPC("ThrowEntityRPC", RpcTarget.All, new object[] { gameEntity.id, isLeftHand, position, rotation, velocity, angVelocity, iiMenu.Core.Networking.LocalPlayer.GetPlayer(), PhotonNetwork.Time });
+                gameEntityManager.photonView.RPC("ThrowEntityRPC", RpcTarget.All, new object[] { gameEntity.id, isLeftHand, position, rotation, velocity, angVelocity, Vorx.Core.Networking.LocalPlayer.GetPlayer(), PhotonNetwork.Time });
             else
                 gameEntityManager.photonView.RPC("RequestThrowEntityRPC", RpcTarget.MasterClient, new object[]
                 {

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Core/CloudPatches.cs
+ * Vorx  Libraries/Core/CloudPatches.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Collections;
 using System.IO;
@@ -30,7 +30,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using Valve.Newtonsoft.Json.Linq;
 
-namespace iiMenu.Libraries.Core
+namespace Vorx.Libraries.Core
 {
     public static class Domains
     {

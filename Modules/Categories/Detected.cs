@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Detected.cs
+ * Vorx  Modules/Categories/Detected.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,28 +26,28 @@ using Photon.Pun;
 using Photon.Realtime;
 using Photon.Voice;
 using Photon.Voice.PUN;
-using iiMenu.Core;
-using iiMenu.Extensions;
+using Vorx.Core;
+using Vorx.Extensions;
 using System;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Voice;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Voice;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Core.Assets;
+using static Vorx.Extensions.Players;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Core.Assets;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Detected
     {
@@ -56,7 +56,7 @@ namespace iiMenu.Modules.Categories
 
         public static float muteDelay;
 
-        public static string name = "ii's Stupid Menu^2";
+        public static string name = "Vorx";
 
         private static float customPropertyDelay;
 
@@ -755,10 +755,10 @@ namespace iiMenu.Modules.Categories
 
         public static void ExileGun()
         {
-            iiMenu.Modules.Classes.GunLibrary.Target(lockTarget =>
+            Vorx.Modules.Classes.GunLibrary.Target(lockTarget =>
             {
                 ExilePlayer(GetPlayerFromVRRig(lockTarget).ActorNumber);
-            }, new iiMenu.Modules.Classes.GunLibrary.GunSettings { locks = true });
+            }, new Vorx.Modules.Classes.GunLibrary.GunSettings { locks = true });
         }
 
         public static void ExileAll()

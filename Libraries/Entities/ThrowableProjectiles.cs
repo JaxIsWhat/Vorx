@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Entities/ThrowableProjectiles.cs
+ * Vorx  Libraries/Entities/ThrowableProjectiles.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,21 +24,21 @@ using GorillaLocomotion;
 using GorillaTag.CosmeticSystem;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Modules.Categories.Overpowered;
+using static Vorx.Core.Security;
+using static Vorx.Frontend.Settings;
+using static Vorx.Modules.Categories.Overpowered;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// The projectile cache and lookup system shared by the projectile mods,.

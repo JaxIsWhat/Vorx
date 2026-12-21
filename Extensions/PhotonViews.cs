@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Extensions/PhotonViews.cs
+/*
+ * Vorx  Extensions/PhotonViews.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,12 +22,12 @@
 using ExitGames.Client.Photon;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Linq;
-using static iiMenu.Libraries.Networking.Serialization;
+using static Vorx.Libraries.Networking.Serialization;
 
-namespace iiMenu.Extensions
+namespace Vorx.Extensions
 {
     public static class PhotonViews
     {

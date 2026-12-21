@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Interface/ImGuiLoader.cs
+ * Vorx  Libraries/Interface/ImGuiLoader.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,9 +19,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Modules;
 using System;
 using System.Collections;
 using System.IO;
@@ -32,10 +32,10 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.Networking;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     // Dear ImGui is never shipped with the menu: the pinned ImGui.NET package is downloaded from nuget.org on first use,
     // checked against a SHA-256, and only its managed DLL and cimgui.dll are extracted next to the menu.
@@ -118,7 +118,7 @@ namespace iiMenu.Libraries.Interface
         }
 
         public static GameObject CreateMenuObject() =>
-            new GameObject("iiMenu_ImGui").AddComponent<ImGuiRenderer>().gameObject;
+            new GameObject("Vorx_ImGui").AddComponent<ImGuiRenderer>().gameObject;
 
         private static bool TryLoad()
         {

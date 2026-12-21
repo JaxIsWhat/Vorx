@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Interface/CustomBoards.cs
+/*
+ * Vorx  Libraries/Interface/CustomBoards.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,22 +20,22 @@
  */
 
 using GorillaNetworking;
-using iiMenu.Core;
-using iiMenu.Extensions;
+using Vorx.Core;
+using Vorx.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     [AddOnStart]
     public class CustomBoards : MonoBehaviour
@@ -184,10 +184,10 @@ namespace iiMenu.Libraries.Interface
         public const int ForestLeaderboardIndex = 7;
 
         public static bool motdTextDirty = true;
-        public static string motdTemplate = "You are using build {0}. This menu was created by iiDk (@crimsoncauldron) on Discord. " +
+        public static string motdTemplate = "You are using build {0}. This menu was created by Vorx (@JaxIsWhat) on Discord. " +
             "This menu is completely free and open sourced, if you paid for this menu you have been scammed. " +
             "There are a total of <b>{1}</b> mods on this menu. " +
-            "<color=red>I, iiDk, am not responsible for any bans using this menu.</color> " +
+            "<color=red>I, Vorx, am not responsible for any bans using this menu.</color> " +
             "If you get banned while using this, it's your responsibility." +
             "\n\nCurrent menu status: <b>Loading...</b> - {4} users online" +
             "\nMade with <3 by the community." +

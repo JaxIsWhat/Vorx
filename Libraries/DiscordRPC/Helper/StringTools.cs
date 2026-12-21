@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Text;
 
-namespace iiMenu.Libraries.DiscordRPC.Helper
+namespace Vorx.Libraries.DiscordRPC.Helper
 {
     public static class StringTools
     {

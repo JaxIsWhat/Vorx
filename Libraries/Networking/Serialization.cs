@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Networking/Serialization.cs
+/*
+ * Vorx  Libraries/Networking/Serialization.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,11 +20,11 @@
  */
 
 using ExitGames.Client.Photon;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules;
-using iiMenu.Patches.Netcode;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Modules;
+using Vorx.Patches.Netcode;
 using Photon.Pun;
 using Photon.Realtime;
 using System;
@@ -33,7 +33,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     public static class Serialization
     {
@@ -74,7 +74,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void MassSerialize(bool exclude = false, PhotonView[] viewFilter = null, int timeOffset = 0, float delay = 0f)
         {
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 return;
 
             viewFilter ??= Array.Empty<PhotonView>();
@@ -112,7 +112,7 @@ namespace iiMenu.Libraries.Networking
         // teleport the rig straight to us.
         public static void SendSnappyRig(VRRig rig)
         {
-            if (!iiMenu.Core.Networking.InRoom || rig == null || rig.netView == null)
+            if (!Vorx.Core.Networking.InRoom || rig == null || rig.netView == null)
                 return;
 
             PhotonView view = rig.netView.GetView;
@@ -138,7 +138,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void SendSerialize(PhotonView pv, RaiseEventOptions options = null, int timeOffset = 0, float delay = 0f)
         {
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 return;
 
             if (pv == null)

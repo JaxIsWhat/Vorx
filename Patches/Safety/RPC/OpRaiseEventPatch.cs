@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/RPC/OpRaiseEventPatch.cs
+ * Vorx  Patches/Safety/RPC/OpRaiseEventPatch.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
+using Vorx.Core;
 using ExitGames.Client.Photon;
 using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
 
-namespace iiMenu.Patches.Safety.RPC
+namespace Vorx.Patches.Safety.RPC
 {
     [HarmonyPatch(typeof(LoadBalancingClient), nameof(LoadBalancingClient.OpRaiseEvent))]
     public class OpRaiseEventPatch
@@ -37,7 +37,7 @@ namespace iiMenu.Patches.Safety.RPC
         internal static int rpcCount = 0;
         private static bool Prefix(byte eventCode, object customEventContent, RaiseEventOptions raiseEventOptions, SendOptions sendOptions)
         {
-            iiMenu.Backend.Telemetry.RecordSent(eventCode, customEventContent);
+            Vorx.Backend.Telemetry.RecordSent(eventCode, customEventContent);
 
             if (enabled)
             {

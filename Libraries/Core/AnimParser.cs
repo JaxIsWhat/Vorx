@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Core/AnimParser.cs
+ * Vorx  Libraries/Core/AnimParser.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
-namespace iiMenu.Libraries.Core
+namespace Vorx.Libraries.Core
 {
     public class ParsedAnimation
     {

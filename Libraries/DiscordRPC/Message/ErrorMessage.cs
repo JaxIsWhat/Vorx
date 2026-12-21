@@ -1,6 +1,6 @@
-﻿using Valve.Newtonsoft.Json;
+using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.Message
+namespace Vorx.Libraries.DiscordRPC.Message
 {
     public class ErrorMessage : IMessage
     {

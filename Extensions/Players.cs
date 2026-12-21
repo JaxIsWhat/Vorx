@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Extensions/Players.cs
+/*
+ * Vorx  Extensions/Players.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,19 +24,19 @@ using Photon.Pun;
 using Photon.Realtime;
 using PlayFab;
 using PlayFab.ClientModels;
-using iiMenu.Core;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.Serialization;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.Serialization;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
-namespace iiMenu.Extensions
+namespace Vorx.Extensions
 {
     public static class Players
     {

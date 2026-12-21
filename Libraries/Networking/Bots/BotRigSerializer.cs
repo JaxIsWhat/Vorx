@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/Bots/BotRigSerializer.cs
+ * Vorx  Libraries/Networking/Bots/BotRigSerializer.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 
 using UnityEngine;
 
-namespace iiMenu.Libraries.Networking.Bots
+namespace Vorx.Libraries.Networking.Bots
 {
     /// <summary>
     /// Builds the serialized VRRig body for a headless in-process bot.

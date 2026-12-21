@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Visual.cs
+ * Vorx  Modules/Categories/Visual.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,15 +27,15 @@ using GorillaTag.Rendering;
 using GorillaTagScripts;
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Categories.Gamemode;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Rigs;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Categories.Gamemode;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Rigs;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -48,22 +48,22 @@ using UnityEngine.Rendering;
 using UnityEngine.TextCore;
 using UnityEngine.UI;
 using WebSocketSharp;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Classes.GunLibrary;
 using Object = UnityEngine.Object;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public class Visual
     {
@@ -147,7 +147,7 @@ namespace iiMenu.Modules.Categories
         {
             if (globalScaleUpdater == null)
             {
-                GameObject updaterObject = new GameObject("iiMenu_GlobalScale");
+                GameObject updaterObject = new GameObject("Vorx_GlobalScale");
                 Object.DontDestroyOnLoad(updaterObject);
                 globalScaleUpdater = updaterObject.AddComponent<GlobalScaleUpdater>();
             }
@@ -416,7 +416,7 @@ namespace iiMenu.Modules.Categories
             private bool edgesBuilt;
             private int nextBake;
 
-            public iiMenu.Frontend.Colors.ExtGradient gradient;
+            public Vorx.Frontend.Colors.ExtGradient gradient;
             public float alpha = 1f;
             private float minY, heightRange = 1f;
             private readonly List<Color32> colorBuffer = new List<Color32>();
@@ -574,7 +574,7 @@ namespace iiMenu.Modules.Categories
                 if (_infoSpriteAsset == null && InfoSpriteImagesReady())
                 {
                     _infoSpriteAsset = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
-                    _infoSpriteAsset.name = "iiMenu_InfoSprites";
+                    _infoSpriteAsset.name = "Vorx_InfoSprites";
 
                     var textureList = new List<Texture2D>();
                     var spriteDataList = new List<(string name, int index)>();
@@ -1674,7 +1674,7 @@ namespace iiMenu.Modules.Categories
                 string watchText = "";
 
                 if (infoWatchMenuName || defaultWatch)
-                    watchText = (doCustomName ? NoRichtextTags(Frontend.Core.FormatMenuName(customMenuName)) : "ii's Stupid Menu²") + "\n<color=grey>";
+                    watchText = (doCustomName ? NoRichtextTags(Frontend.Core.FormatMenuName(customMenuName)) : "Vorx") + "\n<color=grey>";
                 else if (!infoWatchMenuName && !defaultWatch)
                     watchText = "<color=grey>";
 
@@ -1727,7 +1727,7 @@ namespace iiMenu.Modules.Categories
 
                 if (trailRenderer == null)
                 {
-                    GameObject trailHolder = new GameObject("iiMenu_DrawGunTrail");
+                    GameObject trailHolder = new GameObject("Vorx_DrawGunTrail");
 
                     trailRenderer = trailHolder.AddComponent<TrailRenderer>();
                     trailRenderer.startWidth = 0.1f;
@@ -2844,7 +2844,7 @@ namespace iiMenu.Modules.Categories
                 bool created = !fortniteNameTags.TryGetValue(rig, out GameObject tag);
                 if (created)
                 {
-                    tag = CreateNameTag("iiMenu_FortniteNameTag");
+                    tag = CreateNameTag("Vorx_FortniteNameTag");
                     fortniteNameTags.Add(rig, tag);
                     TextMeshPro text = tag.GetComponent<TextMeshPro>();
                     text.SafeSetFont(activeFont);
@@ -2904,7 +2904,7 @@ namespace iiMenu.Modules.Categories
 
                 if (!nametags.ContainsKey(vrrig))
                 {
-                    nametags.Add(vrrig, CreateNameTag("iiMenu_Nametag"));
+                    nametags.Add(vrrig, CreateNameTag("Vorx_Nametag"));
                 }
 
                 GameObject nameTag = nametags[vrrig];
@@ -2939,7 +2939,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!velnametags.ContainsKey(vrrig))
                         {
-                            velnametags.Add(vrrig, CreateNameTag("iiMenu_Veltag"));
+                            velnametags.Add(vrrig, CreateNameTag("Vorx_Veltag"));
                         }
 
                         GameObject nameTag = velnametags[vrrig];
@@ -2976,7 +2976,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!fpsNametags.ContainsKey(vrrig))
                         {
-                            fpsNametags.Add(vrrig, CreateNameTag("iiMenu_FPStag"));
+                            fpsNametags.Add(vrrig, CreateNameTag("Vorx_FPStag"));
                         }
 
                         GameObject nameTag = fpsNametags[vrrig];
@@ -3012,7 +3012,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!questScoreNametags.ContainsKey(vrrig))
                         {
-                            questScoreNametags.Add(vrrig, CreateNameTag("iiMenu_QuestScoretag"));
+                            questScoreNametags.Add(vrrig, CreateNameTag("Vorx_QuestScoretag"));
                         }
 
                         GameObject nameTag = questScoreNametags[vrrig];
@@ -3048,7 +3048,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!targetFPSNameTags.ContainsKey(vrrig))
                         {
-                            targetFPSNameTags.Add(vrrig, CreateNameTag("iiMenu_FPStag"));
+                            targetFPSNameTags.Add(vrrig, CreateNameTag("Vorx_FPStag"));
                         }
 
                         GameObject nameTag = targetFPSNameTags[vrrig];
@@ -3085,7 +3085,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!idNameTags.ContainsKey(vrrig))
                         {
-                            idNameTags.Add(vrrig, CreateNameTag("iiMenu_IDtag"));
+                            idNameTags.Add(vrrig, CreateNameTag("Vorx_IDtag"));
                         }
 
                         GameObject nameTag = idNameTags[vrrig];
@@ -3123,7 +3123,7 @@ namespace iiMenu.Modules.Categories
                     if (!vrrig.isLocal || selfNameTag)
                     {
                         if (!shinyRockTags.ContainsKey(vrrig))
-                            shinyRockTags.Add(vrrig, CreateNameTag("iiMenu_ShinyRockTag"));
+                            shinyRockTags.Add(vrrig, CreateNameTag("Vorx_ShinyRockTag"));
 
                         GameObject nameTag = shinyRockTags[vrrig];
                         TextMeshPro tmp = nameTag.GetOrAddComponent<TextMeshPro>();
@@ -3160,7 +3160,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!platformTags.ContainsKey(vrrig))
                         {
-                            platformTags.Add(vrrig, CreateNameTag("iiMenu_PlatformTag"));
+                            platformTags.Add(vrrig, CreateNameTag("Vorx_PlatformTag"));
                         }
 
                         GameObject nameTag = platformTags[vrrig];
@@ -3215,7 +3215,7 @@ namespace iiMenu.Modules.Categories
                         {
                             if (vrrig.IsKIDRestricted())
                             {
-                                GameObject go = RegisterVisual(new GameObject("iiMenu_Kidtag"));
+                                GameObject go = RegisterVisual(new GameObject("Vorx_Kidtag"));
                                 go.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
                                 TextMeshPro TextMeshPro = go.GetOrAddComponent<TextMeshPro>();
                                 TextMeshPro.fontSize = 4.8f;
@@ -3279,7 +3279,7 @@ namespace iiMenu.Modules.Categories
                             var subDetails = SubscriptionManager.GetSubscriptionDetails(vrrig);
                             if (subDetails.tier > 0)
                             {
-                                GameObject go = RegisterVisual(new GameObject("iiMenu_SubscriberTag"));
+                                GameObject go = RegisterVisual(new GameObject("Vorx_SubscriberTag"));
                                 go.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
                                 TextMeshPro TextMeshPro = go.GetOrAddComponent<TextMeshPro>();
                                 TextMeshPro.fontSize = 4.8f;
@@ -3324,7 +3324,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!creationDateTags.ContainsKey(vrrig))
                         {
-                            creationDateTags.Add(vrrig, CreateNameTag("iiMenu_CreationTag"));
+                            creationDateTags.Add(vrrig, CreateNameTag("Vorx_CreationTag"));
                         }
 
                         GameObject nameTag = creationDateTags[vrrig];
@@ -3355,7 +3355,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!cosmeticCreationDateTags.ContainsKey(vrrig))
                         {
-                            cosmeticCreationDateTags.Add(vrrig, CreateNameTag("iiMenu_CosmeticCreationTag"));
+                            cosmeticCreationDateTags.Add(vrrig, CreateNameTag("Vorx_CosmeticCreationTag"));
                         }
 
                         GameObject nameTag = cosmeticCreationDateTags[vrrig];
@@ -3401,7 +3401,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!pingNameTags.ContainsKey(vrrig))
                         {
-                            pingNameTags.Add(vrrig, CreateNameTag("iiMenu_Pingtag"));
+                            pingNameTags.Add(vrrig, CreateNameTag("Vorx_Pingtag"));
                         }
 
                         GameObject nameTag = pingNameTags[vrrig];
@@ -3438,7 +3438,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!turnNameTags.ContainsKey(vrrig))
                         {
-                            turnNameTags.Add(vrrig, CreateNameTag("iiMenu_Turntag"));
+                            turnNameTags.Add(vrrig, CreateNameTag("Vorx_Turntag"));
                         }
 
                         string turnType = vrrig.turnType;
@@ -3478,7 +3478,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!taggedNameTags.ContainsKey(vrrig))
                         {
-                            taggedNameTags.Add(vrrig, CreateNameTag("iiMenu_Taggedtag"));
+                            taggedNameTags.Add(vrrig, CreateNameTag("Vorx_Taggedtag"));
                         }
 
                         GameObject nameTag = taggedNameTags[vrrig];
@@ -3525,7 +3525,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!modNameTags.ContainsKey(vrrig))
                         {
-                            modNameTags.Add(vrrig, CreateNameTag("iiMenu_Modtag"));
+                            modNameTags.Add(vrrig, CreateNameTag("Vorx_Modtag"));
                         }
 
                         GameObject nameTag = modNameTags[vrrig];
@@ -3586,7 +3586,7 @@ namespace iiMenu.Modules.Categories
             }
 
             if (vrrig.GetPhotonPlayer().CustomProperties.ContainsKey(MenuNetworking.PropertyKey))
-                specialMods = specialMods == null ? "ii's Stupid Menu" : specialMods + " & ii's Stupid Menu";
+                specialMods = specialMods == null ? "Vorx" : specialMods + " & Vorx";
 
             CosmeticsController.CosmeticSet cosmeticSet = vrrig.cosmeticSet;
             if (cosmeticSet.items.Any(cosmetic => !cosmetic.isNullItem && !vrrig.Cosmetics().Contains(cosmetic.itemName)))
@@ -3644,7 +3644,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!cosmeticNameTags.ContainsKey(vrrig))
                         {
-                            cosmeticNameTags.Add(vrrig, CreateNameTag("iiMenu_Modtag"));
+                            cosmeticNameTags.Add(vrrig, CreateNameTag("Vorx_Modtag"));
                         }
 
                         GameObject nameTag = cosmeticNameTags[vrrig];
@@ -3698,7 +3698,7 @@ namespace iiMenu.Modules.Categories
                             string userId = GetPlayerFromVRRig(vrrig).UserId;
                             if (verifiedDictionary.TryGetValue(userId, out string name))
                             {
-                                GameObject go = RegisterVisual(new GameObject("iiMenu_Verifiedtag"));
+                                GameObject go = RegisterVisual(new GameObject("Vorx_Verifiedtag"));
                                 go.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
                                 TextMeshPro TextMeshPro = go.GetOrAddComponent<TextMeshPro>();
                                 TextMeshPro.fontSize = 4.8f;
@@ -3769,7 +3769,7 @@ namespace iiMenu.Modules.Categories
                                 else if (crashPower > 1500)
                                     crashedColor = new Color32(255, 128, 0, 255);
 
-                                GameObject go = RegisterVisual(new GameObject("iiMenu_Crashedtag"));
+                                GameObject go = RegisterVisual(new GameObject("Vorx_Crashedtag"));
                                 go.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
                                 TextMeshPro TextMeshPro = go.GetOrAddComponent<TextMeshPro>();
                                 TextMeshPro.fontSize = 4.8f;
@@ -3871,7 +3871,7 @@ namespace iiMenu.Modules.Categories
                             compactNameTags.Remove(vrrig);
                             compactTagBackgrounds.Remove(vrrig);
 
-                            GameObject textContainer = RegisterVisual(new GameObject("iiMenu_vrctag_text"));
+                            GameObject textContainer = RegisterVisual(new GameObject("Vorx_vrctag_text"));
 
                             GameObject infoTag = new GameObject("infotag");
                             infoTag.transform.parent = textContainer.transform;
@@ -3892,7 +3892,7 @@ namespace iiMenu.Modules.Categories
                             nameMesh.alignment = TextAlignmentOptions.Center;
                             nameMesh.richText = true;
 
-                            GameObject bgContainer = RegisterVisual(new GameObject("iiMenu_vrctag_background"));
+                            GameObject bgContainer = RegisterVisual(new GameObject("Vorx_vrctag_background"));
 
                             GameObject infoBg = new GameObject("infobg");
                             infoBg.transform.parent = bgContainer.transform;
@@ -4069,7 +4069,7 @@ namespace iiMenu.Modules.Categories
 
                 if (!minecraftNameTags.ContainsKey(vrrig))
                 {
-                    GameObject tagContainer = RegisterVisual(new GameObject("iiMenu_MinecraftTag"));
+                    GameObject tagContainer = RegisterVisual(new GameObject("Vorx_MinecraftTag"));
                     if (hoc)
                         tagContainer.layer = 19;
 
@@ -4153,7 +4153,7 @@ namespace iiMenu.Modules.Categories
                     {
                         if (!castingNameTags.ContainsKey(vrrig))
                         {
-                            GameObject go = RegisterVisual(new GameObject("iiMenu_CastingTag"));
+                            GameObject go = RegisterVisual(new GameObject("Vorx_CastingTag"));
                             go.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
 
                             TextMeshPro text = go.AddComponent<TextMeshPro>();
@@ -6078,13 +6078,13 @@ namespace iiMenu.Modules.Categories
             private static void SetStereoKeywords(Material material, bool stereo, UnityEngine.XR.XRSettings.StereoRenderingMode mode)
             {
                 if (stereo && mode == UnityEngine.XR.XRSettings.StereoRenderingMode.SinglePassInstanced)
-                    material.EnableKeyword("IIMENU_STEREO_INSTANCING");
+                    material.EnableKeyword("VORX_STEREO_INSTANCING");
                 else
-                    material.DisableKeyword("IIMENU_STEREO_INSTANCING");
+                    material.DisableKeyword("VORX_STEREO_INSTANCING");
                 if (stereo && mode == UnityEngine.XR.XRSettings.StereoRenderingMode.SinglePassMultiview)
-                    material.EnableKeyword("IIMENU_STEREO_MULTIVIEW");
+                    material.EnableKeyword("VORX_STEREO_MULTIVIEW");
                 else
-                    material.DisableKeyword("IIMENU_STEREO_MULTIVIEW");
+                    material.DisableKeyword("VORX_STEREO_MULTIVIEW");
             }
 
             private void OnDisable()

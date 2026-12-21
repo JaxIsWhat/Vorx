@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Core/Scripts.cs
+ * Vorx  Libraries/Core/Scripts.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,9 +19,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -30,10 +30,10 @@ using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using Valve.Newtonsoft.Json.Linq;
-using static iiMenu.Libraries.Core.Files;
-using Module = iiMenu.Modules.Module;
+using static Vorx.Libraries.Core.Files;
+using Module = Vorx.Modules.Module;
 
-namespace iiMenu.Libraries.Core
+namespace Vorx.Libraries.Core
 {
     public static class Scripts
     {
@@ -100,7 +100,7 @@ namespace iiMenu.Libraries.Core
                     Manager.AddModule(category, new Module
                     {
                         name = script.Id,
-                        displayName = iiMenu.Extensions.Strings.Bracket(Tag, "SCRIPT") + " " + name,
+                        displayName = Vorx.Extensions.Strings.Bracket(Tag, "SCRIPT") + " " + name,
                         enableMethod = () => Enable(script),
                         method = () => Tick(script),
                         disableMethod = () => Disable(script),
@@ -298,7 +298,7 @@ namespace iiMenu.Libraries.Core
         private static readonly string[] Usings =
         {
             "System", "System.Collections.Generic", "System.Linq", "UnityEngine",
-            "iiMenu", "iiMenu.Libraries.Core", "iiMenu.Core", "iiMenu.Extensions", "iiMenu.Modules.Categories"
+            "Vorx", "Vorx.Libraries.Core", "Vorx.Core", "Vorx.Extensions", "Vorx.Modules.Categories"
         };
 
         private static object evaluator;

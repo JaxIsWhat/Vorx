@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Holdables/Bugs.cs
+/*
+ * Vorx  Libraries/Holdables/Bugs.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,29 +23,29 @@ using GorillaExtensions;
 using GorillaLocomotion.Climbing;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Fun;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Manager = iiMenu.Modules.Manager;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Fun;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
+using Manager = Vorx.Modules.Manager;
 using Object = UnityEngine.Object;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Libraries.Holdables
+namespace Vorx.Libraries.Holdables
 {
     public static class Bugs
     {
@@ -87,7 +87,7 @@ namespace iiMenu.Libraries.Holdables
 
             ThrowableBug bugObject = GetBugObject(objectName);
 
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
             {
                 Ownership.blacklistedGuards.Clear();
                 return;
@@ -122,7 +122,7 @@ namespace iiMenu.Libraries.Holdables
 
             GameObject bugObject = bug.gameObject;
 
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 return bug;
 
             RequestableOwnershipGuard guard = bug.worldShareableInstance.guard;
@@ -221,7 +221,7 @@ namespace iiMenu.Libraries.Holdables
 
                     ThrowableBug targetBug = bugSpamToggle ? bug : firefly;
 
-                    GameObject bugSpamObject = new GameObject("iiMenu_BugSpamObject");
+                    GameObject bugSpamObject = new GameObject("Vorx_BugSpamObject");
                     bugSpamObject.transform.localScale = Vector3.one * 0.2f;
                     bugSpamObject.layer = References.PhysicsLayer;
 
@@ -457,7 +457,7 @@ namespace iiMenu.Libraries.Holdables
 
                 if (inAir && !lastInAir)
                 {
-                    GameObject bugSpamObject = new GameObject("iiMenu_BugSpamObject");
+                    GameObject bugSpamObject = new GameObject("Vorx_BugSpamObject");
                     bugSpamObject.transform.localScale = Vector3.one * 0.2f;
                     bugSpamObject.layer = References.PhysicsLayer;
 

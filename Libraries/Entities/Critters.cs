@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Entities/Critters.cs
+/*
+ * Vorx  Libraries/Entities/Critters.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,23 +20,23 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Modules.Classes;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
 using Object = UnityEngine.Object;
-using Overpowered = iiMenu.Modules.Categories.Overpowered;
+using Overpowered = Vorx.Modules.Categories.Overpowered;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     public static class Critters
     {
@@ -514,9 +514,9 @@ namespace iiMenu.Libraries.Entities
         // Credits to Malachi_New <@1276116949893517363>
         public static void BreakCritters()
         {
-            if (!iiMenu.Core.Networking.IsMasterClient)
+            if (!Vorx.Core.Networking.IsMasterClient)
             {
-                iiMenu.Libraries.Interface.Notifications.SendFormat("red", "ERROR", "You are not master client.");
+                Vorx.Libraries.Interface.Notifications.SendFormat("red", "ERROR", "You are not master client.");
                 return;
             }
 

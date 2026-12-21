@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Core/Instance.cs
+ * Vorx  Core/Instance.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,25 +18,25 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-using iiMenu.Backend;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Categories;
-using iiMenu.Patches;
-using iiMenu.Patches.Terms;
+using Vorx.Backend;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Categories;
+using Vorx.Patches;
+using Vorx.Patches.Terms;
 using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
-using static iiMenu.Backend.Preferences;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Settings;
-using Console = iiMenu.Backend.Console;
+using static Vorx.Backend.Preferences;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Settings;
+using Console = Vorx.Backend.Console;
 
-namespace iiMenu.Core
+namespace Vorx.Core
 {
     public enum LaunchPriority
     {
@@ -93,15 +93,15 @@ namespace iiMenu.Core
             Safe("directories", CreateDirectories);
             Safe("awake patches", () => PatchHandler.PatchAll(true));
             Safe("terms of service", () => TermsOfService.enabled = Preferences.IsSavedEnabled(TermsOfService.ButtonName));
-            Safe("mothership socket", () => iiMenu.Patches.Safety.DisableMothershipSocket.enabled = Preferences.IsSavedEnabled(iiMenu.Patches.Safety.DisableMothershipSocket.ButtonName));
+            Safe("mothership socket", () => Vorx.Patches.Safety.DisableMothershipSocket.enabled = Preferences.IsSavedEnabled(Vorx.Patches.Safety.DisableMothershipSocket.ButtonName));
             Safe("crash handler", () =>
             {
-                if (Preferences.IsSavedEnabled(iiMenu.Modules.Categories.Safety.CrashHandlerName))
-                    iiMenu.Modules.Categories.Safety.DisableCrashHandler();
+                if (Preferences.IsSavedEnabled(Vorx.Modules.Categories.Safety.CrashHandlerName))
+                    Vorx.Modules.Categories.Safety.DisableCrashHandler();
             });
             Safe("telemetry flag", () =>
             {
-                if (File.Exists($"{PluginInfo.BaseDirectory}/iiMenu_DisableTelemetry.txt"))
+                if (File.Exists($"{PluginInfo.BaseDirectory}/Vorx_DisableTelemetry.txt"))
                     ServerData.DisableTelemetry = true;
             });
             Safe("player spawn hook", () => GorillaTagger.OnPlayerSpawned(LoadMenu));
@@ -112,7 +112,7 @@ namespace iiMenu.Core
             // The menu folder alone is not proof of a first launch: it is relative to the game's working directory, and it is lost
             // when that changes or something cleans it up. A marker in Unity's own data folder survives that.
             string launchMarker = null;
-            try { launchMarker = Path.Combine(Application.persistentDataPath, "iiMenu_FirstLaunchDone.txt"); }
+            try { launchMarker = Path.Combine(Application.persistentDataPath, "Vorx_FirstLaunchDone.txt"); }
             catch (System.Exception swallowed) { Logs.Debug(swallowed); }
             Bootstrapper.FirstLaunch = !Directory.Exists(PluginInfo.BaseDirectory) && (launchMarker == null || !File.Exists(launchMarker));
             try { if (launchMarker != null && !File.Exists(launchMarker)) File.WriteAllText(launchMarker, "1"); }
@@ -190,7 +190,7 @@ namespace iiMenu.Core
 
             Preferences.RunWithoutSaving(Modules.Categories.Settings.Panic);
 
-            iiMenu.Modules.Categories.Admin.DestroyStumpText();
+            Vorx.Modules.Categories.Admin.DestroyStumpText();
             CustomBoards.CustomBoardsEnabled = false;
             CustomBoards.CustomBoardFonts = false;
 

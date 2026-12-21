@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Backend/Telemetry.cs
+ * Vorx  Backend/Telemetry.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using ExitGames.Client.Photon;
-using iiMenu.Core;
-using iiMenu.Modules;
-using iiMenu.Patches;
+using Vorx.Core;
+using Vorx.Modules;
+using Vorx.Patches;
 using Photon.Pun;
 using System;
 using System.Collections;
@@ -39,12 +39,12 @@ using UnityEngine.XR;
 using Valve.Newtonsoft.Json;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
-namespace iiMenu.Backend
+namespace Vorx.Backend
 {
     /// <summary>
-    /// Anonymous usage, crash and low-FPS telemetry (see https://iidk.online/policy/ sections 1.7 and 1.8).
+    /// Anonymous usage, crash and low-FPS telemetry (see https://github.com/JaxIsWhat/Vorx sections 1.7 and 1.8).
     /// Sends no user IDs, names, room codes or IP addresses. Turn it off with the "Disable Usage Telemetry" setting
-    /// or an iiMenu_DisableTelemetry.txt file in the menu folder.
+    /// or an Vorx_DisableTelemetry.txt file in the menu folder.
     ///
     /// While running it keeps the last 60 seconds of network events and menu actions and saves a session snapshot to disk every few
     /// seconds. A clean quit deletes the snapshot. If one is found at startup the previous session crashed or was killed, so it is
@@ -71,7 +71,7 @@ namespace iiMenu.Backend
         private static string PendingFile => $"{Dir}/pending-report.json";
         private static string UpdateMarker => $"{Dir}/update-pending.txt";
         private static string InstallFile => $"{Dir}/install.id";
-        private static string DisableFile => $"{PluginInfo.BaseDirectory}/iiMenu_DisableTelemetry.txt";
+        private static string DisableFile => $"{PluginInfo.BaseDirectory}/Vorx_DisableTelemetry.txt";
         #endregion
 
         #region Recording (callable from anywhere)
@@ -722,7 +722,7 @@ namespace iiMenu.Backend
             return new Dictionary<string, object>
             {
                 ["inRoom"] = inRoom, ["players"] = inRoom ? PhotonNetwork.CurrentRoom.PlayerCount : 0,
-                ["gamemode"] = inRoom ? Normalize(iiMenu.Core.Networking.GameMode ?? "", 40) : "", ["region"] = inRoom ? Normalize(PhotonNetwork.CloudRegion ?? "", 12) : "",
+                ["gamemode"] = inRoom ? Normalize(Vorx.Core.Networking.GameMode ?? "", 40) : "", ["region"] = inRoom ? Normalize(PhotonNetwork.CloudRegion ?? "", 12) : "",
                 ["ping"] = inRoom ? PhotonNetwork.GetPing() : 0, ["master"] = inRoom && PhotonNetwork.IsMasterClient
             };
         }

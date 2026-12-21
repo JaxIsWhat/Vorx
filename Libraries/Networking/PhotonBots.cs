@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/PhotonBots.cs
+ * Vorx  Libraries/Networking/PhotonBots.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,12 +19,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Networking.Bots;
-using iiMenu.Modules.Categories;
-using iiMenu.Patches.Rigs;
+using Vorx.Core;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Networking.Bots;
+using Vorx.Modules.Categories;
+using Vorx.Patches.Rigs;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -38,13 +38,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.XR;
-using static iiMenu.Extensions.Random;
-using FortniteEmotes = iiMenu.Modules.Categories.Movement.FortniteEmotes;
-using Logs = iiMenu.Core.Logs;
-using Manager = iiMenu.Modules.Manager;
-using Module = iiMenu.Modules.Module;
+using static Vorx.Extensions.Random;
+using FortniteEmotes = Vorx.Modules.Categories.Movement.FortniteEmotes;
+using Logs = Vorx.Core.Logs;
+using Manager = Vorx.Modules.Manager;
+using Module = Vorx.Modules.Module;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     public static class PhotonBots
     {

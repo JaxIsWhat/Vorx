@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Experimental.cs
+ * Vorx  Modules/Categories/Experimental.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,10 +22,10 @@
 using GorillaLocomotion;
 using GorillaTagScripts.VirtualStumpCustomMaps;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -36,14 +36,14 @@ using Photon.Realtime;
 using Unity.Mathematics;
 using Voxels;
 using System.Reflection;
-using iiMenu.Modules.Classes;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Networking.LocalPlayer;
+using Vorx.Modules.Classes;
+using static Vorx.Extensions.Players;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Networking.LocalPlayer;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Experimental
     {

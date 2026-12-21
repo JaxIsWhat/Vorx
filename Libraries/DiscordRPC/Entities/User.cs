@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.Entities
+namespace Vorx.Libraries.DiscordRPC.Entities
 {
     public class User
     {

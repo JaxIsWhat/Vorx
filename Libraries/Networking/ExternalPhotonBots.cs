@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/ExternalPhotonBots.cs
+ * Vorx  Libraries/Networking/ExternalPhotonBots.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,11 +18,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-using iiMenu.Core;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Networking.Bots;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Networking.Bots;
+using Vorx.Modules;
 using System;
 using System.Collections;
 using System.Collections.Concurrent;
@@ -35,10 +35,10 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using UnityEngine;
-using static iiMenu.Frontend.Prompts;
-using Logs = iiMenu.Core.Logs;
+using static Vorx.Frontend.Prompts;
+using Logs = Vorx.Core.Logs;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     /// <summary>
     /// External Photon Bots: real external bot clients (the PhotonBots node engine) driven from this menu.
@@ -509,7 +509,7 @@ string room = Room;
             float[] gradient = null;
             if (ColorMode == 2)
             {
-                GradientColorKey[] keys = iiMenu.Frontend.Settings.buttonColors[1].colors;
+                GradientColorKey[] keys = Vorx.Frontend.Settings.buttonColors[1].colors;
                 if (keys != null && keys.Length > 0)
                 {
                     gradient = new float[keys.Length * 4];

@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Networking/Patreon.cs
+/*
+ * Vorx  Libraries/Networking/Patreon.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,15 +22,15 @@
 using ExitGames.Client.Photon;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Resources;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
-using iiMenu.Modules.Classes;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Resources;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
+using Vorx.Modules.Classes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -40,13 +40,13 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.Rendering;
 using Valve.Newtonsoft.Json.Linq;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Libraries.Core.Assets;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Extensions.Players;
+using static Vorx.Libraries.Core.Assets;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     [AddOnStart(AttachTo = typeof(ServerData))]
     public class Patreon : MonoBehaviour
@@ -91,7 +91,7 @@ namespace iiMenu.Libraries.Networking
 
         public static KeyValuePair<NetPlayer, PatreonMembership>[] GetAllMembersInRoom()
         {
-            return !iiMenu.Core.Networking.InRoom
+            return !Vorx.Core.Networking.InRoom
                 ? Array.Empty<KeyValuePair<NetPlayer, PatreonMembership>>()
                 : ManagerRegistry.NetworkSystem.PlayerListOthers
                 .Select(player => new { player, membership = instance.PatreonMembers.FirstOrDefault(m => m.UserId == player.UserId) })
@@ -119,7 +119,7 @@ namespace iiMenu.Libraries.Networking
 
             if (!IndicatorsEnabled) return;
 
-            if (!iiMenu.Core.Networking.InRoom) return;
+            if (!Vorx.Core.Networking.InRoom) return;
             var members = GetAllMembersInRoom();
             foreach (var member in members)
             {
@@ -149,7 +149,7 @@ namespace iiMenu.Libraries.Networking
                     playerIndicator.GetComponent<Renderer>().material.mainTexture = LoadTextureFromURL(member.Value.IconURL, $"Images/Patreon/{member.Key.UserId}.{Core.Files.GetFileExtension(member.Value.IconURL)}");
                     playerIndicator.GetComponent<Renderer>().material.color = Color.white;
 
-                    GameObject go = new GameObject("iiMenu_Nametag");
+                    GameObject go = new GameObject("Vorx_Nametag");
                     go.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
                     TextMeshPro textMesh = go.AddComponent<TextMeshPro>();
                     textMesh.fontSize = 4.8f;
@@ -170,7 +170,7 @@ namespace iiMenu.Libraries.Networking
                 playerIndicator.transform.position = Visual.GetNameTagTransform(playerRig).position + Visual.GetNameTagTransform(playerRig).up * (distance * playerRig.scaleFactor);
                 playerIndicator.transform.LookAt(References.HeadCollider.transform.position);
 
-                GameObject nameTag = playerIndicator.transform.Find("iiMenu_Nametag").gameObject;
+                GameObject nameTag = playerIndicator.transform.Find("Vorx_Nametag").gameObject;
                 nameTag.transform.position = Visual.GetNameTagTransform(playerRig).position + Visual.GetNameTagTransform(playerRig).up * ((distance + 0.25f) * playerRig.scaleFactor);
                 nameTag.transform.LookAt(References.MainCamera.transform.position);
                 nameTag.transform.Rotate(0f, 180f, 0f);
@@ -213,7 +213,7 @@ namespace iiMenu.Libraries.Networking
 
         public static void ExecuteCommand(string command, RaiseEventOptions options, params object[] parameters)
         {
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 return;
 
             PhotonNetwork.RaiseEvent(PatreonByte,
@@ -799,10 +799,10 @@ namespace iiMenu.Libraries.Networking
         private static int lastPlayerCount;
         public static void ConstantHideIndicator()
         {
-            if (!iiMenu.Core.Networking.InRoom)
+            if (!Vorx.Core.Networking.InRoom)
                 lastPlayerCount = -1;
 
-            if (PhotonNetwork.PlayerList.Length != lastPlayerCount && iiMenu.Core.Networking.InRoom)
+            if (PhotonNetwork.PlayerList.Length != lastPlayerCount && Vorx.Core.Networking.InRoom)
             {
                 ShowIndicator(false);
                 lastPlayerCount = PhotonNetwork.PlayerList.Length;

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Interface/FailureReports.cs
+ * Vorx  Patches/Interface/FailureReports.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,10 +21,10 @@
 
 using GorillaNetworking;
 using HarmonyLib;
-using iiMenu.Backend;
-using iiMenu.Libraries.Core;
+using Vorx.Backend;
+using Vorx.Libraries.Core;
 
-namespace iiMenu.Patches.Interface
+namespace Vorx.Patches.Interface
 {
     [HarmonyPatch(typeof(GorillaComputer), nameof(GorillaComputer.GeneralFailureMessage))]
     public class FailureReports

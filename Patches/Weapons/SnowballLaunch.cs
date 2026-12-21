@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Weapons/SnowballLaunch.cs
+ * Vorx  Patches/Weapons/SnowballLaunch.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,18 @@
  */
 
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Entities;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Entities;
+using Vorx.Modules.Categories;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Entities.ThrowableProjectiles;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Entities.ThrowableProjectiles;
 
-namespace iiMenu.Patches.Weapons
+namespace Vorx.Patches.Weapons
 {
     [HarmonyPatch]
     public class SnowballLaunch

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/Classes/Themes/MenuParticleNetwork.cs
+ * Vorx  Frontend/Classes/Themes/MenuParticleNetwork.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,13 +19,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Extensions;
+using Vorx.Extensions;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public class MenuParticleNetwork : MonoBehaviour
     {
@@ -242,7 +242,7 @@ namespace iiMenu.Frontend.Classes
             if (roundMenu && background.parent != null)
             {
                 Renderer target = background.GetComponent<Renderer>();
-                foreach (iiMenu.Modules.Classes.ClampColor clamp in background.parent.GetComponentsInChildren<iiMenu.Modules.Classes.ClampColor>())
+                foreach (Vorx.Modules.Classes.ClampColor clamp in background.parent.GetComponentsInChildren<Vorx.Modules.Classes.ClampColor>())
                 {
                     if (clamp.targetRenderer != target)
                         continue;

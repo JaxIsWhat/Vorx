@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Classes/VirtualStumpAd.cs
+/*
+ * Vorx  Modules/Classes/VirtualStumpAd.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,9 +23,9 @@ using GorillaExtensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Video;
-using static iiMenu.Extensions.GameObj;
+using static Vorx.Extensions.GameObj;
 
-namespace iiMenu.Modules.Classes
+namespace Vorx.Modules.Classes
 {
     public class VirtualStumpAd : MonoBehaviour
     {
@@ -105,7 +105,7 @@ namespace iiMenu.Modules.Classes
                 if (featuredMapText != null)
                 {
                     oldText = featuredMapText.text;
-                    featuredMapText.text = "<b><color=#FF8000>ii's Stupid Menu²</color></b>";
+                    featuredMapText.text = "<b><color=#FF8000>Vorx</color></b>";
                     MapInfoText.SetActive(true);
                 }
 
@@ -123,13 +123,13 @@ namespace iiMenu.Modules.Classes
 
                 MeshRenderer mr = featuredMapImage.GetOrAddComponent<MeshRenderer>();
 
-                Material videoMat = new Material(iiMenu.Extensions.GameObj.FindShader("Unlit/Texture"));
+                Material videoMat = new Material(Vorx.Extensions.GameObj.FindShader("Unlit/Texture"));
                 mr.material = videoMat;
 
                 videoPlayer = featuredMapImage.GetOrAddComponent<VideoPlayer>();
                 videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
                 VideoPlayer pendingPlayer = videoPlayer;
-                iiMenu.Libraries.Core.Assets.LoadVideoFromURL($"{PluginInfo.ServerResourcePath}/Videos/vstump-video.webm", "Videos/vstump-video.webm", path =>
+                Vorx.Libraries.Core.Assets.LoadVideoFromURL($"{PluginInfo.ServerResourcePath}/Videos/vstump-video.webm", "Videos/vstump-video.webm", path =>
                 {
                     if (pendingPlayer == null) return;
                     pendingPlayer.url = path;
@@ -149,7 +149,7 @@ namespace iiMenu.Modules.Classes
 
                 hasSetupFeaturedMapVideo = true;
             }
-            catch (System.Exception swallowed) { iiMenu.Core.Logs.Debug(swallowed); }
+            catch (System.Exception swallowed) { Vorx.Core.Logs.Debug(swallowed); }
         }
 
         private void CacheAndRemoveSpriteRenderer(GameObject target)

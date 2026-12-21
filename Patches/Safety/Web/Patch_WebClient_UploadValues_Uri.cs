@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Safety/Web/Patch_WebClient_UploadValues_Uri.cs
+/*
+ * Vorx  Patches/Safety/Web/Patch_WebClient_UploadValues_Uri.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ using HarmonyLib;
 using System;
 using System.Net;
 
-namespace iiMenu.Patches.Safety.Web
+namespace Vorx.Patches.Safety.Web
 {
     [PatchHandler.SecurityPatch]
     [HarmonyPatch(typeof(WebClient), nameof(WebClient.UploadValues), new[] { typeof(Uri), typeof(System.Collections.Specialized.NameValueCollection) })]

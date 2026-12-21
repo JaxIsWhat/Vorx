@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Rope.cs
+ * Vorx  Modules/Categories/Rope.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,21 +22,21 @@
 using GorillaExtensions;
 using GorillaLocomotion.Climbing;
 using GorillaLocomotion.Gameplay;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Modules.Classes;
 using System.Linq;
 using Unity.XR.CoreUtils;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Classes.GunLibrary;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Rope
     {

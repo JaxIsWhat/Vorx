@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Bridge.cs
+ * Vorx  Bridge.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ using BananaOS;
 using BananaOS.Pages;
 using System;
 
-namespace iiMenu.Bridges.BananaOSBridge
+namespace Vorx.Bridges.BananaOSBridge
 {
     public static class Link
     {
@@ -36,7 +36,7 @@ namespace iiMenu.Bridges.BananaOSBridge
 
     public class MenuPage : WatchPage
     {
-        public override string Title => "ii's Menu";
+        public override string Title => "Vorx";
 
         public override bool DisplayOnMainMenu => true;
 

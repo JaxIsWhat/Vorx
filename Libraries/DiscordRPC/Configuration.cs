@@ -1,6 +1,6 @@
-﻿using Valve.Newtonsoft.Json;
+using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC
+namespace Vorx.Libraries.DiscordRPC
 {
     public class Configuration
     {

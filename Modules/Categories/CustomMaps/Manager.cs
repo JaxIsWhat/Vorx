@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Categories/CustomMaps/Manager.cs
+/*
+ * Vorx  Modules/Categories/CustomMaps/Manager.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,15 +20,15 @@
  */
 
 using GorillaTagScripts.VirtualStumpCustomMaps;
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
+using Vorx.Core;
+using Vorx.Libraries.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 
-namespace iiMenu.Modules.Categories.CustomMaps
+namespace Vorx.Modules.Categories.CustomMaps
 {
     public static class Manager
     {
@@ -42,7 +42,7 @@ namespace iiMenu.Modules.Categories.CustomMaps
             currentMapId = overwriteId;
 
             string category = "Custom Map Mods";
-            List<Module> buttons = new List<Module> { new Module { name = "Exit Custom Map Mods", method = () => iiMenu.Modules.Manager.CurrentCategoryName = "Regional Mods", isTogglable = false, toolTip = "Returns you back to the main page." } };
+            List<Module> buttons = new List<Module> { new Module { name = "Exit Custom Map Mods", method = () => Vorx.Modules.Manager.CurrentCategoryName = "Regional Mods", isTogglable = false, toolTip = "Returns you back to the main page." } };
 
             buttons.AddRange(new[]
             {
@@ -77,7 +77,7 @@ namespace iiMenu.Modules.Categories.CustomMaps
             else
                 buttons.Add(new Module { name = "You have not loaded a map.", label = true });
 
-            iiMenu.Modules.Manager.modules[category] = buttons.ToArray();
+            Vorx.Modules.Manager.modules[category] = buttons.ToArray();
         }
 
         public static void ModifyCustomScript(Dictionary<int, string> replacements)

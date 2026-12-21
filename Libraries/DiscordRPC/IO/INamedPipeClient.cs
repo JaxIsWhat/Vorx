@@ -1,7 +1,7 @@
-﻿using iiMenu.Libraries.DiscordRPC.Logging;
+using Vorx.Libraries.DiscordRPC.Logging;
 using System;
 
-namespace iiMenu.Libraries.DiscordRPC.IO
+namespace Vorx.Libraries.DiscordRPC.IO
 {
     public interface INamedPipeClient : IDisposable
     {

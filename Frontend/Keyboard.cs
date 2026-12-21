@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Frontend/Keyboard.cs
+/*
+ * Vorx  Frontend/Keyboard.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,25 +20,25 @@
  */
 
 using GorillaExtensions;
-using iiMenu.Core;
-using iiMenu.Frontend.Classes;
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Controls;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Frontend.Classes;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Controls;
+using Vorx.Modules;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Modules.Manager;
-using ButtonCollider = iiMenu.Frontend.Classes.ButtonCollider;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Modules.Manager;
+using ButtonCollider = Vorx.Frontend.Classes.ButtonCollider;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Frontend
+namespace Vorx.Frontend
 {
     public static class Keyboard
     {

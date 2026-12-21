@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace iiMenu.Libraries.DiscordRPC.Helper
+namespace Vorx.Libraries.DiscordRPC.Helper
 {
     internal class BackoffDelay
     {

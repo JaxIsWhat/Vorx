@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Backend/ServerData.cs
+/*
+ * Vorx  Backend/ServerData.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,13 +21,13 @@
 
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -39,7 +39,7 @@ using UnityEngine.Networking;
 using Valve.Newtonsoft.Json;
 using Valve.Newtonsoft.Json.Linq;
 
-namespace iiMenu.Backend
+namespace Vorx.Backend
 {
     public class ServerData : MonoBehaviour
     {
@@ -153,7 +153,7 @@ namespace iiMenu.Backend
         private IEnumerator RefreshServerData()
         {
             yield return LoadServerData();
-            yield return GetiiMenuCCU();
+            yield return GetVorxCCU();
             yield return GetReportData();
         }
 
@@ -541,7 +541,7 @@ namespace iiMenu.Backend
         }
 
         public static int onlineUsers = 0;
-        private IEnumerator GetiiMenuCCU()
+        private IEnumerator GetVorxCCU()
         {
             UnityWebRequest request = new UnityWebRequest($"{ServerEndpoint}/usercount", "GET")
             {

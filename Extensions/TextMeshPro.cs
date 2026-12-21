@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Extensions/TextMeshPro.cs
+/*
+ * Vorx  Extensions/TextMeshPro.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace iiMenu.Extensions
+namespace Vorx.Extensions
 {
     public static class TextMeshPro
     {
@@ -196,7 +196,7 @@ namespace iiMenu.Extensions
             get
             {
                 if (_tmpShader == null)
-                    _tmpShader = iiMenu.Libraries.Core.Assets.LoadAsset<Shader>("TMP_SDF-Mobile Overlay");
+                    _tmpShader = Vorx.Libraries.Core.Assets.LoadAsset<Shader>("TMP_SDF-Mobile Overlay");
 
                 return _tmpShader;
             }

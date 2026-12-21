@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/Classes/Themes/MenuRetroTheme.cs
+ * Vorx  Frontend/Classes/Themes/MenuRetroTheme.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,17 +19,17 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Extensions;
-using iiMenu.Frontend.Colors;
-using iiMenu.Modules;
+using Vorx.Extensions;
+using Vorx.Frontend.Colors;
+using Vorx.Modules;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Modules.Categories.Settings;
+using static Vorx.Frontend.Settings;
+using static Vorx.Modules.Categories.Settings;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public enum RetroStyle { None, Win98, WinXP, Win7 }
 
@@ -526,7 +526,7 @@ namespace iiMenu.Frontend.Classes
             float half = menuBackground.transform.localScale.y / 2f;
             TMPro.TextMeshPro clock = new GameObject("RetroClock").AddComponent<TMPro.TextMeshPro>();
             clock.transform.SetParent(canvasObj.transform, false);
-            clock.font = iiMenu.Frontend.Resources.Fonts.activeFont;
+            clock.font = Vorx.Frontend.Resources.Fonts.activeFont;
             clock.fontStyle = FontStyles.Normal;
             clock.richText = true;
             clock.fontSize = 1;
@@ -557,7 +557,7 @@ namespace iiMenu.Frontend.Classes
             (string file, float aspect) = StartImages[style];
             string name = $"{file}{(pressed ? "down" : "up")}.png";
 
-            Texture2D source = iiMenu.Libraries.Core.Assets.LoadTextureFromURL($"{PluginInfo.ServerResourcePath}/Images/Themes/{name}", $"Images/Themes/{name}");
+            Texture2D source = Vorx.Libraries.Core.Assets.LoadTextureFromURL($"{PluginInfo.ServerResourcePath}/Images/Themes/{name}", $"Images/Themes/{name}");
 
             Vector3 scale = button.transform.localScale;
             Vector3 size = button.transform.lossyScale;
@@ -591,7 +591,7 @@ namespace iiMenu.Frontend.Classes
             else if (!startPending)
             {
                 startPending = true;
-                iiMenu.Libraries.Core.Coroutines.instance.StartCoroutine(ReloadWhenStartLoads());
+                Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(ReloadWhenStartLoads());
             }
 
             HideSearchIcon();
@@ -604,7 +604,7 @@ namespace iiMenu.Frontend.Classes
         {
             yield return new WaitForSeconds(2f);
             startPending = false;
-            iiMenu.Frontend.Core.ReloadMenu();
+            Vorx.Frontend.Core.ReloadMenu();
         }
 
         private static void HideSearchIcon()

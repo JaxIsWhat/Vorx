@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Tagging/GameModeTagging.cs
+/*
+ * Vorx  Patches/Tagging/GameModeTagging.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,15 +21,15 @@
 
 using GorillaGameModes;
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Libraries.Audio;
+using Vorx.Core;
+using Vorx.Libraries.Audio;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Networking.GameModes;
 
-namespace iiMenu.Patches.Tagging
+namespace Vorx.Patches.Tagging
 {
     [HarmonyPatch(typeof(GameMode), nameof(GameMode.ReportTag))]
     public class GameModeTagging

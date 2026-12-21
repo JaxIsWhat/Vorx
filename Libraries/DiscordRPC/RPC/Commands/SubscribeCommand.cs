@@ -1,6 +1,6 @@
-﻿using iiMenu.Libraries.DiscordRPC.RPC.Payload;
+using Vorx.Libraries.DiscordRPC.RPC.Payload;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC.Commands
+namespace Vorx.Libraries.DiscordRPC.RPC.Commands
 {
     internal class SubscribeCommand : ICommand
     {

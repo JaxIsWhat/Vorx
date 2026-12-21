@@ -1,7 +1,7 @@
-﻿using iiMenu.Libraries.DiscordRPC.RPC.Payload;
+using Vorx.Libraries.DiscordRPC.RPC.Payload;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.RPC.Commands
+namespace Vorx.Libraries.DiscordRPC.RPC.Commands
 {
     internal class CloseCommand : ICommand
     {

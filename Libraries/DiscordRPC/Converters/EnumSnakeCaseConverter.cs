@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.Converters
+namespace Vorx.Libraries.DiscordRPC.Converters
 {
     internal class EnumSnakeCaseConverter : JsonConverter
     {

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Presets.cs
+ * Vorx  Modules/Categories/Presets.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Backend;
-using iiMenu.Libraries.Interface;
+using Vorx.Core;
+using Vorx.Backend;
+using Vorx.Libraries.Interface;
 using System;
 using System.IO;
-using static iiMenu.Modules.Manager;
+using static Vorx.Modules.Manager;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Presets
     {
@@ -71,9 +71,9 @@ namespace iiMenu.Modules.Categories
         public static void GhostPreset()
         {
             string[] presetMods = {
-                $"Ghost {iiMenu.Extensions.Strings.Bracket("green", "A")}",
-                $"Invisible {iiMenu.Extensions.Strings.Bracket("green", "B")}",
-                $"Noclip {iiMenu.Extensions.Strings.Bracket("green", "T")}",
+                $"Ghost {Vorx.Extensions.Strings.Bracket("green", "A")}",
+                $"Invisible {Vorx.Extensions.Strings.Bracket("green", "B")}",
+                $"Noclip {Vorx.Extensions.Strings.Bracket("green", "T")}",
                 "Steam Long Arms",
                 "Break Audio Gun",
                 "No Finger Movement",
@@ -162,12 +162,12 @@ namespace iiMenu.Modules.Categories
         {
             string[] presetMods = {
                 "No Finger Movement",
-                $"Fake Oculus Menu {iiMenu.Extensions.Strings.Bracket("green", "X")}",
+                $"Fake Oculus Menu {Vorx.Extensions.Strings.Bracket("green", "X")}",
                 "Disable Gamemode Buttons",
                 "Anti Crash",
                 "Anti Moderator",
-                $"Anti Report {iiMenu.Extensions.Strings.Bracket("green", "Disconnect")}",
-                $"Show Anti Cheat Reports {iiMenu.Extensions.Strings.Bracket("green", "Self")}"
+                $"Anti Report {Vorx.Extensions.Strings.Bracket("green", "Disconnect")}",
+                $"Show Anti Cheat Reports {Vorx.Extensions.Strings.Bracket("green", "Self")}"
             };
 
             SetCycle("Change Menu Theme", 33);

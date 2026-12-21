@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Netcode/SmoothRig.cs
+ * Vorx  Patches/Netcode/SmoothRig.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 using HarmonyLib;
-using iiMenu.Core;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Modules;
 using Photon.Pun;
 using System.Collections.Generic;
 
-namespace iiMenu.Patches.Netcode
+namespace Vorx.Patches.Netcode
 {
     public static class SmoothRig
     {

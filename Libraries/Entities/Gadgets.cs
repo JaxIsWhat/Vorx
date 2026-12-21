@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Entities/Gadgets.cs
+ * Vorx  Libraries/Entities/Gadgets.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,23 +20,23 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Categories;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Extensions.Vectors;
-using static iiMenu.Libraries.Entities.Critters;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.Serialization;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Extensions.Vectors;
+using static Vorx.Libraries.Entities.Critters;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.Serialization;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// Super Infection gadget helpers: grabbing/spawning the charge blaster and firing it at a target.
@@ -79,7 +79,7 @@ namespace iiMenu.Libraries.Entities
             }
             else
             {
-                if (iiMenu.Core.Networking.IsMasterClient)
+                if (Vorx.Core.Networking.IsMasterClient)
                 {
                     if (spawnedNetId != null && spawnedFrame > Time.frameCount - 10)
                     {

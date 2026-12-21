@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Netcode/ViewSerialization.cs
+ * Vorx  Patches/Netcode/ViewSerialization.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,11 +21,11 @@
 
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Networking;
+using Vorx.Core;
+using Vorx.Libraries.Networking;
 using System;
 
-namespace iiMenu.Patches.Netcode
+namespace Vorx.Patches.Netcode
 {
     // Update ServerSyncPos after the rig is written, so manual SendSerialize calls update it too.
     [HarmonyPatch(typeof(PhotonNetwork), nameof(PhotonNetwork.OnSerializeWrite))]

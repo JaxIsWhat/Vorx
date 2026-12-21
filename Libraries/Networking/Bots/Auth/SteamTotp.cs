@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/Bots/Auth/SteamTotp.cs
+ * Vorx  Libraries/Networking/Bots/Auth/SteamTotp.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 using System;
 using System.Security.Cryptography;
 
-namespace iiMenu.Libraries.Networking.Bots.Auth
+namespace Vorx.Libraries.Networking.Bots.Auth
 {
     /// <summary>
     /// Steam Guard TOTP from a shared secret (base32), like steam-totp. Pure .NET,

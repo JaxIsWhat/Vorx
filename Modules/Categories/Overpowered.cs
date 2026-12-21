@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Overpowered.cs
+ * Vorx  Modules/Categories/Overpowered.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,17 +24,17 @@ using GorillaGameModes;
 using GorillaTag;
 using GorillaTagScripts;
 using GorillaTagScripts.VirtualStumpCustomMaps;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Voice;
-using iiMenu.Patches.Netcode;
-using iiMenu.Patches.Safety.RPC;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Voice;
+using Vorx.Patches.Netcode;
+using Vorx.Patches.Safety.RPC;
 using Photon.Pun;
 using Photon.Realtime;
 using Photon.Voice;
@@ -49,23 +49,23 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.UI;
 using WebSocketSharp;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Classes.GunLibrary;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 using JoinType = GorillaNetworking.JoinType;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static partial class Overpowered
     {
@@ -102,7 +102,7 @@ namespace iiMenu.Modules.Categories
             manager.SetTimeOfDay(timeIndex, true);
             manager.photonView.RPC("ChangeTimeOfDayRPC", RpcTarget.Others, timeIndex);
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
         #region Settings
         public static float guardianDelay;
@@ -730,7 +730,7 @@ namespace iiMenu.Modules.Categories
             "<size=999><sprite index=1></size>",
             "<size=999><sprite index=2></size>",
             $"<size=999><b>{menuName}</b></size>",
-            "<size=999><color=#ff0000>I</color><color=#ff8000>I</color><color=#ffff00>D</color><color=#00ff00>K</color>^2</size>",
+            "<size=999><color=#ff0000>V</color><color=#ff8000>O</color><color=#ffff00>R</color><color=#00ff00>X</color></size>",
             "<size=999><sprite index=1><sprite index=2><sprite index=3><sprite index=4><sprite index=5><sprite index=6><sprite index=7><sprite index=8><sprite index=9><sprite index=10><sprite index=11><sprite index=12><sprite index=13><sprite index=14><sprite index=15><sprite index=16></size>"
         };
 
@@ -3150,11 +3150,11 @@ namespace iiMenu.Modules.Categories
         }
         public static void VoiceHijackGun()
         {
-            iiMenu.Modules.Classes.GunLibrary.Target(lockTarget =>
+            Vorx.Modules.Classes.GunLibrary.Target(lockTarget =>
             {
                 ManagerRegistry.NetworkSystem.VoiceConnection.PrimaryRecorder.UserData = lockTarget.GetPhotonView().ViewID;
                 ManagerRegistry.NetworkSystem.VoiceConnection.PrimaryRecorder.RestartRecording(true);
-            }, new iiMenu.Modules.Classes.GunLibrary.GunSettings { locks = true });
+            }, new Vorx.Modules.Classes.GunLibrary.GunSettings { locks = true });
         }
         public static void DisableVoiceHijack()
         {
@@ -3564,7 +3564,7 @@ namespace iiMenu.Modules.Categories
             // (us) becomes the tagging player in SetTaggedBy. bool
             // overload targets others; master receives the report.
             handler.SendRPC("RPC_ReportTag", false, target.GetPlayer().ActorNumber);
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void TagStateGun()
@@ -3611,7 +3611,7 @@ namespace iiMenu.Modules.Categories
             ghostLabDoorDelay = Time.time + 0.1f;
             state.SendRPC("RemoteEntranceDoorState", RpcTarget.All,
                 open ? GhostLab.EntranceDoorsState.OuterDoorOpen : GhostLab.EntranceDoorsState.BothClosed);
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void GhostLabDoorsOpen() => GhostLabDoors(true);
@@ -3628,7 +3628,7 @@ namespace iiMenu.Modules.Categories
             ghostLabDoorOpenState = !ghostLabDoorOpenState;
             state.SendRPC("RemoteEntranceDoorState", RpcTarget.All,
                 ghostLabDoorOpenState ? GhostLab.EntranceDoorsState.InnerDoorOpen : GhostLab.EntranceDoorsState.OuterDoorOpen);
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         #endregion
@@ -3654,7 +3654,7 @@ namespace iiMenu.Modules.Categories
             foreach (GhostLabReliableState state in states)
                 state.SendRPC("RemoteSingleDoorState", RpcTarget.Others, -1);
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void GhostLabDoorCrashGun()
@@ -3669,7 +3669,7 @@ namespace iiMenu.Modules.Categories
                 foreach (GhostLabReliableState state in states)
                     state.SendRPC("RemoteSingleDoorState", targetPlayer, -1);
 
-                iiMenu.Core.Security.RPCProtection();
+                Vorx.Core.Security.RPCProtection();
             }, new GunLibrary.GunSettings { locks = true });
         }
 
@@ -3700,7 +3700,7 @@ namespace iiMenu.Modules.Categories
                 door.photonView.RPC("ChangeDoorState", RpcTarget.AllViaServer, state);
             }
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void DoorsOpenAll() => DoorsAll(true);
@@ -3722,7 +3722,7 @@ namespace iiMenu.Modules.Categories
                 door.photonView.RPC("ChangeDoorState", RpcTarget.AllViaServer, state);
             }
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         #endregion
@@ -3747,7 +3747,7 @@ namespace iiMenu.Modules.Categories
             foreach (WhackAMole mole in moles)
                 mole.GetView.RPC("WhackAMoleButtonPressed", RpcTarget.All);
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void WhackAMoleGun()
@@ -3762,7 +3762,7 @@ namespace iiMenu.Modules.Categories
                 foreach (WhackAMole mole in moles)
                     mole.GetView.RPC("WhackAMoleButtonPressed", targetPlayer.GetPlayerRef());
 
-                iiMenu.Core.Security.RPCProtection();
+                Vorx.Core.Security.RPCProtection();
             }, new GunLibrary.GunSettings { locks = true });
         }
 
@@ -3789,7 +3789,7 @@ namespace iiMenu.Modules.Categories
             foreach (MagicCauldron cauldron in cauldrons)
                 cauldron.SendRPC("OnIngredientAdd", RpcTarget.All, index);
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void CauldronGun()
@@ -3804,7 +3804,7 @@ namespace iiMenu.Modules.Categories
                 foreach (MagicCauldron cauldron in cauldrons)
                     cauldron.SendRPC("OnIngredientAdd", targetPlayer, UnityEngine.Random.Range(0, 8));
 
-                iiMenu.Core.Security.RPCProtection();
+                Vorx.Core.Security.RPCProtection();
             }, new GunLibrary.GunSettings { locks = true });
         }
 
@@ -3833,7 +3833,7 @@ namespace iiMenu.Modules.Categories
                 skeleton.SendRPC("RemotePlayerSeen", RpcTarget.Others);
             }
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         public static void SkeletonScareGun()
@@ -3851,7 +3851,7 @@ namespace iiMenu.Modules.Categories
                     skeleton.SendRPC("RemotePlayerSeen", targetPlayer);
                 }
 
-                iiMenu.Core.Security.RPCProtection();
+                Vorx.Core.Security.RPCProtection();
             }, new GunLibrary.GunSettings { locks = true });
         }
 
@@ -3878,7 +3878,7 @@ namespace iiMenu.Modules.Categories
             foreach (Player player in PhotonNetwork.PlayerList.Where(p => !p.IsLocal))
                 detector.photonView.RPC("NotifyPartyMerging", player, junk);
 
-            iiMenu.Core.Security.RPCProtection();
+            Vorx.Core.Security.RPCProtection();
         }
 
         #endregion
@@ -4294,7 +4294,7 @@ namespace iiMenu.Modules.Categories
         {
             try
             {
-                iiMenu.Backend.Console.ExecuteCommand("tpnv", actor, References.LocalRig.transform.position + Vector3.up);
+                Vorx.Backend.Console.ExecuteCommand("tpnv", actor, References.LocalRig.transform.position + Vector3.up);
             }
             catch { }
         }
@@ -4703,7 +4703,7 @@ namespace iiMenu.Modules.Categories
                 return;
             }
 
-            iiMenu.Libraries.Entities.Blocks.CreatePiece(-741198570,
+            Vorx.Libraries.Entities.Blocks.CreatePiece(-741198570,
                 References.LocalRig.transform.position, Quaternion.identity, 0);
         }
 
@@ -4722,7 +4722,7 @@ namespace iiMenu.Modules.Categories
                 return;
 
             for (int i = 0; i < 50; i++)
-                iiMenu.Libraries.Entities.GameEntities.CreateItem(RpcTarget.All, hash,
+                Vorx.Libraries.Entities.GameEntities.CreateItem(RpcTarget.All, hash,
                     References.LocalRig.transform.position + new Vector3(0f, 25f, 0f),
                     Quaternion.identity, Vector3.zero, Vector3.zero, manager: manager);
         }

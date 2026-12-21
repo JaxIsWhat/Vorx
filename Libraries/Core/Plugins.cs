@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Core/Plugins.cs
+/*
+ * Vorx  Libraries/Core/Plugins.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,10 +19,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.API;
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
+using Vorx.API;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -31,12 +31,12 @@ using System.Collections;
 using UnityEngine.Networking;
 using Valve.Newtonsoft.Json.Linq;
 using System.Reflection;
-using static iiMenu.Core.Security;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Libraries.Core.Files;
-using Module = iiMenu.Modules.Module;
+using static Vorx.Core.Security;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Libraries.Core.Files;
+using Module = Vorx.Modules.Module;
 
-namespace iiMenu.Libraries.Core
+namespace Vorx.Libraries.Core
 {
     public class Plugins
     {
@@ -50,7 +50,7 @@ namespace iiMenu.Libraries.Core
 
             public Assembly Assembly;
 
-            // Set for plugins using the stable iiMenu.API; null for legacy reflection plugins.
+            // Set for plugins using the stable Vorx.API; null for legacy reflection plugins.
             public PluginBase Instance;
             public PluginContext Context;
         }
@@ -131,7 +131,7 @@ namespace iiMenu.Libraries.Core
             {
                 try
                 {
-                    Manager.AddModule("Plugin Settings", new Module { name = plugin.FileName, displayName = (plugin.Enabled ? iiMenu.Extensions.Strings.Bracket("green", "ON") : iiMenu.Extensions.Strings.Bracket("red", "OFF")) + " " + plugin.Name, method = () => TogglePlugin(plugin), isTogglable = false, toolTip = plugin.Description });
+                    Manager.AddModule("Plugin Settings", new Module { name = plugin.FileName, displayName = (plugin.Enabled ? Vorx.Extensions.Strings.Bracket("green", "ON") : Vorx.Extensions.Strings.Bracket("red", "OFF")) + " " + plugin.Name, method = () => TogglePlugin(plugin), isTogglable = false, toolTip = plugin.Description });
                 }
                 catch (Exception e) { Logs.Log("Error with enabling plugin " + plugin.Name + ": " + e); }
             }
@@ -253,7 +253,7 @@ namespace iiMenu.Libraries.Core
 
             File.WriteAllText($"{PluginInfo.BaseDirectory}/Plugins/DisabledPlugins.txt", disabledPluginsString);
 
-            Manager.GetIndex(plugin.FileName).displayName = (plugin.Enabled ? iiMenu.Extensions.Strings.Bracket("green", "ON") : iiMenu.Extensions.Strings.Bracket("red", "OFF")) + " " + plugin.Name;
+            Manager.GetIndex(plugin.FileName).displayName = (plugin.Enabled ? Vorx.Extensions.Strings.Bracket("green", "ON") : Vorx.Extensions.Strings.Bracket("red", "OFF")) + " " + plugin.Name;
         }
 
         public static void ExecuteUpdate()

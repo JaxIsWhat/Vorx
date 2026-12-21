@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Rig.cs
+ * Vorx  Modules/Categories/Rig.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,13 +20,13 @@
  */
 
 using GorillaLocomotion;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
-using iiMenu.Patches.Rigs;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
+using Vorx.Patches.Rigs;
 using Photon.Pun;
 using Photon.Realtime;
 using System;
@@ -36,20 +36,20 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
 using WebSocketSharp;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Audio = iiMenu.Modules.Categories.Sound.Audio;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Classes.GunLibrary;
+using Audio = Vorx.Modules.Categories.Sound.Audio;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Rig
     {
@@ -257,7 +257,7 @@ namespace iiMenu.Modules.Categories
                     Vector3 bodyCenter = References.BodyCollider.transform.position;
                     physicsRigOffset = References.LocalRig.transform.position - bodyCenter;
 
-                    physicsRigObject = new GameObject("iiMenu_RigPhysics");
+                    physicsRigObject = new GameObject("Vorx_RigPhysics");
                     physicsRigObject.layer = References.PhysicsLayer;
                     physicsRigObject.transform.position = bodyCenter;
                     physicsRigObject.transform.rotation = References.LocalRig.transform.rotation;
@@ -1679,7 +1679,7 @@ namespace iiMenu.Modules.Categories
         private static float shapeshiftStageStart;
         private static int shapeshiftSession;
         private static bool shapeshiftActive;
-        private static readonly List<iiMenu.Libraries.Audio.Voices.Clip> shapeshiftClips = new List<iiMenu.Libraries.Audio.Voices.Clip>();
+        private static readonly List<Vorx.Libraries.Audio.Voices.Clip> shapeshiftClips = new List<Vorx.Libraries.Audio.Voices.Clip>();
 
         private const string ShapeshiftAudio = "Audio/Mods/Rig/";
         private const string StaticAudio = "Audio/Mods/Fun/Soundboard/Sounds/Static.ogg";
@@ -1687,18 +1687,18 @@ namespace iiMenu.Modules.Categories
         public static void PreloadGhostShapeshift()
         {
             foreach (string file in new[] { ShapeshiftAudio + "horror-clock.ogg", ShapeshiftAudio + "gore-splatter.ogg", StaticAudio })
-                iiMenu.Libraries.Core.Assets.LoadSoundFromURL($"{PluginInfo.ServerResourcePath}/{file}", file);
+                Vorx.Libraries.Core.Assets.LoadSoundFromURL($"{PluginInfo.ServerResourcePath}/{file}", file);
         }
 
         private static void PlayShapeshiftSound(string file, float volume, bool loop)
         {
             int session = shapeshiftSession;
-            iiMenu.Libraries.Core.Assets.LoadSoundFromURL($"{PluginInfo.ServerResourcePath}/{file}", file, sound =>
+            Vorx.Libraries.Core.Assets.LoadSoundFromURL($"{PluginInfo.ServerResourcePath}/{file}", file, sound =>
             {
                 if (session != shapeshiftSession || sound == null)
                     return;
 
-                iiMenu.Libraries.Audio.Voices.Clip clip = iiMenu.Libraries.Audio.Voices.Get().AudioClip(sound, true);
+                Vorx.Libraries.Audio.Voices.Clip clip = Vorx.Libraries.Audio.Voices.Get().AudioClip(sound, true);
                 if (clip == null)
                     return;
 
@@ -1707,14 +1707,14 @@ namespace iiMenu.Modules.Categories
                 shapeshiftClips.Add(clip);
 
                 if (!loop)
-                    iiMenu.Libraries.Audio.Sounds.Play2DAudio(sound);
+                    Vorx.Libraries.Audio.Sounds.Play2DAudio(sound);
             });
         }
 
         private static void StopShapeshiftSounds()
         {
-            foreach (iiMenu.Libraries.Audio.Voices.Clip clip in shapeshiftClips)
-                iiMenu.Libraries.Audio.Voices.Get().StopAudioClip(clip);
+            foreach (Vorx.Libraries.Audio.Voices.Clip clip in shapeshiftClips)
+                Vorx.Libraries.Audio.Voices.Get().StopAudioClip(clip);
 
             shapeshiftClips.Clear();
         }
@@ -2604,7 +2604,7 @@ namespace iiMenu.Modules.Categories
         private static VRRig ragdollRig;
         private static bool ragdollWasEnabled, ragdollPressed;
         private static Coroutine ragdollUICoroutine;
-        private static iiMenu.Libraries.Audio.Voices.Clip ragdollVoiceClip;
+        private static Vorx.Libraries.Audio.Voices.Clip ragdollVoiceClip;
         private static float ragdollSoundEnd;
         private static readonly List<(Transform item, Transform parent, Vector3 position, Quaternion rotation)> ragdollCosmetics = new List<(Transform item, Transform parent, Vector3 position, Quaternion rotation)>();
         private static readonly List<(GameObject item, bool active)> ragdollShoulders = new List<(GameObject item, bool active)>();
@@ -2755,18 +2755,18 @@ namespace iiMenu.Modules.Categories
                 item.SetParent(ragdollRig.headMesh.transform, false);
                 item.localPosition += new Vector3(0, 0.1333f, 0.1f);
             }
-            ragdollUICoroutine = iiMenu.Libraries.Core.Coroutines.instance.StartCoroutine(ShowRagdollUI());
+            ragdollUICoroutine = Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(ShowRagdollUI());
             AudioClip sound = ragdollBundle.LoadAsset<AudioClip>("GMOD-Net");
             if (sound != null)
             {
-                ragdollAudio = new GameObject("iiMenu_RagdollAudio");
+                ragdollAudio = new GameObject("Vorx_RagdollAudio");
                 var source = ragdollAudio.AddComponent<AudioSource>();
                 source.spatialBlend = 0;
                 source.clip = sound;
                 source.volume = 0.5f;
                 source.Play();
                 StopRagdollVoice();
-                ragdollVoiceClip = iiMenu.Libraries.Audio.Voices.Get().AudioClip(sound, true);
+                ragdollVoiceClip = Vorx.Libraries.Audio.Voices.Get().AudioClip(sound, true);
                 ragdollSoundEnd = Time.time + sound.length;
             }
         }
@@ -2830,14 +2830,14 @@ namespace iiMenu.Modules.Categories
         private static void StopRagdollVoice()
         {
             if (ragdollVoiceClip == null) return;
-            iiMenu.Libraries.Audio.Voices.Get().StopAudioClip(ragdollVoiceClip);
+            Vorx.Libraries.Audio.Voices.Get().StopAudioClip(ragdollVoiceClip);
             ragdollVoiceClip = null;
         }
 
         private static void StopRagdoll()
         {
             if (ragdollUICoroutine != null)
-                iiMenu.Libraries.Core.Coroutines.instance.StopCoroutine(ragdollUICoroutine);
+                Vorx.Libraries.Core.Coroutines.instance.StopCoroutine(ragdollUICoroutine);
             ragdollUICoroutine = null;
             Object.Destroy(ragdollUI);
             Object.Destroy(ragdollAudio);

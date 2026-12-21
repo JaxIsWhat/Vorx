@@ -1,7 +1,7 @@
 # 🛡️ Security Policy
 Find a vulnerable exploit with the menu? Please get in touch with me in the following ways:
-- Private GitHub security forms: https://tianjo.cc/goldentrophy/iis.Stupid.Menu/security/advisories/new
-- Email: `admin@goldentrophy.software`
+- Private GitHub security forms: https://github.com/JaxIsWhat/Vorx/security/advisories/new
+- Email: `admin@vorx.dev`
 
 > [!CAUTION]
 > Please do not post any found vulnerabilities publically anywhere. I wish to have all security and privacy related issues handled safely.

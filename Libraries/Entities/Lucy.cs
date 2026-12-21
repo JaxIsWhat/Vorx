@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Entities/Lucy.cs
+/*
+ * Vorx  Libraries/Entities/Lucy.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,18 +20,18 @@
  */
 
 using GorillaExtensions;
-using iiMenu.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Categories;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Events;
+using Vorx.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Categories;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Events;
 using UnityEngine;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Modules.Classes.GunLibrary;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     /// <summary>
     /// Mods that control Lucy, the Halloween ghost chaser.
@@ -78,7 +78,7 @@ namespace iiMenu.Libraries.Entities
         private static void FollowLocally(HalloweenGhostChaser chaser, Transform target)
         {
             chaser.currentState = HalloweenGhostChaser.ChaseState.Chasing;
-            chaser.targetPlayer = iiMenu.Core.Networking.LocalPlayer;
+            chaser.targetPlayer = Vorx.Core.Networking.LocalPlayer;
             chaser.followTarget = target;
         }
 
@@ -268,7 +268,7 @@ namespace iiMenu.Libraries.Entities
 
             chaser.grabTime = Time.time;
             chaser.currentState = HalloweenGhostChaser.ChaseState.Grabbing;
-            chaser.targetPlayer = iiMenu.Core.Networking.LocalPlayer;
+            chaser.targetPlayer = Vorx.Core.Networking.LocalPlayer;
             chaser.followTarget = References.LocalRig.transform;
         }
 
@@ -455,7 +455,7 @@ namespace iiMenu.Libraries.Entities
             Vector3 offset = new Vector3(Mathf.Sin(angle) * 1.7f, 0f, Mathf.Cos(angle) * 1.7f);
 
             chaser.currentState = HalloweenGhostChaser.ChaseState.Chasing;
-            chaser.targetPlayer = iiMenu.Core.Networking.LocalPlayer;
+            chaser.targetPlayer = Vorx.Core.Networking.LocalPlayer;
             chaser.transform.position = References.LocalRig.transform.position + offset;
         }
 
@@ -517,7 +517,7 @@ namespace iiMenu.Libraries.Entities
                     return;
 
                 chaser.currentState = HalloweenGhostChaser.ChaseState.Chasing;
-                chaser.targetPlayer = iiMenu.Core.Networking.LocalPlayer;
+                chaser.targetPlayer = Vorx.Core.Networking.LocalPlayer;
                 chaser.followTarget = References.LocalRig.transform;
                 chaser.transform.position = pointer.transform.position + new Vector3(0f, 0.5f, 0f);
             });

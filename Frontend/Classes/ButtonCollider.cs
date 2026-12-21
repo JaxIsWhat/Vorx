@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/Classes/ButtonCollider.cs
+ * Vorx  Frontend/Classes/ButtonCollider.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Interface;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Interface;
 using UnityEngine;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Modules.Manager;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Settings;
+using static Vorx.Modules.Manager;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public class ButtonCollider : MonoBehaviour
     {
@@ -41,8 +41,8 @@ namespace iiMenu.Frontend.Classes
         // Set by Menu.AddButton. Optimized Loading uses these to recolor a button in place instead of rebuilding the menu.
         public bool tracked;
         public int buttonIndex;
-        public iiMenu.Frontend.Colors.ExtGradient appliedColors;
-        public iiMenu.Frontend.Colors.ExtGradient templateColors;
+        public Vorx.Frontend.Colors.ExtGradient appliedColors;
+        public Vorx.Frontend.Colors.ExtGradient templateColors;
 
         public void OnTriggerEnter(Collider collider)
         {
@@ -80,7 +80,7 @@ namespace iiMenu.Frontend.Classes
                     favorites.Add(favoriteFor);
 
                 Backend.Preferences.Save();
-                iiMenu.Frontend.Core.ReloadMenu();
+                Vorx.Frontend.Core.ReloadMenu();
                 return;
             }
 

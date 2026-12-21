@@ -1,4 +1,4 @@
-﻿namespace iiMenu.Libraries.DiscordRPC.IO
+namespace Vorx.Libraries.DiscordRPC.IO
 {
     public enum Opcode : uint
     {

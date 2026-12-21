@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Networking/LocalPlayer.cs
+/*
+ * Vorx  Libraries/Networking/LocalPlayer.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,21 +20,21 @@
  */
 
 using GorillaNetworking;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Modules;
+using Vorx.Modules.Categories;
 using Photon.Pun;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.Vectors;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.Vectors;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     public static class LocalPlayer
     {

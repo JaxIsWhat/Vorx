@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Regional/GhostReactorMods.cs
+ * Vorx  Modules/Categories/Regional/GhostReactorMods.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,21 +20,21 @@
  */
 
 using Photon.Pun;
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Networking;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Networking;
+using Vorx.Modules.Classes;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.GameModes;
-using static iiMenu.Modules.Categories.Projectile;
+using static Vorx.Extensions.Random;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.GameModes;
+using static Vorx.Modules.Categories.Projectile;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Modules.Categories.Regional
+namespace Vorx.Modules.Categories.Regional
 {
     public static class GhostReactorMods
     {

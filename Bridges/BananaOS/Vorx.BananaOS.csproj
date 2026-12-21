@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>iiMenu.ComputerInterface</AssemblyName>
+    <AssemblyName>Vorx.BananaOS</AssemblyName>
     <LangVersion>latest</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <DebugType>none</DebugType>
@@ -9,6 +9,6 @@
 
   <ItemGroup>
     <Reference Include="UnityEngine.CoreModule" Private="false"><HintPath>$(GameAssemblyPath)/UnityEngine.CoreModule.dll</HintPath></Reference>
-    <Reference Include="ComputerInterface" Private="false"><HintPath>$(ModDll)</HintPath></Reference>
+    <Reference Include="BananaOS" Private="false"><HintPath>$(ModDll)</HintPath></Reference>
   </ItemGroup>
 </Project>

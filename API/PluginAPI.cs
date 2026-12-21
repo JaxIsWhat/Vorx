@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  API/PluginAPI.cs
+ * Vorx  API/PluginAPI.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,20 +19,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
+using Vorx.Core;
 using Photon.Pun;
 using Valve.Newtonsoft.Json;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Module = iiMenu.Modules.Module;
+using Module = Vorx.Modules.Module;
 
 /*
- * STABLE PLUGIN API (namespace iiMenu.API)
+ * STABLE PLUGIN API (namespace Vorx.API)
  *
  * Plugins must only touch types in this namespace. Everything else in the menu is internal
  * and may change in any release.
@@ -43,7 +43,7 @@ using Module = iiMenu.Modules.Module;
  *   - Any addition bumps PluginApi.Version, so plugins can declare the minimum they need.
  */
 
-namespace iiMenu.API
+namespace Vorx.API
 {
     public static class PluginApi
     {
@@ -141,7 +141,7 @@ namespace iiMenu.API
     }
 
     /// <summary>
-    /// Persistent per-plugin key/value storage, saved to iisStupidMenu/Plugins/Data/&lt;plugin&gt;.json.
+    /// Persistent per-plugin key/value storage, saved to Vorx/Plugins/Data/&lt;plugin&gt;.json.
     /// Values must be JSON-serializable (numbers, strings, bools, simple arrays).
     /// </summary>
     public sealed class PluginSettings

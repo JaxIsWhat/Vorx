@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Categories/Projectile.cs
+/*
+ * Vorx  Modules/Categories/Projectile.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,13 +23,13 @@ using ExitGames.Client.Photon;
 using GorillaExtensions;
 using GorillaTag.Cosmetics;
 using GorillaTag.CosmeticSystem;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Netcode;
-using iiMenu.Patches.Rigs;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Netcode;
+using Vorx.Patches.Rigs;
 using Photon.Pun;
 using Photon.Realtime;
 using System;
@@ -39,24 +39,24 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using WebSocketSharp;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.CallLimiters;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.PhotonViews;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Entities.Cosmetics;
-using static iiMenu.Libraries.Entities.ThrowableProjectiles;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Fun;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.CallLimiters;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.PhotonViews;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Entities.Cosmetics;
+using static Vorx.Libraries.Entities.ThrowableProjectiles;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Fun;
+using static Vorx.Modules.Classes.GunLibrary;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Projectile
     {
@@ -294,7 +294,7 @@ namespace iiMenu.Modules.Categories
 
                                 float snowballScale = GrowingSnowball.GetValidSizeLevel(SnowballSize);
 
-                                PhotonNetwork.RaiseEvent(iiMenu.Libraries.Networking.Friends.FriendByte, new object[]
+                                PhotonNetwork.RaiseEvent(Vorx.Libraries.Networking.Friends.FriendByte, new object[]
                                 {
                                     "sendSnowball",
                                     projectile.Name,
@@ -358,7 +358,7 @@ namespace iiMenu.Modules.Categories
                             projectileSendData.Add(friendProjectileScale);
                             projectileSendData.Add(Throwable.ProjectileHash);
 
-                            PhotonNetwork.RaiseEvent(iiMenu.Libraries.Networking.Friends.FriendByte, new object[] { "sendProjectile", projectileSendData.ToArray() }, options, SendOptions.SendReliable);
+                            PhotonNetwork.RaiseEvent(Vorx.Libraries.Networking.Friends.FriendByte, new object[] { "sendProjectile", projectileSendData.ToArray() }, options, SendOptions.SendReliable);
                         }
 
                         if (!Networking.InRoom || clientSided || friendSided)

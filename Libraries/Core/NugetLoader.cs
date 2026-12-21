@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Core/NugetLoader.cs
+ * Vorx  Libraries/Core/NugetLoader.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,10 +26,10 @@ using System.IO;
 using System.IO.Compression;
 using System.Reflection;
 using System.Threading;
-using static iiMenu.Frontend.Prompts;
-using Logs = iiMenu.Core.Logs;
+using static Vorx.Frontend.Prompts;
+using Logs = Vorx.Core.Logs;
 
-namespace iiMenu.Libraries.Core
+namespace Vorx.Libraries.Core
 {
     /// <summary>
     /// Fetches a NuGet package at runtime instead of using a PackageReference.

@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/Bots/Auth/BotAuthConfig.cs
+ * Vorx  Libraries/Networking/Bots/Auth/BotAuthConfig.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-namespace iiMenu.Libraries.Networking.Bots.Auth
+namespace Vorx.Libraries.Networking.Bots.Auth
 {
     /// <summary>
     /// Every constant the bot auth chain needs, read live from the running game so

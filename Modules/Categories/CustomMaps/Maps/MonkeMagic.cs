@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Categories/CustomMaps/Maps/MonkeMagic.cs
+/*
+ * Vorx  Modules/Categories/CustomMaps/Maps/MonkeMagic.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,19 +22,19 @@
 using ExitGames.Client.Photon;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Modules.Classes.GunLibrary;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.Players;
+using static Vorx.Modules.Classes.GunLibrary;
 using Random = UnityEngine.Random;
 
-namespace iiMenu.Modules.Categories.CustomMaps.Maps
+namespace Vorx.Modules.Categories.CustomMaps.Maps
 {
     public class MonkeMagic : CustomMap
     {

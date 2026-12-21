@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Categories/Important.cs
+/*
+ * Vorx  Modules/Categories/Important.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,17 +22,17 @@
 using GorillaExtensions;
 using HarmonyLib;
 using Photon.Pun;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.DiscordRPC;
-using iiMenu.Libraries.DiscordRPC.Entities;
-using iiMenu.Libraries.Interface;
-using iiMenu.Patches.Events;
-using iiMenu.Patches.Terms;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.DiscordRPC;
+using Vorx.Libraries.DiscordRPC.Entities;
+using Vorx.Libraries.Interface;
+using Vorx.Patches.Events;
+using Vorx.Patches.Terms;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -56,17 +56,17 @@ using UnityEngine.TextCore;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit;
 using Valve.Newtonsoft.Json;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Modules.Manager;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Modules.Manager;
 using Object = UnityEngine.Object;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Important
     {
@@ -138,7 +138,7 @@ namespace iiMenu.Modules.Categories
                 if (_mediaSpriteSheet == null && MediaSpriteImagesReady())
                 {
                     _mediaSpriteSheet = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
-                    _mediaSpriteSheet.name = "iiMenu_SpriteSheet";
+                    _mediaSpriteSheet.name = "Vorx_SpriteSheet";
 
                     var textureList = new List<Texture2D>();
                     var spriteDataList = new List<(string name, int index)>();
@@ -249,7 +249,7 @@ namespace iiMenu.Modules.Categories
                 .Aggregate("", (current, line) => current + (Environment.NewLine + "echo      " + line));
 
             string restartScript = @"@echo off
-title ii's Stupid Menu^^2 - Restarting Gorilla Tag
+title Vorx - Restarting Gorilla Tag
 color 5
 
 cls
@@ -323,7 +323,7 @@ exit";
                     Assets = new Libraries.DiscordRPC.Entities.Assets
                     {
                         LargeImageKey = "cone",
-                        LargeImageText = "ii's Stupid Menu",
+                        LargeImageText = "Vorx",
                         SmallImageKey = inRoom ? "online" : "offline",
                         SmallImageText = inRoom ? "Online" : "Offline"
                     },
@@ -361,7 +361,7 @@ exit";
         {
             quickSongExists = File.Exists($"{PluginInfo.BaseDirectory}/QuickSong.exe");
             if (!quickSongExists)
-                Prompt("This mod requires the \"QuickSong\" library. Would you like to automatically download it? (17.8mb)", () => iiMenu.Libraries.Core.Coroutines.instance.StartCoroutine(DownloadQuickSong()), () => Toggle("Media Integration"));
+                Prompt("This mod requires the \"QuickSong\" library. Would you like to automatically download it? (17.8mb)", () => Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(DownloadQuickSong()), () => Toggle("Media Integration"));
         }
 
         private static IEnumerator DownloadQuickSong()
@@ -569,7 +569,7 @@ exit";
 
                 if (mediaText == null)
                 {
-                    GameObject textHolder = new GameObject("iiMenu_MediaText");
+                    GameObject textHolder = new GameObject("Vorx_MediaText");
 
                     TextMeshPro text = textHolder.GetOrAddComponent<TextMeshPro>();
                     text.color = Color.white;

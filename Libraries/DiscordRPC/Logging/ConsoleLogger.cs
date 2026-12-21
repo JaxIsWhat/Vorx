@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace iiMenu.Libraries.DiscordRPC.Logging
+namespace Vorx.Libraries.DiscordRPC.Logging
 {
     public class ConsoleLogger : ILogger
     {

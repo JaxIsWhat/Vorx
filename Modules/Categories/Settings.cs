@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Modules/Categories/Settings.cs
+ * Vorx  Modules/Categories/Settings.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,19 +22,19 @@
 using GorillaExtensions;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Backend;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Frontend.Colors;
-using iiMenu.Libraries.Audio;
-using iiMenu.Libraries.Controls;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Entities;
-using iiMenu.Libraries.Interface;
-using iiMenu.Libraries.Language;
-using iiMenu.Modules.Categories.Gamemode;
-using iiMenu.Patches.Netcode;
+using Vorx.Backend;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Frontend.Colors;
+using Vorx.Libraries.Audio;
+using Vorx.Libraries.Controls;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Entities;
+using Vorx.Libraries.Interface;
+using Vorx.Libraries.Language;
+using Vorx.Modules.Categories.Gamemode;
+using Vorx.Patches.Netcode;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -51,34 +51,34 @@ using UnityEngine.Video;
 using UnityEngine.Windows.Speech;
 using UnityEngine.XR;
 using WebSocketSharp;
-using static iiMenu.Backend.Preferences;
-using static iiMenu.Core.Security;
-using static iiMenu.Extensions.Colors;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Strings;
-using static iiMenu.Frontend.Core;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Prompts;
-using static iiMenu.Frontend.Resources.Fonts;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Audio.Sounds;
-using static iiMenu.Libraries.Audio.Transcription;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Core.Assets;
-using static iiMenu.Libraries.Networking.LocalPlayer;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Visual;
-using static iiMenu.Modules.Classes.GunLibrary;
-using static iiMenu.Modules.Manager;
-using Audio = iiMenu.Modules.Categories.Sound.Audio;
-using Console = iiMenu.Backend.Console;
+using static Vorx.Backend.Preferences;
+using static Vorx.Core.Security;
+using static Vorx.Extensions.Colors;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Strings;
+using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Resources.Fonts;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Audio.Sounds;
+using static Vorx.Libraries.Audio.Transcription;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Core.Assets;
+using static Vorx.Libraries.Networking.LocalPlayer;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Visual;
+using static Vorx.Modules.Classes.GunLibrary;
+using static Vorx.Modules.Manager;
+using Audio = Vorx.Modules.Categories.Sound.Audio;
+using Console = Vorx.Backend.Console;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
-using Soundboard = iiMenu.Modules.Categories.Sound.Soundboard;
+using Soundboard = Vorx.Modules.Categories.Sound.Soundboard;
 using TextMeshPro = TMPro.TextMeshPro;
 
-namespace iiMenu.Modules.Categories
+namespace Vorx.Modules.Categories
 {
     public static class Settings
     {
@@ -2710,7 +2710,7 @@ namespace iiMenu.Modules.Categories
 
         private static KeywordRecognizer mainPhrases;
         private static KeywordRecognizer modPhrases;
-        private static string[] keyWords = { "jarvis", "iidk", "i i", "ii's", "ii's stupid", "seralith", "sarolith", "siri", "google", "alexa", "dummy", "computer", "stinky", "silly", "stupid", "console", "go go gadget", "monika", "wikipedia", "gideon", "a i", "ai", "a.i", "chat gpt", "chatgpt", "grok", "grock", "groq", "garmin" };
+        private static string[] keyWords = { "jarvis", "vorx", "v o r x", "seralith", "sarolith", "siri", "google", "alexa", "dummy", "computer", "stinky", "silly", "stupid", "console", "go go gadget", "monika", "wikipedia", "gideon", "a i", "ai", "a.i", "chat gpt", "chatgpt", "grok", "grock", "groq", "garmin" };
         private static readonly string[] cancelKeywords = { "nevermind", "cancel", "never mind", "stop", "i hate you", "die" };
 
         private static Coroutine timeoutCoroutine;
@@ -3026,7 +3026,7 @@ namespace iiMenu.Modules.Categories
             if (orbObject == null)
             {
                 orbObject = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                orbObject.name = "iiMenu_OrbittingOrb";
+                orbObject.name = "Vorx_OrbittingOrb";
                 Object.Destroy(orbObject.GetComponent<Collider>());
 
                 Shader sprite = GameObj.FindShader("Sprites/Default");
@@ -3188,7 +3188,7 @@ namespace iiMenu.Modules.Categories
 
             if (TutorialSelector == null)
             {
-                TutorialSelector = new GameObject("iiMenu_TutorialSelector").AddComponent<LineRenderer>();
+                TutorialSelector = new GameObject("Vorx_TutorialSelector").AddComponent<LineRenderer>();
                 TutorialSelector.material.shader = GameObj.FindShader("Sprites/Default");
 
                 TutorialSelector.startWidth = 0.01f;
@@ -3230,7 +3230,7 @@ namespace iiMenu.Modules.Categories
             string version = PluginInfo.Version;
             if (PluginInfo.BetaBuild) version = "<color=blue>Beta</color> " + version;
             Manager.AddModule(category, new Module { name = "Exit Info Screen", method = () => Toggle("Info Screen"), isTogglable = false, toolTip = "Returns you back to the main page." });
-            Manager.AddModule(category, new Module { name = "DebugMenuName", displayName = "<color=grey><b>ii's Stupid Menu²</b></color>" + version, label = true });
+            Manager.AddModule(category, new Module { name = "DebugMenuName", displayName = "<color=grey><b>Vorx</b></color>" + version, label = true });
             Manager.AddModule(category, new Module { name = "DebugColor", displayName = "Loading...", label = true });
             Manager.AddModule(category, new Module { name = "DebugName", displayName = "Loading...", label = true });
             Manager.AddModule(category, new Module { name = "DebugId", displayName = "Loading...", label = true });
@@ -3681,7 +3681,7 @@ namespace iiMenu.Modules.Categories
         {
             CleanupSpectateCamera();
 
-            spectateCameraObject = new GameObject("iiMenu_SpectateCamera");
+            spectateCameraObject = new GameObject("Vorx_SpectateCamera");
             spectateRenderTexture = new RenderTexture(512, 512, 16);
             spectateCameraObject.AddComponent<Camera>().targetTexture = spectateRenderTexture;
             spectateCameraObject.transform.SetParent(rig.headMesh.transform, false);
@@ -3786,7 +3786,7 @@ namespace iiMenu.Modules.Categories
             Manager.CurrentCategoryName = "Temporary Category";
         }
 
-        private const string LastCategoryKey = "iiMenu_LastCategory";
+        private const string LastCategoryKey = "Vorx_LastCategory";
 
         // These ask for a confirmation or hold temporary content, so reopening them directly would skip that
         private static readonly string[] UnrememberedCategories = { "Temporary Category", "Legacy Mods", "Detected Mods", "Admin Mods", "Mod Givers" };
@@ -3797,7 +3797,7 @@ namespace iiMenu.Modules.Categories
             Manager.OnCategoryChanged += SaveLastCategory;
 
             // Only reopen the category when the saved toggle is applied on launch, not when it is clicked mid-session
-            if (!iiMenu.Backend.Preferences.IsApplyingPreferences)
+            if (!Vorx.Backend.Preferences.IsApplyingPreferences)
                 return;
 
             string saved = PlayerPrefs.GetString(LastCategoryKey, "Main");
@@ -4037,7 +4037,7 @@ namespace iiMenu.Modules.Categories
                             logoLines += Environment.NewLine + @" ""    " + line + @" """;
 
                         string updateScript = @"@echo off
-title ii's Stupid Menu^^2 Updater
+title Vorx Updater
 color 5
 setlocal
 
@@ -4067,9 +4067,9 @@ goto restart
 :update
 echo Found menu file: ""%MENU_FILE%""
 
-set ""DOWNLOAD_NAME=iis_Stupid_Menu""
+set ""DOWNLOAD_NAME=Vorx""
 echo %MENU_FILE% | find /I ""Legal"" >nul
-if %ERRORLEVEL%==0 set ""DOWNLOAD_NAME=iis_Stupid_Menu_Legal""
+if %ERRORLEVEL%==0 set ""DOWNLOAD_NAME=Vorx_Legal""
 
 :WAIT_LOOP
 tasklist /FI ""IMAGENAME eq Gorilla Tag.exe"" | find /I ""Gorilla Tag.exe"" >nul
@@ -4135,9 +4135,9 @@ if [ -z ""$MENU_FILE"" ]; then
 else
     echo ""Found menu file: $MENU_FILE""
 
-    DOWNLOAD_NAME=""iis_Stupid_Menu""
+    DOWNLOAD_NAME=""Vorx""
     if echo ""$MENU_FILE"" | grep -qi ""Legal""; then
-        DOWNLOAD_NAME=""iis_Stupid_Menu_Legal""
+        DOWNLOAD_NAME=""Vorx_Legal""
     fi
 
     while pgrep -f ""GorillaTag.exe"" > /dev/null; do
@@ -4275,7 +4275,7 @@ exit 0";
         public static int menuTemplateIndex;
         public static bool templateKeepsName;
         public static readonly string[] MenuTemplateNames = {
-            "Default", "Goldentrophy", "Genesis", "Rexon", "Gold", "Cyclone", "Banana", "Hamburbur", "Dark",
+            "Default", "Vorx", "Genesis", "Rexon", "Gold", "Cyclone", "Banana", "Hamburbur", "Dark",
             "Spectral", "Wyvern", "Old Wyvern", "Atlas", "Orbit", "NXO", "AZ", "Joker", "Solstice", "Untitled", "Old Untitled",
             "Hamburbur Original", "Hamburbur Hansolo", "Destiny", "Untitled UI", "Zloth's Simple Menu", "Gorilla Buddies", "Nugget Pad", "NXO Remastered", "Xyfer", "Simplicity", "Clickbait", "Sakura", "Phantom", "Bark Menu", "Illusion", "Vivid", "Vivid V2", "Morphine", "Juul", "Elixir", "Silliness", "SPM", "Hyperion", "Cats", "Quick UI", "Mango"
         };
@@ -4298,15 +4298,15 @@ exit 0";
         {
             switch (template)
             {
-                case "Goldentrophy": return new (string, object)[] { ("Change Menu Theme", "Tenacity"), ("Round Menu", true), ("Outline Menu", true), ("Outline Text", true), ("Inner Outline Menu", true), ("Dynamic Gradients", true), ("Horizontal Gradients", true), ("Change Page Type", 7), ("Change Page Size", 10), ("Change Menu Thickness", 5), ("Change Rounding Amount", 5), ("Change Font Style Type", 3) };
+                case "Vorx": return new (string, object)[] { ("Change Menu Theme", "Tenacity"), ("Round Menu", true), ("Outline Menu", true), ("Outline Text", true), ("Inner Outline Menu", true), ("Dynamic Gradients", true), ("Horizontal Gradients", true), ("Change Page Type", 7), ("Change Page Size", 10), ("Change Menu Thickness", 5), ("Change Rounding Amount", 5), ("Change Font Style Type", 3) };
                 case "Genesis": return new (string, object)[] { ("Change Menu Theme", "Genesis"), ("Change Page Type", 10), ("@Quirks", 19), ("@Name", "ShibaGT Genesis v{v}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "Rexon": return new (string, object)[] { ("Change Menu Theme", "Rexon"), ("Change Page Type", 7), ("Change Page Size", 7), ("Change Arrow Type", 11), ("@PageColor", "9a30e0"), ("@Name", "Rexon Free [P{p}]"), ("Change Font Type", 1), ("Change Font Style Type", 1) };
                 case "Gold": return new (string, object)[] { ("Change Menu Theme", "Classic ShibaGT Gold"), ("Lock Button Size", true), ("Change Page Type", 2), ("Change Page Size", 6), ("Disable FPS Counter", true), ("@Quirks", 4), ("@Name", "ShibaGT Gold - Page {p1} - Fps {fps}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "Cyclone": return new (string, object)[] { ("Change Menu Theme", "Cyclone"), ("Dynamic Gradients", true), ("Lock Button Size", true), ("Change Page Type", 2), ("Change Page Size", 8), ("@Footer", "^Menu Devs"), ("@Name", "Cyclone Reborn V{v}"), ("Change Font Type", 1), ("Change Font Style Type", 1) };
                 case "Banana": return new (string, object)[] { ("Change Menu Theme", "Banana"), ("Change Page Type", 11), ("Change Arrow Type", 13), ("Change Page Size", 9), ("Disable FPS Counter", true), ("Disable Page Number", true), ("@Name", "Banana Menu V{v}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "Hamburbur": return new (string, object)[] { ("Change Menu Theme", "Hamburbur"), ("Change Page Type", 2), ("Round Menu", true), ("Outline Menu", true), ("Animated Title", true), ("Home Button", true), ("Change Page Size", 9), ("@Name", "hamburbur"), ("Change Font Type", 14), ("Change Font Style Type", 0) };
-                case "Dark": return new (string, object)[] { ("Change Menu Theme", "Dark"), ("Lock Button Size", true), ("Change Page Type", 10), ("Change Page Size", 6), ("@Quirks", 4), ("@Footer", "By iiDk\n<color=#2f6bff>[invite]</color>"), ("@Name", "ShibaGTs DARK Menu v{v}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
-                case "Spectral": return new (string, object)[] { ("Change Menu Theme", "Spectral"), ("Round Menu", true), ("Outline Menu", true), ("@OutlineBackground", "303030"), ("@OutlineButtons", "303030"), ("Change Page Type", 7), ("Home Button", false), ("@Quirks", 32 | 128 | 256), ("@TitleGradient", "ff4fd8,a35cff,5a8cff"), ("@Subtitle", "Made By iiDk | {fps}"), ("@Name", "Spectral Menu"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
+                case "Dark": return new (string, object)[] { ("Change Menu Theme", "Dark"), ("Lock Button Size", true), ("Change Page Type", 10), ("Change Page Size", 6), ("@Quirks", 4), ("@Footer", "By Vorx\n<color=#2f6bff>[invite]</color>"), ("@Name", "ShibaGTs DARK Menu v{v}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
+                case "Spectral": return new (string, object)[] { ("Change Menu Theme", "Spectral"), ("Round Menu", true), ("Outline Menu", true), ("@OutlineBackground", "303030"), ("@OutlineButtons", "303030"), ("Change Page Type", 7), ("Home Button", false), ("@Quirks", 32 | 128 | 256), ("@TitleGradient", "ff4fd8,a35cff,5a8cff"), ("@Subtitle", "Made By Vorx | {fps}"), ("@Name", "Spectral Menu"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "Wyvern": return new (string, object)[] { ("Change Menu Theme", "Wyvern Dark"), ("Round Menu", true), ("Outline Menu", true), ("@OutlineBackground", "303030"), ("@OutlineButtons", "303030"), ("Change Rounding Amount", 15), ("Change Page Type", 8), ("Lock Button Size", true), ("Change Page Size", 8), ("Disable Search Button", true), ("Disable FPS Counter", true), ("Disable Menu Title", true), ("@Quirks", 1024), ("@PageColor", "2575f5"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "Atlas": return new (string, object)[] { ("Change Menu Theme", "Atlas"), ("Round Menu", true), ("Change Rounding Amount", 15), ("Change Page Type", 7), ("Change Page Size", 5), ("Disable Page Number", true), ("@Quirks", 4096), ("@Name", "Atlas"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "NXO": return new (string, object)[] { ("Change Menu Theme", "NXO"), ("Outline Menu", true), ("Change Outline Color", "Black"), ("Home Button", true), ("Change Page Type", 8), ("Change Page Size", 8), ("@Quirks", 10 | 512), ("@Name", "NXO Remastered v{v}"), ("Change Font Type", 2), ("Change Font Style Type", 0) };
@@ -4897,12 +4897,12 @@ exit 0";
             }
 
             Logs.Log("Downloading CustomFont.ttf");
-            iiMenu.Libraries.Core.Coroutines.instance.StartCoroutine(DownloadCustomFont(filePath));
+            Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(DownloadCustomFont(filePath));
         }
 
         private static System.Collections.IEnumerator DownloadCustomFont(string filePath)
         {
-            yield return iiMenu.Libraries.Core.Assets.DownloadToFile($"{PluginInfo.ServerResourcePath}/Fonts/LiberationSans.ttf", filePath, "CustomFont.ttf");
+            yield return Vorx.Libraries.Core.Assets.DownloadToFile($"{PluginInfo.ServerResourcePath}/Fonts/LiberationSans.ttf", filePath, "CustomFont.ttf");
 
             if (File.Exists(filePath) && Manager.GetIndex("Custom Font Type").enabled)
                 ApplyCustomFont(filePath);
@@ -4946,7 +4946,7 @@ exit 0";
         {
             outlineMenuColorInt = index;
             outlineMenuGradient = index > 0 && ColorUtility.TryParseHtmlString(RealInputColors[index - 1], out Color parsed)
-                ? new iiMenu.Frontend.Colors.ExtGradient { colors = iiMenu.Frontend.Colors.ExtGradient.GetSolidGradient(parsed) }
+                ? new Vorx.Frontend.Colors.ExtGradient { colors = Vorx.Frontend.Colors.ExtGradient.GetSolidGradient(parsed) }
                 : null;
         }
         public static void ApplyOutlineColor(int index)
@@ -5092,9 +5092,9 @@ exit 0";
                 {
                     PromptSingleText("What would you like to set the menu name to?", () =>
                     {
-                        File.WriteAllText($"{PluginInfo.BaseDirectory}/iiMenu_CustomMenuName.txt", keyboardInput);
+                        File.WriteAllText($"{PluginInfo.BaseDirectory}/Vorx_CustomMenuName.txt", keyboardInput);
                         Apply();
-                        PromptSingle("You can always change this again by re-enabling the mod or changing it in the ii's Stupid Menu² folder! (located in the Gorilla Tag installation folder)");
+                        PromptSingle("You can always change this again by re-enabling the mod or changing it in the Vorx folder! (located in the Gorilla Tag installation folder)");
                     });
                 }, Apply);
             }
@@ -5102,9 +5102,9 @@ exit 0";
             static void Apply()
             {
                 doCustomName = true;
-                if (!File.Exists($"{PluginInfo.BaseDirectory}/iiMenu_CustomMenuName.txt"))
-                    File.WriteAllText($"{PluginInfo.BaseDirectory}/iiMenu_CustomMenuName.txt", "Your Text Here");
-                customMenuName = File.ReadAllText($"{PluginInfo.BaseDirectory}/iiMenu_CustomMenuName.txt");
+                if (!File.Exists($"{PluginInfo.BaseDirectory}/Vorx_CustomMenuName.txt"))
+                    File.WriteAllText($"{PluginInfo.BaseDirectory}/Vorx_CustomMenuName.txt", "Your Text Here");
+                customMenuName = File.ReadAllText($"{PluginInfo.BaseDirectory}/Vorx_CustomMenuName.txt");
             }
         }
         public static void CheckFocus()
@@ -5124,7 +5124,7 @@ exit 0";
         // Reads the keyword file. Blank lines and duplicates are dropped because a KeywordRecognizer rejects them.
         private static string[] LoadKeywords()
         {
-            string path = $"{PluginInfo.BaseDirectory}/iiMenu_Keywords.txt";
+            string path = $"{PluginInfo.BaseDirectory}/Vorx_Keywords.txt";
             if (!File.Exists(path))
                 File.WriteAllLines(path, keyWords);
 
@@ -5601,7 +5601,7 @@ exit 0";
             {
                 guiDim = GameObject.CreatePrimitive(PrimitiveType.Quad);
                 Object.Destroy(guiDim.GetComponent<Collider>());
-                guiDim.name = "iiMenu_GuiDim";
+                guiDim.name = "Vorx_GuiDim";
                 guiDim.transform.localScale = new Vector3(20f, 20f, 1f);
 
                 Material material = new Material(GameObj.FindShader("Universal Render Pipeline/Unlit")) { color = new Color(0.5f, 0.5f, 0.5f, 1f) };
@@ -6114,7 +6114,7 @@ exit 0";
 
                 if (clickGuiLine == null)
                 {
-                    clickGuiLine = new GameObject("iiMenu_ClickGUILine")
+                    clickGuiLine = new GameObject("Vorx_ClickGUILine")
                         .GetOrAddComponent<LineRenderer>();
 
                     clickGuiLine.material = new Material(GameObj.FindShader("GUI/Text Shader"));
@@ -6251,7 +6251,7 @@ exit 0";
         private static GameObject menuPointerLine;
         private static GameObject menuPointerMenu;
         private static bool menuPointerTriggerHeld;
-        private static readonly List<iiMenu.Frontend.Classes.ButtonCollider> menuPointerButtons = new List<iiMenu.Frontend.Classes.ButtonCollider>();
+        private static readonly List<Vorx.Frontend.Classes.ButtonCollider> menuPointerButtons = new List<Vorx.Frontend.Classes.ButtonCollider>();
 
         public static void MenuPointer()
         {
@@ -6270,7 +6270,7 @@ exit 0";
             {
                 menuPointerMenu = menu;
                 menuPointerButtons.Clear();
-                menuPointerButtons.AddRange(menuLayout.GetComponentsInChildren<iiMenu.Frontend.Classes.ButtonCollider>(true));
+                menuPointerButtons.AddRange(menuLayout.GetComponentsInChildren<Vorx.Frontend.Classes.ButtonCollider>(true));
             }
 
             Vector3 smoothForward = forward;
@@ -6278,9 +6278,9 @@ exit 0";
 
             Ray ray = new Ray(start, smoothForward);
             float distance = 5f * scale;
-            iiMenu.Frontend.Classes.ButtonCollider hovered = null;
+            Vorx.Frontend.Classes.ButtonCollider hovered = null;
 
-            foreach (iiMenu.Frontend.Classes.ButtonCollider button in menuPointerButtons)
+            foreach (Vorx.Frontend.Classes.ButtonCollider button in menuPointerButtons)
             {
                 if (button == null || !button.isActiveAndEnabled)
                     continue;
@@ -6295,7 +6295,7 @@ exit 0";
 
             if (menuPointerLine == null)
             {
-                menuPointerLine = new GameObject("iiMenu_MenuPointer");
+                menuPointerLine = new GameObject("Vorx_MenuPointer");
                 LineRenderer created = menuPointerLine.AddComponent<LineRenderer>();
                 created.material.shader = GameObj.FindShader("GUI/Text Shader");
                 created.positionCount = 2;
@@ -6319,15 +6319,15 @@ exit 0";
                 hovered.Press(true);
 
             menuPointerTriggerHeld = trigger;
-            iiMenu.Frontend.Classes.MenuSlider.PointerRay = ray;
-            iiMenu.Frontend.Classes.MenuSlider.PointerDown = trigger;
+            Vorx.Frontend.Classes.MenuSlider.PointerRay = ray;
+            Vorx.Frontend.Classes.MenuSlider.PointerDown = trigger;
         }
 
         private static void HideMenuPointer()
         {
             menuPointerMenu = null;
             menuPointerTriggerHeld = false;
-            iiMenu.Frontend.Classes.MenuSlider.PointerDown = false;
+            Vorx.Frontend.Classes.MenuSlider.PointerDown = false;
 
             if (menuPointerLine != null)
                 menuPointerLine.SetActive(false);
@@ -6355,7 +6355,7 @@ exit 0";
                 if (canSelect)
                 {
                     if (selectObject == null)
-                        selectObject = new GameObject("iiMenu_PingLine");
+                        selectObject = new GameObject("Vorx_PingLine");
 
                     Color targetColor = Manager.GetIndex("Swap GUI Colors").enabled ? buttonColors[1].GetCurrentColor() : backgroundColor.GetCurrentColor();
                     Color lineColor = targetColor;
@@ -6553,14 +6553,14 @@ exit 0";
 
         public static void ResetVoiceCommandsKeywords()
         {
-            if (!File.Exists($"{PluginInfo.BaseDirectory}/iiMenu_Keywords.txt"))
-                File.WriteAllLines($"{PluginInfo.BaseDirectory}/iiMenu_Keywords.txt", keyWords);
+            if (!File.Exists($"{PluginInfo.BaseDirectory}/Vorx_Keywords.txt"))
+                File.WriteAllLines($"{PluginInfo.BaseDirectory}/Vorx_Keywords.txt", keyWords);
         }
 
         public static void ResetSystemPrompt()
         {
-            if (!File.Exists($"{PluginInfo.BaseDirectory}/iiMenu_SystemPrompt.txt"))
-                File.WriteAllText($"{PluginInfo.BaseDirectory}/iiMenu_SystemPrompt.txt", LanguageModel.SystemPrompt);
+            if (!File.Exists($"{PluginInfo.BaseDirectory}/Vorx_SystemPrompt.txt"))
+                File.WriteAllText($"{PluginInfo.BaseDirectory}/Vorx_SystemPrompt.txt", LanguageModel.SystemPrompt);
         }
 
         public static string SavePreferencesToText()
@@ -6666,7 +6666,7 @@ exit 0";
                 Sounds.DefaultSoundpack,
                 Soundboard.disableLocalSoundboard.ToString(),
                 Movement.wallHelperStrengthIndex.ToString(),
-                iiMenu.Modules.Classes.GunLibrary.gunAssistIndex.ToString(),
+                Vorx.Modules.Classes.GunLibrary.gunAssistIndex.ToString(),
             };
 
             string settingstext = string.Join(seperator, settings);
@@ -6967,8 +6967,8 @@ exit 0";
                 Movement.wallHelperStrengthIndex = int.Parse(data[73]);
                 RestoreCycle("Change Wall Helper Strength", Movement.wallHelperStrengthIndex);
 
-                iiMenu.Modules.Classes.GunLibrary.gunAssistIndex = int.Parse(data[74]);
-                RestoreCycle("Change Gun Assist", iiMenu.Modules.Classes.GunLibrary.gunAssistIndex);
+                Vorx.Modules.Classes.GunLibrary.gunAssistIndex = int.Parse(data[74]);
+                RestoreCycle("Change Gun Assist", Vorx.Modules.Classes.GunLibrary.gunAssistIndex);
             }
             catch (Exception e) { Logs.Log("Save file out of date: " + e); }
 
@@ -7060,7 +7060,7 @@ exit 0";
 
         public static void LoadPCControls()
         {
-            string fileName = $"{PluginInfo.BaseDirectory}/iiMenu_PCControls.txt";
+            string fileName = $"{PluginInfo.BaseDirectory}/Vorx_PCControls.txt";
 
             if (File.Exists(fileName))
             {
@@ -7155,7 +7155,7 @@ exit 0";
             title.text = "DEBUG INFO";
             body.richText = true;
             string text = "";
-            text += $"<color=blue><b>ii's Stupid Menu²</b></color> {PluginInfo.Version}  <color=grey>|</color>  Users Online:  {ServerData.onlineUsers}" + "\\n \\n";
+            text += $"<color=blue><b>Vorx</b></color> {PluginInfo.Version}  <color=grey>|</color>  Users Online:  {ServerData.onlineUsers}" + "\\n \\n";
             string red = "<color=red>" + MathF.Floor(PlayerPrefs.GetFloat("redValue") * 255f) + "</color>";
             string green = ", <color=green>" + MathF.Floor(PlayerPrefs.GetFloat("greenValue") * 255f) + "</color>";
             string blue = ", <color=blue>" + MathF.Floor(PlayerPrefs.GetFloat("blueValue") * 255f) + "</color>";

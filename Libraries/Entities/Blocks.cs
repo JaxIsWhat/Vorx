@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Entities/Blocks.cs
+/*
+ * Vorx  Libraries/Entities/Blocks.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,34 +23,34 @@ using GorillaTagScripts;
 using Ionic.Zlib;
 using Photon.Pun;
 using Photon.Realtime;
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules.Classes;
-using iiMenu.Patches.Building;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules.Classes;
+using Vorx.Patches.Building;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using static iiMenu.Extensions.GameObj;
-using static iiMenu.Extensions.Players;
-using static iiMenu.Extensions.Random;
-using static iiMenu.Frontend.Settings;
-using static iiMenu.Libraries.Controls.Controllers;
-using static iiMenu.Libraries.Networking.Serialization;
-using static iiMenu.Modules.Categories.Fun;
-using static iiMenu.Modules.Categories.Projectile;
-using static iiMenu.Modules.Classes.GunLibrary;
-using Fun = iiMenu.Modules.Categories.Fun;
-using Manager = iiMenu.Modules.Manager;
-using Module = iiMenu.Modules.Module;
+using static Vorx.Extensions.GameObj;
+using static Vorx.Extensions.Players;
+using static Vorx.Extensions.Random;
+using static Vorx.Frontend.Settings;
+using static Vorx.Libraries.Controls.Controllers;
+using static Vorx.Libraries.Networking.Serialization;
+using static Vorx.Modules.Categories.Fun;
+using static Vorx.Modules.Categories.Projectile;
+using static Vorx.Modules.Classes.GunLibrary;
+using Fun = Vorx.Modules.Categories.Fun;
+using Manager = Vorx.Modules.Manager;
+using Module = Vorx.Modules.Module;
 using Random = UnityEngine.Random;
-using Security = iiMenu.Core.Security;
+using Security = Vorx.Core.Security;
 
-namespace iiMenu.Libraries.Entities
+namespace Vorx.Libraries.Entities
 {
     public static class Blocks
     {
@@ -307,7 +307,7 @@ namespace iiMenu.Libraries.Entities
 
             BuilderTable table = ManagerRegistry.BuilderTable;
             BuilderTableNetworking Networking = table.builderNetworking;
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 if (Time.time > blockDelay)
                 {
@@ -428,7 +428,7 @@ namespace iiMenu.Libraries.Entities
         public static void GrabPiece(BuilderPiece piece, bool isLefHand, Vector3 localPosition, Quaternion localRotation)
         {
             BuilderTableNetworking Networking = ManagerRegistry.BuilderTable.builderNetworking;
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 Networking.photonView.RPC("PieceGrabbedRPC", RpcTarget.All, Networking.CreateLocalCommandId(), piece.pieceId, isLefHand, BitPackUtils.PackHandPosRotForNetwork(localPosition, localRotation), PhotonNetwork.LocalPlayer);
             }
@@ -442,7 +442,7 @@ namespace iiMenu.Libraries.Entities
                 return;
 
             BuilderTableNetworking Networking = ManagerRegistry.BuilderTable.builderNetworking;
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 Networking.photonView.RPC("PiecePlacedRPC", RpcTarget.All, Networking.CreateLocalCommandId(), piece.pieceId, attachPiece != null ? attachPiece.pieceId : -1, BuilderTable.PackPiecePlacement(twist, bumpOffsetX, bumpOffsetZ), parentPiece != null ? parentPiece.pieceId : -1, attachIndex, parentAttachIndex, PhotonNetwork.LocalPlayer, PhotonNetwork.ServerTimestamp);
             }
@@ -456,7 +456,7 @@ namespace iiMenu.Libraries.Entities
         public static void DropPiece(BuilderPiece piece, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angVelocity)
         {
             BuilderTableNetworking Networking = ManagerRegistry.BuilderTable.builderNetworking;
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 Networking.photonView.RPC("PieceDroppedRPC", RpcTarget.All, Networking.CreateLocalCommandId(), piece.pieceId, position, rotation, velocity, angVelocity, PhotonNetwork.LocalPlayer);
             }
@@ -472,7 +472,7 @@ namespace iiMenu.Libraries.Entities
             BuilderTable table = ManagerRegistry.BuilderTable;
             BuilderTableNetworking Networking = table.builderNetworking;
 
-            if (iiMenu.Core.Networking.IsMasterClient)
+            if (Vorx.Core.Networking.IsMasterClient)
             {
                 Networking.photonView.RPC("PieceDestroyedRPC", RpcTarget.All, piece.pieceId, BitPackUtils.PackWorldPosForNetwork(piece.transform.position), BitPackUtils.PackQuaternionForNetwork(piece.transform.rotation), playFX, (short)recyclerID);
             }
@@ -770,7 +770,7 @@ namespace iiMenu.Libraries.Entities
 
         public static IEnumerator CreateShotgun()
         {
-            if (!iiMenu.Core.Networking.IsMasterClient)
+            if (!Vorx.Core.Networking.IsMasterClient)
             {
                 Notifications.SendFormat("red", "ERROR", "You are not master client.");
                 yield break;
@@ -1123,7 +1123,7 @@ namespace iiMenu.Libraries.Entities
 
                 if (gunLocked && lockTarget != null)
                 {
-                    if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+                    if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
                     Blocks.CreatePiece(1934114066, new Vector3(-127.6248f, 16.99441f, -217.2094f), Quaternion.identity, 0, NetPlayerToPlayer(lockTarget.GetPlayer()), false, true);
                 }
                 if (GetGunInput(true))
@@ -1149,7 +1149,7 @@ namespace iiMenu.Libraries.Entities
         {
             if (rightTrigger > 0.5f)
             {
-                if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+                if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
                 Blocks.CreatePiece(1934114066, new Vector3(-127.6248f, 16.99441f, -217.2094f), Quaternion.identity, 0, RpcTarget.Others, false, true);
             }
         }
@@ -1159,7 +1159,7 @@ namespace iiMenu.Libraries.Entities
             if (rightTrigger > 0.5f && Time.time > blockCrashExceptDelay)
             {
                 blockCrashExceptDelay = Time.time + 0.5f;
-                if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+                if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
                 foreach (VRRig rig in Players.ActiveRigs.Where(rig => !rig.IsLocal()))
                     Blocks.CreatePiece(1934114066, new Vector3(-127.6248f, 16.99441f, -217.2094f), Quaternion.identity, 0, NetPlayerToPlayer(rig.GetPlayer()), false, true);
             }
@@ -1168,7 +1168,7 @@ namespace iiMenu.Libraries.Entities
 
         public static void BlockCrashOnTouch()
         {
-            if (!iiMenu.Core.Networking.IsMasterClient) return;
+            if (!Vorx.Core.Networking.IsMasterClient) return;
 
             VRRig closest = GetClosestVRRig();
             if (closest != null && !closest.IsLocal() && Vector3.Distance(References.LocalRig.transform.position, closest.transform.position) < 1f && Time.time > blockCrashExceptDelay)
@@ -1182,7 +1182,7 @@ namespace iiMenu.Libraries.Entities
         {
             GunLibrary.Target(gunTarget =>
             {
-                if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+                if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
                 if (Time.time > blockCrashExceptDelay)
                 {
                     blockCrashExceptDelay = Time.time + 0.5f;
@@ -1193,7 +1193,7 @@ namespace iiMenu.Libraries.Entities
 
         public static void GiveBlockCrashTouch()
         {
-            if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+            if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
             Blocks.CreatePiece(1934114066, References.LocalRig.transform.position, Quaternion.identity, 0, RpcTarget.Others, false, true);
         }
 
@@ -1201,7 +1201,7 @@ namespace iiMenu.Libraries.Entities
         {
             GunLibrary.Target(gunTarget =>
             {
-                if (!iiMenu.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
+                if (!Vorx.Core.Networking.IsMasterClient) { Notifications.SendFormat("red", "ERROR", "You are not master client."); return; }
                 if (Time.time > blockCrashExceptDelay)
                 {
                     blockCrashExceptDelay = Time.time + 0.3f;

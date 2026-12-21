@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Patches/Safety/Web/URLBlocker.cs
+/*
+ * Vorx  Patches/Safety/Web/URLBlocker.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
+using Vorx.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -28,7 +28,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Patches.Safety.Web
+namespace Vorx.Patches.Safety.Web
 {
     public static class URLBlocker
     {
@@ -51,7 +51,7 @@ namespace iiMenu.Patches.Safety.Web
                 {
                     using (HttpClient client = new HttpClient())
                     {
-                        string json = await client.GetStringAsync($"{iiMenu.PluginInfo.ServerAPI}/bannedurls");
+                        string json = await client.GetStringAsync($"{Vorx.PluginInfo.ServerAPI}/bannedurls");
                         var parsed = JsonConvert.DeserializeObject<BanResponse>(json);
 
                         if (parsed?.banned != null)

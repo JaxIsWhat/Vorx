@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/Classes/KeyboardCollider.cs
+ * Vorx  Frontend/Classes/KeyboardCollider.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,13 +19,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
+using Vorx.Core;
 using System.Collections.Generic;
 using UnityEngine;
-using static iiMenu.Frontend.Keyboard;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Keyboard;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public class KeyboardKey : MonoBehaviour
     {
@@ -39,7 +39,7 @@ namespace iiMenu.Frontend.Classes
         public void OnTriggerEnter(Collider collider)
         {
             if ((collider != lKeyCollider && collider != rKeyCollider) || menu == null || !(Time.time > delay)) return;
-            if (!iiMenu.Modules.Manager.GetIndex("Disable Keyboard Delay").enabled)
+            if (!Vorx.Modules.Manager.GetIndex("Disable Keyboard Delay").enabled)
                 delay = Time.time + 0.1f;
 
             if (doButtonsVibrate)

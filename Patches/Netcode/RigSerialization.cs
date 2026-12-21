@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Netcode/RigSerialization.cs
+ * Vorx  Patches/Netcode/RigSerialization.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 using HarmonyLib;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Networking;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Networking;
 using System;
 using System.Collections.Generic;
 
-namespace iiMenu.Patches.Netcode
+namespace Vorx.Patches.Netcode
 {
     [HarmonyPatch(typeof(VRRig), nameof(VRRig.SerializeReadShared))]
     public class RigSerialization
@@ -55,7 +55,7 @@ namespace iiMenu.Patches.Netcode
                         {
                             __instance.SerializeReadShared(data);
                         }
-                        catch (Exception swallowed) { iiMenu.Core.Logs.Debug(swallowed); }
+                        catch (Exception swallowed) { Vorx.Core.Logs.Debug(swallowed); }
                         delay = oldDelay;
                     }, delay.Value)
                 );

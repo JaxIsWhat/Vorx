@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Tagging/ScoreboardLines.cs
+ * Vorx  Patches/Tagging/ScoreboardLines.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +20,9 @@
  */
 
 using HarmonyLib;
-using iiMenu.Extensions;
+using Vorx.Extensions;
 
-namespace iiMenu.Patches.Tagging
+namespace Vorx.Patches.Tagging
 {
     [HarmonyPatch(typeof(GorillaPlayerScoreboardLine), nameof(GorillaPlayerScoreboardLine.UpdatePlayerText))]
     public class ScoreboardLines
@@ -45,7 +45,7 @@ namespace iiMenu.Patches.Tagging
                     VRRig rig = __instance.linePlayer.VRRig();
                     targetName = $"{Players.CleanPlayerName(__instance.linePlayer.NickName)}<size=50> <sprite name=\"{rig.GetPlatform()}\"> <sprite name=\"Ping{GetPing(rig)}\">{rig.GetFPS()}</size>";
                 }
-                catch (System.Exception swallowed) { iiMenu.Core.Logs.Debug(swallowed); }
+                catch (System.Exception swallowed) { Vorx.Core.Logs.Debug(swallowed); }
                 __instance.playerNameVisible = targetName;
             }
         }

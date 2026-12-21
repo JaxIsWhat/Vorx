@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Frontend/Classes/Layouts/MenuCircleLayout.cs
+ * Vorx  Frontend/Classes/Layouts/MenuCircleLayout.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,16 +19,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Frontend.Colors;
-using iiMenu.Modules.Classes;
+using Vorx.Frontend.Colors;
+using Vorx.Modules.Classes;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Frontend.Classes
+namespace Vorx.Frontend.Classes
 {
     public static class MenuCircleLayout
     {
@@ -161,10 +161,10 @@ namespace iiMenu.Frontend.Classes
         private static void Finish(ButtonCollider button)
         {
             if (outlineMenu)
-                iiMenu.Frontend.Core.OutlineMenuObject(button.gameObject, !swapButtonColors);
+                Vorx.Frontend.Core.OutlineMenuObject(button.gameObject, !swapButtonColors);
 
             if (roundMenu)
-                iiMenu.Frontend.Core.RoundMenuObject(button.gameObject);
+                Vorx.Frontend.Core.RoundMenuObject(button.gameObject);
         }
 
         private static void Shape(ButtonCollider button, Mesh mesh)
@@ -277,7 +277,7 @@ namespace iiMenu.Frontend.Classes
             }
 
             float r = Mathf.Min(sizeY, sizeZ) / 2f;
-            Shape(button, iiMenu.Frontend.Core.GetRoundedMenuMesh(t.localScale.x / 2f, sizeY / 2f / sy, sizeZ / 2f / sz, r / sy * 0.98f, r / sz * 0.98f));
+            Shape(button, Vorx.Frontend.Core.GetRoundedMenuMesh(t.localScale.x / 2f, sizeY / 2f / sy, sizeZ / 2f / sz, r / sy * 0.98f, r / sz * 0.98f));
         }
 
         private static void PlaceArc(ButtonCollider button, List<Transform> labels, float degrees, float span, float radius, float centerZ, float sy, float sz)

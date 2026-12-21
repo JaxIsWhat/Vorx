@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Patches/Safety/AntiCrash/AntiGuardianFling.cs
+ * Vorx  Patches/Safety/AntiCrash/AntiGuardianFling.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,10 +20,10 @@
  */
 
 using HarmonyLib;
-using iiMenu.Extensions;
-using iiMenu.Libraries.Networking;
+using Vorx.Extensions;
+using Vorx.Libraries.Networking;
 
-namespace iiMenu.Patches.Safety.AntiCrash
+namespace Vorx.Patches.Safety.AntiCrash
 {
     /// <summary>
     /// Anti Guardian Fling. Blocks the guardian's grab RPC so guardians can't fling, freeze, or crash you.

@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Modules/Classes/PortalTrigger.cs
+/*
+ * Vorx  Modules/Classes/PortalTrigger.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Libraries.Core;
-using iiMenu.Modules.Categories;
+using Vorx.Core;
+using Vorx.Libraries.Core;
+using Vorx.Modules.Categories;
 using System;
 using System.Linq;
 using UnityEngine;
 
-namespace iiMenu.Modules.Classes
+namespace Vorx.Modules.Classes
 {
     public class PortalTrigger : MonoBehaviour
     {

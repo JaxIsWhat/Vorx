@@ -1,9 +1,9 @@
 /*
- * ii's Stupid Menu  Libraries/Networking/WebInterface.cs
+ * Vorx  Libraries/Networking/WebInterface.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,12 +19,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using iiMenu.Core;
-using iiMenu.Extensions;
-using iiMenu.Frontend.Classes;
-using iiMenu.Libraries.Core;
-using iiMenu.Libraries.Interface;
-using iiMenu.Modules;
+using Vorx.Core;
+using Vorx.Extensions;
+using Vorx.Frontend.Classes;
+using Vorx.Libraries.Core;
+using Vorx.Libraries.Interface;
+using Vorx.Modules;
 using System;
 using System.Collections;
 using System.Collections.Concurrent;
@@ -40,9 +40,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using Valve.Newtonsoft.Json;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Libraries.Networking
+namespace Vorx.Libraries.Networking
 {
     public static class WebInterface
     {
@@ -95,7 +95,7 @@ namespace iiMenu.Libraries.Networking
 
             // Runs on a worker thread, so the request is started on the main thread and awaited here.
             TaskCompletionSource<string> result = new TaskCompletionSource<string>();
-            mainThread.Enqueue(() => iiMenu.Core.Security.GetHttp($"{PluginInfo.ServerResourcePath}/WebInterface/{name}", result.SetResult, e => result.SetException(e)));
+            mainThread.Enqueue(() => Vorx.Core.Security.GetHttp($"{PluginInfo.ServerResourcePath}/WebInterface/{name}", result.SetResult, e => result.SetException(e)));
             return result.Task.GetAwaiter().GetResult();
         }
 
@@ -424,7 +424,7 @@ namespace iiMenu.Libraries.Networking
                     text = Hex(textColors[0].GetCurrentColor()),
                     buttonText = Hex(textColors[1].GetCurrentColor())
                 },
-                title = "ii's Stupid Menu"
+                title = "Vorx"
             });
         }
     }

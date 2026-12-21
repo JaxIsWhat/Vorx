@@ -1,9 +1,9 @@
-﻿/*
- * ii's Stupid Menu  Libraries/Interface/ProfilePicture.cs
+/*
+ * Vorx  Libraries/Interface/ProfilePicture.cs
  * A mod menu for Gorilla Tag with over 2000+ mods
  *
- * Copyright (C) 2026  Goldentrophy Software
- * https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+ * Copyright (C) 2026  Vorx
+ * https://github.com/JaxIsWhat/Vorx
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,12 +20,12 @@
  */
 
 
-using iiMenu.Core;
+using Vorx.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static iiMenu.Frontend.Settings;
+using static Vorx.Frontend.Settings;
 
-namespace iiMenu.Libraries.Interface
+namespace Vorx.Libraries.Interface
 {
     // A live portrait of the local gorilla's head, rendered by a small camera that sits in front of it
     public static class ProfilePicture
@@ -82,7 +82,7 @@ namespace iiMenu.Libraries.Interface
             if (portraitCamera != null || References.LocalRig == null || References.LocalRig.headMesh == null)
                 return;
 
-            GameObject cameraObject = new GameObject("iiMenu_ProfileCamera");
+            GameObject cameraObject = new GameObject("Vorx_ProfileCamera");
             cameraObject.transform.SetParent(References.LocalRig.headMesh.transform, false);
             cameraObject.transform.localPosition = new Vector3(0f, 0.04f, 0.6f);
             cameraObject.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);

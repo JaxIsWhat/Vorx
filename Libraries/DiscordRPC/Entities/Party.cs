@@ -1,8 +1,8 @@
-﻿using iiMenu.Libraries.DiscordRPC.Helper;
+using Vorx.Libraries.DiscordRPC.Helper;
 using System;
 using Valve.Newtonsoft.Json;
 
-namespace iiMenu.Libraries.DiscordRPC.Entities
+namespace Vorx.Libraries.DiscordRPC.Entities
 {
     [Serializable]
     public class Party

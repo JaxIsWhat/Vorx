@@ -1,17 +1,17 @@
-# ii's Stupid Menu^2 installer
-# Usage: irm https://tianjo.cc/goldentrophy/iis.Stupid.Menu/raw/branch/master/Resources/Installer/installer.ps1 | iex
+# Vorx installer
+# Usage: irm https://raw.githubusercontent.com/JaxIsWhat/Vorx/master/Resources/Installer/installer.ps1 | iex
 
-function Install-iisStupidMenu {
+function Install-Vorx {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-    $releaseApi = 'https://tianjo.cc/api/v1/repos/goldentrophy/iis.Stupid.Menu/releases/latest'
-    $configUrl  = 'https://tianjo.cc/goldentrophy/iis.Stupid.Menu/raw/branch/master/Resources/Git/BepInEx.cfg'
+    $releaseApi = 'https://api.github.com/repos/JaxIsWhat/Vorx/releases/latest'
+    $configUrl  = 'https://raw.githubusercontent.com/JaxIsWhat/Vorx/master/Resources/Git/BepInEx.cfg'
     $bepinexUrl = 'https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip'
-    $pluginName = 'iis_Stupid_Menu.dll'
+    $pluginName = 'Vorx.dll'
 
-    Write-Host "ii's Stupid Menu^2 Installer" -ForegroundColor Yellow
+    Write-Host "Vorx Installer" -ForegroundColor Yellow
     Write-Host ''
 
     # Find Gorilla Tag
@@ -53,18 +53,18 @@ function Install-iisStupidMenu {
     Write-Host '[3/4] Downloading latest config...'
     Invoke-WebRequest -Uri $configUrl -OutFile (Join-Path $configDir 'BepInEx.cfg') -UseBasicParsing
 
-    Write-Host "[4/4] Downloading ii's Stupid Menu^2..."
+    Write-Host "[4/4] Downloading Vorx..."
     $release = Invoke-RestMethod -Uri $releaseApi
     $asset = $release.assets | Where-Object { $_.name -eq $pluginName } | Select-Object -First 1
     if (-not $asset) {
         Write-Host 'Failed to find the latest release of the menu, please report to Discord' -ForegroundColor Red
         return
     }
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile (Join-Path $pluginsDir "ii's Stupid Menu.dll") -UseBasicParsing
+    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile (Join-Path $pluginsDir "Vorx.dll") -UseBasicParsing
 
     Write-Host ''
     Write-Host 'Congratulations, you now have the menu!' -ForegroundColor Green
 }
 
-try { Install-iisStupidMenu }
+try { Install-Vorx }
 catch { Write-Host "Install failed: $($_.Exception.Message)" -ForegroundColor Red }

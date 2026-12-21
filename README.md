@@ -6,21 +6,21 @@
 ---
 
 <p align="center">
-	<a href="https://tianjo.cc/goldentrophy/iis.Stupid.Menu/releases"><img src="https://img.shields.io/gitea/v/release/goldentrophy/iis.Stupid.Menu?gitea_url=https://tianjo.cc&label=version&style=for-the-badge"></a>
-	<a href="https://tianjo.cc/goldentrophy/iis.Stupid.Menu/releases/latest"><img src="https://img.shields.io/badge/download-latest-brightgreen?style=for-the-badge"></a>
-	<a href="https://discord.gg/iidk2"><img src="https://img.shields.io/discord/1500168360787447909?label=discord&style=for-the-badge&color=blueviolet"></a>
+	<a href="https://github.com/JaxIsWhat/Vorx/releases"><img src="https://img.shields.io/github/v/release/JaxIsWhat/Vorx?label=version&style=for-the-badge"></a>
+	<a href="https://github.com/JaxIsWhat/Vorx/releases/latest"><img src="https://img.shields.io/badge/download-latest-brightgreen?style=for-the-badge"></a>
+	<a href="https://discord.gg/vorx"><img src="https://img.shields.io/discord/1500168360787447909?label=discord&style=for-the-badge&color=blueviolet"></a>
 	<br>
-	<a href="https://iidk.online">Main Site</a> - <a href="https://iidk.space">Mirror</a>
+	<a href="https://github.com/JaxIsWhat/Vorx">GitHub</a> - <a href="https://github.com/JaxIsWhat/Vorx/releases">Releases</a>
 </p>
 
 ---
 
-# <img src="Resources/Git/cone-emoji.png" height=26px> ii's Stupid Menu²
+# <img src="Resources/Git/cone-emoji.png" height=26px> Vorx
 
-ii's Stupid Menu² is a **feature-packed** mod menu for Gorilla Tag, built by me, [**iiDk**](https://tianjo.cc/iidk). Previously, this project had been abandoned due to lack of motivation and constant harassment.. but has now been brought back with a fresh codebase and brand new features for everyone! Yes, this is the original project. 
+Vorx is a **feature-packed** mod menu for Gorilla Tag, built by me, [**Vorx**](https://github.com/JaxIsWhat). Previously, this project had been abandoned due to lack of motivation and constant harassment.. but has now been brought back with a fresh codebase and brand new features for everyone! Yes, this is the original project. 
 Whether you just want mods, are a developer, or anything inbetween, this menu has you covered. Designed to be **as useful as possible**, it includes a variety of features and options that let you customize your modding experience to your heart's content.  
 
-> Why settle for boring when you can have *stupidly* good?  
+> Why settle for boring when you can have *ridiculously* good?  
 
 <details>
   <summary><b>💡 Why open-source?</b></summary>
@@ -54,13 +54,13 @@ Let's bring back the collaboration of modding. No paywalls, no secrets, no malwa
 <details>
   <summary><b>💾 Installation</b></summary>
 	
-1. **Download** the latest release **[here](https://tianjo.cc/goldentrophy/iis.Stupid.Menu/releases/latest)**
-2. **Drag & Drop** `iis_Stupid_Menu.dll` into your plugins folder  
+1. **Download** the latest release **[here](https://github.com/JaxIsWhat/Vorx/releases/latest)**
+2. **Drag & Drop** `Vorx.dll` into your plugins folder  
 3. **Launch** Gorilla Tag and enjoy!
 
 **🧱 From Source Code (for developers!)**
 
-1. Download the source code **[here](https://tianjo.cc/goldentrophy/iis.Stupid.Menu/releases/latest)**
+1. Download the source code **[here](https://github.com/JaxIsWhat/Vorx/releases/latest)**
 2. Edit `Directory.Build.props` and update `<GamePath>` if your Gorilla Tag is in a custom spot
 3. Build the project with `Ctrl + Shift + B`<Br>
 ✅ The DLL will automatically go into your Gorilla Tag plugins folder
@@ -68,7 +68,7 @@ Let's bring back the collaboration of modding. No paywalls, no secrets, no malwa
 **⚡ Or install on Windows with PowerShell:**
 
 ```powershell
-irm https://tianjo.cc/goldentrophy/iis.Stupid.Menu/raw/branch/master/Resources/Installer/installer.ps1 | iex
+irm https://raw.githubusercontent.com/JaxIsWhat/Vorx/master/Resources/Installer/installer.ps1 | iex
 ```
 
 </details>
@@ -117,26 +117,17 @@ irm https://tianjo.cc/goldentrophy/iis.Stupid.Menu/raw/branch/master/Resources/I
   <summary><b>🗣️ Contact Information</b></summary>
 	
 Need help or want to collaborate? Here are some of my sources of contact:
-- Telegram: [@crimsoncauldron](https://t.me/crimsoncauldron)
-- Discord: [@crimsoncauldron](https://discord.gg/iidk)
-- YouTube: [@iiDk_](https://www.youtube.com/@iiDk_)
-- Email: [admin@goldentrophy.software](mailto:admin@goldentrophy.software)
+- Telegram: [@JaxIsWhat](https://t.me/JaxIsWhat)
+- Discord: [@JaxIsWhat](https://discord.gg/vorx)
+- YouTube: [@Vorx_](https://www.youtube.com/@Vorx_)
+- Email: [admin@vorx.dev](mailto:admin@vorx.dev)
 
 </details>
 
 <details open>
   <summary><b>💖 Support</b></summary>
-	
-If you wish to support me, here are some of the ways you can!
-
-| Platform   | Link | Address |
-|------------|------|---------|
-| Bitcoin    | [![BTC](https://img.shields.io/badge/Bitcoin-Donate-yellow?style=for-the-badge&logo=bitcoin)](bitcoin:bc1qtmrqtq4ag720tvux64ff3rjp632jy2d447p3nx) | [bc1qtmrqtq4ag720tvux64ff3rjp632jy2d447p3nx](bitcoin:bc1qtmrqtq4ag720tvux64ff3rjp632jy2d447p3nx) |
-| Ethereum   | [![ETH](https://img.shields.io/badge/Ethereum-Donate-blue?style=for-the-badge&logo=ethereum)](ethereum:0xa1A78771422F602d9Ded0E8373d5A3D77E146877) | [0xa1A78771422F602d9Ded0E8373d5A3D77E146877](ethereum:0xa1A78771422F602d9Ded0E8373d5A3D77E146877) |
-| Litecoin   | [![LTC](https://img.shields.io/badge/Litecoin-Donate-lightgrey?style=for-the-badge&logo=litecoin)](litecoin:LaoNB7KADaGGb5ik8RhEBhAFdhM9pu5se5) | [LaoNB7KADaGGb5ik8RhEBhAFdhM9pu5se5](litecoin:LaoNB7KADaGGb5ik8RhEBhAFdhM9pu5se5) |
-| XRP        | [![XRP](https://img.shields.io/badge/XRP-Donate-23292F?style=for-the-badge&logo=xrp)](xrp:rpLLN1Gse5zFnVxwQkMvh6jvKKtPrAjvLV) | [rpLLN1Gse5zFnVxwQkMvh6jvKKtPrAjvLV](xrp:rpLLN1Gse5zFnVxwQkMvh6jvKKtPrAjvLV) |
-| Patreon    | [![Patreon](https://img.shields.io/badge/Patreon-iiDk-orange?style=for-the-badge&logo=patreon)](https://www.patreon.com/iiDk) | [iiDk](https://www.patreon.com/iiDk) |
-| CashApp    | [![CashApp](https://img.shields.io/badge/CashApp-$iiWasHere-green?style=for-the-badge&logo=cashapp)](https://cash.app/$iiWasHere) | [$iiWasHere](https://cash.app/$iiWasHere) |
+ 	
+If you like Vorx, the best ways to support it are to ⭐ the repository, share it with friends, or [contribute](https://github.com/JaxIsWhat/Vorx/issues).
 
 </details>
 
@@ -144,15 +135,15 @@ If you wish to support me, here are some of the ways you can!
 > This product is not affiliated with Gorilla Tag or Another Axiom LLC and is not endorsed or otherwise sponsored by Another Axiom LLC. Portions of the materials contained herein are property of Another Axiom LLC. © 2026 Another Axiom LLC.<br>
 > The donate, search, star and speak symbols are made by [Icons8](https://icons8.com).
 
-> By downloading this mod, you agree to the [Privacy Policy](https://iidk.online/policy).
+> By downloading this mod, you agree to the [project page](https://github.com/JaxIsWhat/Vorx).
 
 > Aspects of this menu are AI assisted. All changes are reviewed and tested before release.
 
-> ii's Stupid Menu  README.md<br>
+> Vorx  README.md<br>
 > A mod menu for Gorilla Tag with over 2000+ mods
 >
-> Copyright (C) 2026  Goldentrophy Software
-> https://tianjo.cc/goldentrophy/iis.Stupid.Menu
+> Copyright (C) 2026  Vorx
+> https://github.com/JaxIsWhat/Vorx
 > 
 > This program is free software: you can redistribute it and/or modify
 > it under the terms of the GNU General Public License as published by

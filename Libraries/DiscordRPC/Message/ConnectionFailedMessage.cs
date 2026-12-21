@@ -1,4 +1,4 @@
-﻿namespace iiMenu.Libraries.DiscordRPC.Message
+namespace Vorx.Libraries.DiscordRPC.Message
 {
     public class ConnectionFailedMessage : IMessage
     {
