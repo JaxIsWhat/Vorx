@@ -420,9 +420,9 @@ namespace Vorx.Frontend
                     title.text = RichtextGradient(NoRichtextTags(title.text),
                         new[]
                         {
-                            new GradientColorKey(BrightenColor(buttonColors[0].GetColor(0)), 0f),
-                            new GradientColorKey(BrightenColor(buttonColors[0].GetColor(0), 0.95f), 0.5f),
-                            new GradientColorKey(BrightenColor(buttonColors[0].GetColor(0)), 1f)
+                            new GradientColorKey(buttonColors[0].GetColor(0), 0f),
+                            new GradientColorKey(buttonColors[0].GetColor(0), 0.5f),
+                            new GradientColorKey(buttonColors[0].GetColor(0), 1f)
                         });
 
                 else if (templateTitleGradient != null)
@@ -1788,13 +1788,11 @@ namespace Vorx.Frontend
             AddQuickWing(1f, quickLeftOpen, boardHalf, wingWidth, handleWidth, "Categories", categories, ref quickCategoryOffset, "QuickCategoriesUp", "QuickCategoriesDown", "QuickLeftWing", true);
             AddQuickWing(-1f, quickRightOpen, boardHalf, wingWidth, handleWidth, "Players", players, ref quickPlayerOffset, "QuickPlayersUp", "QuickPlayersDown", "QuickRightWing", false);
 
-            bool muted = Manager.GetIndex("Mute Microphone").enabled;
             float barZ = board.localPosition.z - board.localScale.z / 2f - 0.075f;
             Vector3 iconScale = new Vector3(0.09f, 0.14f, 0.11f);
             float pitch = 0.152f;
 
-            AddQuickPanel(0.5f, 0f, barZ, pitch * 5f + 0.02f, 0.13f, QuickDark);
-            CreateIconButton("Mute Microphone", muted ? "micoff" : "mic", new Vector2(boardHalf + 0.1f, barZ - 0.015f), 0f, iconScale, iconColorIndex: muted ? 2 : 1, colors: muted ? QuickMuted : null);
+            AddQuickPanel(0.5f, 0f, barZ, pitch * 4f + 0.02f, 0.13f, QuickDark);
             CreateIconButton("Enabled Mods", "star", new Vector2(-boardHalf - 0.1f, barZ - 0.015f), 0f, iconScale, colors: category == "Enabled Mods" ? buttonColors[1] : null);
 
             (string target, string icon, string active)[] bar = { ("Disconnect", "return", null), ("Settings", "settings", "Settings"), ("Players", "players", "Players"), ("Search", "search", null), ("Global Return", "home", "Main") };

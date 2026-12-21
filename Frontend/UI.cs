@@ -71,8 +71,21 @@ namespace Vorx.Frontend
         {
             if (uiPrefab == null) return;
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
-            if (keyboard?.backslashKey.wasPressedThisFrame == true)
+            
+            // Check if menu key is pressed (external injection requirement)
+            bool menuKeyPressed = keyboard?.GetKey(Settings.menuKey) == true;
+            
+            // External injection check: verify inject.key exists in menu directory
+            string injectKeyPath = $"{PluginInfo.BaseDirectory}/Vorx_InjectKey.txt";
+            bool hasExternalInjection = File.Exists(injectKeyPath);
+            
+            // Allow toggle with backslash OR if menu key is pressed AND external injection is present
+            bool canToggle = keyboard?.backslashKey.wasPressedThisFrame == true;
+            bool canToggleWithKey = menuKeyPressed && hasExternalInjection;
+            
+            if (canToggle || canToggleWithKey)
                 ToggleGUI();
+            
             uiPrefab.SetActive(isOpen);
             if (!isOpen || desktopOverlay == null) return;
 
