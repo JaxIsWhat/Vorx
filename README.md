@@ -159,5 +159,5 @@ If you like Vorx, the best ways to support it are to ⭐ the repository, share i
 > along with this program.  If not, see <https://www.gnu.org/licenses>.
 
 <p align="center">
-  <img src="Resources/Git/byebye.gif">
+  <img src="">
 </p>
