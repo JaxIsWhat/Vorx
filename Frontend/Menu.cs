@@ -398,7 +398,7 @@ namespace Vorx.Frontend
                     "WM TROLLING MENU",
                     "ShibaGT Dark",
                     "ShibaGT-X v5.5",
-                    "ii stupid",
+                    "Vorx Legacy",
                     "<b>Vorx</b>",
                     "bvunt menu",
                     "GorillaTaggingKid Menu",

@@ -167,7 +167,7 @@ namespace Vorx.Modules.Categories
         {
             new ThemeDefinition
             {
-                Name = "Stupid",
+                Name = "Vorx",
                 Background = () => new ExtGradient
                 {
                     colors = ExtGradient.GetSimpleGradient(new Color32(255, 128, 0, 128), new Color32(255, 102, 0, 128))
@@ -4054,7 +4054,7 @@ set ""MODS_PATH=%BASE_DIR%Mods""
 
 set ""MENU_FILE=""
 
-for %%F in (""%PLUGIN_PATH%\*Stupid*Menu*.dll"" ""%MODS_PATH%\*Stupid*Menu*.dll"") do (
+for %%F in (""%PLUGIN_PATH%\*Vorx*.dll"" ""%MODS_PATH%\*Vorx*.dll"") do (
     if exist ""%%~fF"" (
         set ""MENU_FILE=%%~fF""
         goto update
@@ -4123,7 +4123,7 @@ MODS_PATH=""$BASE_DIR/Mods""
 
 MENU_FILE=""""
 
-for f in ""$PLUGIN_PATH""/*Stupid*Menu*.dll ""$MODS_PATH""/*Stupid*Menu*.dll; do
+for f in ""$PLUGIN_PATH""/*Vorx*.dll ""$MODS_PATH""/*Vorx*.dll; do
     if [ -f ""$f"" ]; then
         MENU_FILE=""$f""
         break

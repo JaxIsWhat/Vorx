@@ -60,6 +60,24 @@ namespace Vorx.Modules.Categories.Sound
         public static readonly Dictionary<string, Module[]> CachedButtons = new Dictionary<string, Module[]>();
 
         public static bool disableLocalSoundboard;
+
+        public sealed class OnlineSound
+        {
+            public string Name = "";
+            public string Url = "";
+            public string Source = "";
+        }
+
+        private const int OnlineAudioTimeoutSeconds = 60;
+        private static readonly Dictionary<string, AudioClip> onlineAudioCache = new Dictionary<string, AudioClip>();
+        private static readonly Dictionary<string, List<Action<AudioClip>>> onlineAudioDownloads = new Dictionary<string, List<Action<AudioClip>>>();
+
+        private const string JamendoClientIdKey = "VorxJamendoClientId";
+        private const int JamendoPageSize = 20;
+        private static string jamendoSearchQuery = "";
+
+        private static string JamendoClientId => PlayerPrefs.GetString(JamendoClientIdKey, "").Trim();
+        private static string OnlineSoundsFile => Path.Combine(PluginInfo.BaseDirectory, "Sounds", "online.json");
         #endregion
 
         public static int BindMode;
@@ -133,80 +151,83 @@ namespace Vorx.Modules.Categories.Sound
             if (!VoiceRecorder.enabled)
                 Notifications.SendFormat("red", "WARNING", $"You are using the legacy microphone system. Modern soundboard features will not be implemented.");
 
+            void AddSoundButton(List<Module> buttons, string soundName, object source, string hash)
+            {
+                string displayName = source is OnlineSound ? "[Online] " + soundName : soundName;
+                string soundKey = "SoundboardSound" + hash;
+
+                if (!VoiceRecorder.enabled || LegacySoundboard)
+                {
+                    if (BindMode > 0)
+                    {
+                        buttons.Add(new Module
+                        {
+                            name = soundKey,
+                            displayName = displayName,
+                            method = () => PrepareBindAudio(source),
+                            disableMethod = Audio.StopAllSounds,
+                            toolTip = $"Plays {displayName} through your microphone."
+                        });
+                    }
+                    else if (LoopAudio)
+                    {
+                        buttons.Add(new Module
+                        {
+                            name = soundKey,
+                            displayName = displayName,
+                            enableMethod = () => PlaySource(source),
+                            disableMethod = Audio.StopAllSounds,
+                            toolTip = $"Plays {displayName} through your microphone."
+                        });
+                    }
+                    else
+                    {
+                        buttons.Add(new Module
+                        {
+                            name = soundKey,
+                            displayName = displayName,
+                            method = () => PlaySource(source),
+                            isTogglable = false,
+                            toolTip = $"Plays {displayName} through your microphone."
+                        });
+                    }
+                }
+                else if (BindMode > 0)
+                {
+                    // Armed sounds listen for the bind every frame, so they play with the menu closed
+                    buttons.Add(new Module
+                    {
+                        name = soundKey,
+                        displayName = displayName,
+                        method = () => PrepareModernBindAudio(source, hash),
+                        disableMethod = () => StopSoundboardSound(hash),
+                        toolTip = $"Arms {displayName}. Press your sound binding to play it, even with the menu closed."
+                    });
+                }
+                else
+                {
+                    buttons.Add(new Module
+                    {
+                        name = soundKey,
+                        displayName = displayName,
+                        toolTip = $"Allows you to view {displayName}'s properties.",
+                        method = () => LoadSoundProperties(soundName, source, hash),
+                        isTogglable = false
+                    });
+                }
+            }
+
             foreach (string file in files)
             {
                 string fileName = Path.GetRelativePath(path, file);
                 string soundName = RemoveFileExtension(fileName).Replace("_", " ");
                 string soundPath = Path.GetRelativePath(PluginInfo.BaseDirectory, file).Replace("\\", "/");
 
-                string soundKey = "SoundboardSound" + soundName.Hash();
-
-                if (!VoiceRecorder.enabled || Soundboard.LegacySoundboard)
-                {
-                    if (BindMode > 0)
-                    {
-                        soundButtons.Add(new Module
-                        {
-                            name = soundKey,
-                            displayName = soundName,
-                            method = () => PrepareBindAudio(soundPath),
-                            disableMethod = Audio.StopAllSounds,
-                            toolTip = $"Plays {soundName} through your microphone."
-                        });
-                    }
-                    else
-                    {
-                        if (Soundboard.LoopAudio)
-                        {
-                            soundButtons.Add(new Module
-                            {
-                                name = soundKey,
-                                displayName = soundName,
-                                enableMethod = () => Fun.PlayAudio(soundPath),
-                                disableMethod = Audio.StopAllSounds,
-                                toolTip = $"Plays {soundName} through your microphone."
-                            });
-                        }
-                        else
-                        {
-                            soundButtons.Add(new Module
-                            {
-                                name = soundKey,
-                                displayName = soundName,
-                                method = () => Fun.PlayAudio(soundPath),
-                                isTogglable = false,
-                                toolTip = $"Plays {soundName} through your microphone."
-                            });
-                        }
-                    }
-                }
-                else if (VoiceRecorder.enabled && BindMode > 0)
-                {
-                    // Armed sounds listen for the bind every frame, so they play with the menu closed
-                    soundButtons.Add(new Module
-                    {
-                        name = soundKey,
-                        displayName = soundName,
-                        method = () => PrepareModernBindAudio(soundPath, soundName.Hash()),
-                        disableMethod = () => StopSoundboardSound(soundName.Hash()),
-                        toolTip = $"Arms {soundName}. Press your sound binding to play it, even with the menu closed."
-                    });
-                }
-                else if (VoiceRecorder.enabled)
-                {
-                    Module buttonInfo = null;
-                    buttonInfo = new Module
-                    {
-                        name = soundKey,
-                        displayName = soundName,
-                        toolTip = $"Allows you to view {soundName}'s properties.",
-                        method = () => LoadSoundProperties(soundName, soundPath, soundName.Hash()),
-                        isTogglable = false
-                    };
-
-                    soundButtons.Add(buttonInfo);
-                }
+                AddSoundButton(soundButtons, soundName, soundPath, soundName.Hash());
             }
+
+            foreach (OnlineSound online in LoadOnlineSoundEntries())
+                AddSoundButton(soundButtons, online.Name, online, online.Url.Hash());
 
             soundButtons.Add(new Module
             {
@@ -247,6 +268,22 @@ namespace Vorx.Modules.Categories.Sound
 
             soundButtons.Add(new Module
             {
+                name = "Add Online Sound",
+                method = AddOnlineSound,
+                isTogglable = false,
+                toolTip = "Adds a direct audio URL (MP3, OGG, WAV) to the soundboard. It is loaded from the internet when played instead of being downloaded."
+            });
+
+            soundButtons.Add(new Module
+            {
+                name = "Import Online Playlist",
+                method = ImportOnlinePlaylist,
+                isTogglable = false,
+                toolTip = "Imports a JSON playlist of online sounds into the soundboard. Supports arrays like [{ \"name\": \"Song\", \"url\": \"...\" }]."
+            });
+
+            soundButtons.Add(new Module
+            {
                 name = "Download Sound From Link",
                 method = DownloadSoundFromLink,
                 isTogglable = false,
@@ -273,6 +310,8 @@ namespace Vorx.Modules.Categories.Sound
             List<Module> soundbuttons = new List<Module>
             {
                 new Module { name = "Exit Sound Library", method = () => LoadSoundboard(), isTogglable = false, toolTip = "Returns you back to the soundboard." },
+                new Module { name = "Stream Vorx Sound Library", method = ImportVorxOnlineLibrary, isTogglable = false, toolTip = "Adds the Vorx sound library to your soundboard as online streams, without downloading the files." },
+                new Module { name = "Jamendo Music", method = () => LoadJamendo(), isTogglable = false, toolTip = "Searches Jamendo for music and streams full tracks into the soundboard. Requires a free client ID." },
                 new Module { name = "MyInstants Browser", method = () => LoadMyInstants(), isTogglable = false, toolTip = "Browses and searches MyInstants for sounds to download." }
             };
 
@@ -360,7 +399,7 @@ namespace Vorx.Modules.Categories.Sound
                 Show();
             });
         }
-        public static void LoadSoundProperties(string soundName, string soundPath, string hash)
+        public static void LoadSoundProperties(string soundName, object soundSource, string hash)
         {
             Module playButton = null;
             Module pauseButton = null;
@@ -373,13 +412,13 @@ namespace Vorx.Modules.Categories.Sound
             Module skipButton = null;
 
             bool isActive = Audio.activeSounds.ContainsKey(hash);
-            string hashedName = soundName.Hash();
+            string hashedName = hash;
 
             void Play()
             {
                 if (Soundboard.OverlapAudio)
                 {
-                    Fun.PlayAudio(soundPath);
+                    PlaySource(soundSource);
                     playButton.SetEnabled(false);
                     return;
                 }
@@ -387,14 +426,14 @@ namespace Vorx.Modules.Categories.Sound
                 if (!Audio.activeSounds.ContainsKey(hash))
                 {
                     playButton.displayName = "Stop";
-                    PlaySoundboardSound(soundPath, hash, Soundboard.LoopAudio, BindMode > 0);
+                    PlaySoundboardSound(soundSource, hash, Soundboard.LoopAudio, BindMode > 0);
 
                     System.Collections.IEnumerator Reload()
                     {
                         while (!Audio.activeSounds.ContainsKey(hash))
                             yield return null;
 
-                        LoadSoundProperties(soundName, soundPath, hash);
+                        LoadSoundProperties(soundName, soundSource, hash);
                         ReloadMenu();
                     }
 
@@ -408,7 +447,7 @@ namespace Vorx.Modules.Categories.Sound
                 {
                     playButton.displayName = "Play";
                     StopSoundboardSound(hash);
-                    LoadSoundProperties(soundName, soundPath, hash);
+                    LoadSoundProperties(soundName, soundSource, hash);
                     ReloadMenu();
                 }
             }
@@ -470,6 +509,24 @@ namespace Vorx.Modules.Categories.Sound
                 },
                 playButton
             };
+
+            if (soundSource is OnlineSound online)
+            {
+                list.Add(new Module
+                {
+                    label = true,
+                    name = $"Online URL {hashedName}",
+                    displayName = $"URL: {online.Url}"
+                });
+                list.Add(new Module
+                {
+                    name = $"Remove Online Sound {hashedName}",
+                    displayName = "Remove Online Sound",
+                    method = () => RemoveOnlineSound(online),
+                    isTogglable = false,
+                    toolTip = "Removes this online sound from your soundboard. The URL is not downloaded."
+                });
+            }
 
             if (Audio.activeSounds.TryGetValue(hash, out var sound) && sound.Clip != null)
             {
@@ -562,6 +619,554 @@ namespace Vorx.Modules.Categories.Sound
             Manager.modules["Sound Properties"] = list.ToArray();
             Manager.CurrentCategoryName = "Sound Properties";
         }
+
+        #region Online Sounds
+        private static bool IsOnlineAudioUrl(string value, out string url)
+        {
+            url = value?.Trim();
+
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uri))
+                return false;
+
+            if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)
+                return false;
+
+            url = uri.AbsoluteUri;
+            return true;
+        }
+
+        private static List<OnlineSound> LoadOnlineSoundEntries()
+        {
+            try
+            {
+                if (!File.Exists(OnlineSoundsFile))
+                    return new List<OnlineSound>();
+
+                var result = new List<OnlineSound>();
+                JArray entries = JArray.Parse(File.ReadAllText(OnlineSoundsFile));
+
+                foreach (JToken token in entries)
+                {
+                    if (!(token is JObject entry))
+                        continue;
+
+                    string name = (string)(entry["name"] ?? entry["title"]);
+                    string rawUrl = (string)(entry["url"] ?? entry["mp3"] ?? entry["file"]);
+
+                    if (string.IsNullOrWhiteSpace(name) || !IsOnlineAudioUrl(rawUrl, out string url))
+                        continue;
+
+                    result.Add(new OnlineSound
+                    {
+                        Name = name.Trim(),
+                        Url = url,
+                        Source = (string)entry["source"] ?? ""
+                    });
+                }
+
+                return result;
+            }
+            catch (Exception e)
+            {
+                Logs.LogWarning("Could not load online sounds: " + e.Message);
+                return new List<OnlineSound>();
+            }
+        }
+
+        private static void SaveOnlineSoundEntries(List<OnlineSound> sounds)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(OnlineSoundsFile));
+
+                var entries = new JArray();
+                foreach (OnlineSound sound in sounds)
+                {
+                    entries.Add(new JObject
+                    {
+                        ["name"] = sound.Name,
+                        ["url"] = sound.Url,
+                        ["source"] = sound.Source ?? ""
+                    });
+                }
+
+                File.WriteAllText(OnlineSoundsFile, entries.ToString());
+            }
+            catch (Exception e)
+            {
+                Logs.LogError("Could not save online sounds: " + e.Message);
+            }
+        }
+
+        private static void ReloadSoundboardWithOnlineChanges()
+        {
+            CachedButtons.Clear();
+            LoadSoundboard();
+        }
+
+        public static void AddOnlineSound()
+        {
+            PromptSingleText("What should this online sound be called?", () =>
+            {
+                string name = keyboardInput?.Trim();
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    Notifications.SendFormat("red", "ERROR", "Please enter a name.");
+                    return;
+                }
+
+                PromptSingleText("Paste a direct audio URL (MP3, OGG, WAV).", () =>
+                {
+                    if (!IsOnlineAudioUrl(keyboardInput, out string url))
+                    {
+                        Notifications.SendFormat("red", "ERROR", "That is not a valid HTTP(S) audio URL.");
+                        return;
+                    }
+
+                    List<OnlineSound> sounds = LoadOnlineSoundEntries();
+                    if (sounds.Any(sound => sound.Url == url))
+                    {
+                        Notifications.SendFormat("orange", "INFO", "That URL is already in your soundboard.");
+                        return;
+                    }
+
+                    sounds.Add(new OnlineSound { Name = name, Url = url, Source = "Manual" });
+                    SaveOnlineSoundEntries(sounds);
+                    ReloadSoundboardWithOnlineChanges();
+                    Notifications.SendFormat("green", "SUCCESS", $"Added [Online] {name} to the soundboard.");
+                }, "Add");
+            }, "Name");
+        }
+
+        public static void ImportVorxOnlineLibrary()
+        {
+            string catalogUrl = $"{PluginInfo.ServerResourcePath}/Audio/Mods/Fun/Soundboard/SoundLibrary.json";
+            string soundsUrl = $"{PluginInfo.ServerResourcePath}/Audio/Mods/Fun/Soundboard/Sounds/";
+
+            GetHttp(catalogUrl, body => FinishOnlineImport(catalogUrl, body, soundsUrl), ex =>
+                Notifications.SendFormat("red", "ERROR", "Failed to load the online sound library: " + ex.Message));
+        }
+
+        public static void ImportOnlinePlaylist()
+        {
+            PromptSingleText("Paste a URL to a JSON playlist of sounds.", () =>
+            {
+                if (!IsOnlineAudioUrl(keyboardInput, out string url))
+                {
+                    Notifications.SendFormat("red", "ERROR", "That is not a valid HTTP(S) playlist URL.");
+                    return;
+                }
+
+                GetHttp(url, body => FinishOnlineImport(url, body), ex =>
+                    Notifications.SendFormat("red", "ERROR", "Failed to load the playlist: " + ex.Message));
+            }, "Import");
+        }
+
+        public static void LoadJamendo(int page = 1)
+        {
+            if (page < 1)
+                page = 1;
+
+            if (string.IsNullOrWhiteSpace(JamendoClientId))
+            {
+                PromptJamendoClientId(() => LoadJamendo(page));
+                return;
+            }
+
+            List<OnlineSound> results = new List<OnlineSound>();
+
+            List<Module> buttons = new List<Module>
+            {
+                new Module { name = "Exit Jamendo", method = () => LoadSoundLibrary(), isTogglable = false, toolTip = "Returns you back to the sound library." },
+                new Module { name = "Set Jamendo Client ID", method = () => PromptJamendoClientId(() => LoadJamendo(page)), isTogglable = false, toolTip = "Updates the Jamendo API client ID saved on this device." },
+                new Module
+                {
+                    name = "Search Jamendo",
+                    displayName = string.IsNullOrWhiteSpace(jamendoSearchQuery) ? "Search Jamendo" : $"Search Jamendo: {jamendoSearchQuery}",
+                    method = () => PromptSingleText("Search Jamendo for a song, artist, or genre.", () =>
+                    {
+                        jamendoSearchQuery = keyboardInput?.Trim() ?? "";
+                        LoadJamendo(1);
+                    }, "Search"),
+                    isTogglable = false,
+                    toolTip = "Searches Jamendo. Leave the search empty for popular tracks."
+                },
+                new Module { name = "Add All Jamendo Results", method = () => AddJamendoSounds(results), isTogglable = false, toolTip = "Adds every track on this Jamendo results page to the soundboard." },
+                new Module { label = true, name = "Jamendo Loading", displayName = "Loading..." }
+            };
+
+            void Show()
+            {
+                Manager.modules["Sound Library"] = buttons.ToArray();
+                Manager.CurrentCategoryName = "Sound Library";
+            }
+
+            Show();
+
+            GetHttp(BuildJamendoUrl(page), body =>
+            {
+                try
+                {
+                    results.AddRange(ParseJamendoResults(body));
+                    buttons.RemoveAll(button => button.name == "Jamendo Loading");
+
+                    if (results.Count == 0)
+                    {
+                        buttons.Add(new Module { label = true, name = "Jamendo No Results", displayName = "No tracks found." });
+                        Show();
+                        return;
+                    }
+
+                    for (int i = 0; i < results.Count; i++)
+                    {
+                        OnlineSound track = results[i];
+                        buttons.Add(new Module
+                        {
+                            name = "JamendoResult" + (i + 1),
+                            displayName = track.Name,
+                            method = () =>
+                            {
+                                AddJamendoSounds(new List<OnlineSound> { track });
+                                PlaySource(track);
+                            },
+                            isTogglable = false,
+                            toolTip = "Adds this Jamendo track to your soundboard and plays it."
+                        });
+                    }
+
+                    if (page > 1)
+                        buttons.Add(new Module { name = "Previous Jamendo Page", method = () => LoadJamendo(page - 1), isTogglable = false, toolTip = "Loads the previous page of results." });
+
+                    if (results.Count >= JamendoPageSize)
+                        buttons.Add(new Module { name = "Next Jamendo Page", method = () => LoadJamendo(page + 1), isTogglable = false, toolTip = "Loads the next page of results." });
+
+                    Show();
+                }
+                catch (Exception e)
+                {
+                    Logs.LogWarning("Jamendo search failed: " + e);
+                    Notifications.SendFormat("red", "ERROR", "Jamendo search failed: " + e.Message);
+                    buttons.RemoveAll(button => button.name == "Jamendo Loading");
+                    buttons.Add(new Module { label = true, name = "Jamendo Error", displayName = "Jamendo request failed." });
+                    Show();
+                }
+            }, ex =>
+            {
+                Notifications.SendFormat("red", "ERROR", "Failed to reach Jamendo: " + ex.Message);
+                buttons.RemoveAll(button => button.name == "Jamendo Loading");
+                buttons.Add(new Module { label = true, name = "Jamendo Error", displayName = "Jamendo request failed." });
+                Show();
+            });
+        }
+
+        private static string BuildJamendoUrl(int page)
+        {
+            string query = string.IsNullOrWhiteSpace(jamendoSearchQuery)
+                ? "order=popularity_week"
+                : $"search={Uri.EscapeDataString(jamendoSearchQuery)}&order=relevance";
+
+            return $"https://api.jamendo.com/v3.0/tracks/?client_id={Uri.EscapeDataString(JamendoClientId)}&format=json&limit={JamendoPageSize}&offset={(page - 1) * JamendoPageSize}&audioformat=mp32&{query}";
+        }
+
+        private static void PromptJamendoClientId(Action after = null)
+        {
+            PromptSingleText("Enter your Jamendo API client ID (free from devportal.jamendo.com).", () =>
+            {
+                string id = keyboardInput?.Trim();
+                if (string.IsNullOrWhiteSpace(id))
+                {
+                    Notifications.SendFormat("red", "ERROR", "Please enter a Jamendo client ID.");
+                    return;
+                }
+
+                PlayerPrefs.SetString(JamendoClientIdKey, id);
+                PlayerPrefs.Save();
+                Notifications.SendFormat("green", "SUCCESS", "Jamendo client ID saved.");
+                after?.Invoke();
+            }, "Save");
+        }
+
+        private static List<OnlineSound> ParseJamendoResults(string body)
+        {
+            var result = new List<OnlineSound>();
+            JObject json = JObject.Parse(body);
+            string status = (string)json["headers"]?["status"];
+
+            if (!string.Equals(status, "success", StringComparison.OrdinalIgnoreCase))
+                throw new Exception((string)json["headers"]?["error_message"] ?? "Unknown Jamendo error");
+
+            foreach (JObject track in json["results"]?.Cast<JObject>() ?? Enumerable.Empty<JObject>())
+            {
+                string name = (string)track["name"];
+                string artist = (string)track["artist_name"];
+                string audio = (string)track["audio"];
+
+                if (string.IsNullOrWhiteSpace(name) || !IsOnlineAudioUrl(audio, out string url))
+                    continue;
+
+                name = name.Trim();
+                artist = artist?.Trim();
+
+                string displayName = string.IsNullOrEmpty(artist) || name.IndexOf(artist, StringComparison.OrdinalIgnoreCase) >= 0
+                    ? name
+                    : $"{name} - {artist}";
+
+                result.Add(new OnlineSound
+                {
+                    Name = displayName,
+                    Url = url,
+                    Source = "Jamendo"
+                });
+            }
+
+            return result;
+        }
+
+        private static void AddJamendoSounds(List<OnlineSound> tracks)
+        {
+            if (tracks == null || tracks.Count == 0)
+            {
+                Notifications.SendFormat("orange", "INFO", "No Jamendo tracks are loaded yet.");
+                return;
+            }
+
+            int added = AddOnlineSoundEntries(tracks);
+            if (added == 0)
+            {
+                Notifications.SendFormat("orange", "INFO", "Those Jamendo tracks are already in your soundboard.");
+                return;
+            }
+
+            Notifications.SendFormat("green", "SUCCESS", $"Added {added} Jamendo track(s) to the soundboard.");
+        }
+
+        private static int AddOnlineSoundEntries(IEnumerable<OnlineSound> imported)
+        {
+            List<OnlineSound> sounds = LoadOnlineSoundEntries();
+            int added = 0;
+
+            foreach (OnlineSound sound in imported)
+            {
+                if (sounds.Any(existing => existing.Url == sound.Url))
+                    continue;
+
+                sounds.Add(sound);
+                added++;
+            }
+
+            if (added > 0)
+            {
+                SaveOnlineSoundEntries(sounds);
+                ReloadSoundboardWithOnlineChanges();
+            }
+
+            return added;
+        }
+
+        private static void FinishOnlineImport(string catalogUrl, string body, string baseUrl = null)
+        {
+            try
+            {
+                List<OnlineSound> imported = ParseOnlineCatalog(catalogUrl, body, baseUrl);
+                if (imported.Count == 0)
+                {
+                    Notifications.SendFormat("red", "ERROR", "No sounds were found in that playlist.");
+                    return;
+                }
+
+                int added = AddOnlineSoundEntries(imported);
+                if (added == 0)
+                {
+                    Notifications.SendFormat("orange", "INFO", "All sounds from that playlist are already in your soundboard.");
+                    return;
+                }
+
+                Notifications.SendFormat("green", "SUCCESS", $"Imported {added} online sound(s). {LoadOnlineSoundEntries().Count} total.");
+            }
+            catch (Exception e)
+            {
+                Logs.LogError("Could not import online playlist: " + e);
+                Notifications.SendFormat("red", "ERROR", "Could not read that playlist: " + e.Message);
+            }
+        }
+
+        private static List<OnlineSound> ParseOnlineCatalog(string catalogUrl, string body, string baseUrl = null)
+        {
+            var result = new List<OnlineSound>();
+            JToken root = JToken.Parse(body);
+            Uri relativeBase = new Uri(catalogUrl);
+
+            if (!string.IsNullOrWhiteSpace(baseUrl) && IsOnlineAudioUrl(baseUrl, out string cleanBase))
+            {
+                if (!cleanBase.EndsWith("/", StringComparison.Ordinal))
+                    cleanBase += "/";
+
+                relativeBase = new Uri(cleanBase);
+            }
+
+            JArray entries = root as JArray;
+            if (entries == null && root is JObject obj)
+            {
+                JToken source = obj["sounds"] ?? obj["tracks"] ?? obj["items"] ?? obj["results"] ?? obj["data"];
+
+                if (obj["data"] is JObject data && !(source is JArray))
+                    source = data["sounds"] ?? data["tracks"] ?? data["items"] ?? data["results"] ?? data;
+
+                entries = source as JArray;
+            }
+
+            if (entries == null)
+                return result;
+
+            foreach (JToken token in entries)
+            {
+                if (!(token is JObject entry))
+                    continue;
+
+                string name = (string)(entry["name"] ?? entry["title"] ?? entry["label"]);
+                string rawUrl = (string)(entry["url"] ?? entry["mp3"] ?? entry["audio"] ?? entry["src"] ?? entry["file"] ?? entry["path"]);
+
+                if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(rawUrl))
+                    continue;
+
+                if (!Uri.TryCreate(rawUrl, UriKind.RelativeOrAbsolute, out Uri parsed))
+                    continue;
+
+                Uri absolute = parsed.IsAbsoluteUri ? parsed : new Uri(relativeBase, parsed);
+                if (absolute.Scheme != Uri.UriSchemeHttp && absolute.Scheme != Uri.UriSchemeHttps)
+                    continue;
+
+                result.Add(new OnlineSound
+                {
+                    Name = name.Trim(),
+                    Url = absolute.AbsoluteUri,
+                    Source = (string)entry["source"] ?? new Uri(catalogUrl).Host
+                });
+            }
+
+            return result;
+        }
+
+        private static void RemoveOnlineSound(OnlineSound sound)
+        {
+            List<OnlineSound> sounds = LoadOnlineSoundEntries();
+            sounds.RemoveAll(entry => entry.Url == sound.Url);
+            SaveOnlineSoundEntries(sounds);
+
+            onlineAudioCache.Remove(sound.Url);
+            onlineAudioDownloads.Remove(sound.Url);
+
+            ReloadSoundboardWithOnlineChanges();
+            Notifications.SendFormat("green", "SUCCESS", $"Removed [Online] {sound.Name}.");
+        }
+
+        private static AudioType GetOnlineAudioType(string url)
+        {
+            string extension = GetFileExtension(url);
+
+            // Jamendo stream URLs use ?format=mp31/mp32 instead of a file extension.
+            if (string.IsNullOrEmpty(extension) && Uri.TryCreate(url, UriKind.Absolute, out Uri uri))
+            {
+                foreach (string parameter in uri.Query.TrimStart('?').Split('&'))
+                {
+                    string[] pair = parameter.Split(new[] { '=' }, 2);
+                    if (pair.Length != 2 || !pair[0].Equals("format", StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    extension = Uri.UnescapeDataString(pair[1]).ToLowerInvariant();
+                    break;
+                }
+            }
+
+            if (extension.StartsWith("mp3", StringComparison.Ordinal))
+                return AudioType.MPEG;
+
+            switch (extension)
+            {
+                case "mp3": return AudioType.MPEG;
+                case "ogg": return AudioType.OGGVORBIS;
+                case "wav": return AudioType.WAV;
+                case "aif":
+                case "aiff": return AudioType.AIFF;
+                default: return AudioType.UNKNOWN;
+            }
+        }
+
+        private static void LoadOnlineAudio(string url, Action<AudioClip> callback)
+        {
+            if (!IsOnlineAudioUrl(url, out string cleanUrl))
+            {
+                callback?.Invoke(null);
+                return;
+            }
+
+            if (onlineAudioCache.TryGetValue(cleanUrl, out AudioClip cached) && cached != null)
+            {
+                callback?.Invoke(cached);
+                return;
+            }
+
+            if (onlineAudioDownloads.TryGetValue(cleanUrl, out List<Action<AudioClip>> waiting))
+            {
+                if (callback != null)
+                    waiting.Add(callback);
+                return;
+            }
+
+            waiting = new List<Action<AudioClip>>();
+            if (callback != null)
+                waiting.Add(callback);
+
+            onlineAudioDownloads[cleanUrl] = waiting;
+
+            Coroutines.instance.StartCoroutine(Load());
+
+            IEnumerator Load()
+            {
+                using UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip(cleanUrl, GetOnlineAudioType(cleanUrl));
+                request.timeout = OnlineAudioTimeoutSeconds;
+
+                yield return request.SendWebRequest();
+
+                AudioClip clip = null;
+                if (request.result == UnityWebRequest.Result.Success)
+                    clip = DownloadHandlerAudioClip.GetContent(request);
+                else
+                {
+                    Logs.LogWarning($"Failed to load online audio '{cleanUrl}': {request.error}");
+                    Notifications.SendFormat("red", "ERROR", "Failed to load online audio: " + request.error);
+                }
+
+                if (clip == null && request.result == UnityWebRequest.Result.Success)
+                    Notifications.SendFormat("red", "ERROR", "That audio format is unsupported.");
+
+                if (clip != null)
+                    onlineAudioCache[cleanUrl] = clip;
+
+                if (!onlineAudioDownloads.TryGetValue(cleanUrl, out List<Action<AudioClip>> callbacks))
+                    yield break;
+
+                onlineAudioDownloads.Remove(cleanUrl);
+
+                foreach (Action<AudioClip> done in callbacks)
+                {
+                    try { done?.Invoke(clip); }
+                    catch (Exception e) { Logs.LogError("Online sound callback failed: " + e); }
+                }
+            }
+        }
+
+        private static void PlaySource(object source)
+        {
+            if (source is OnlineSound online)
+                LoadOnlineAudio(online.Url, clip => Fun.PlayAudio(clip));
+            else if (source is string path)
+                Fun.PlayAudio(path);
+            else if (source is AudioClip clip)
+                Fun.PlayAudio(clip);
+        }
+        #endregion
+
         public static void DownloadSound(string name, string url)
         {
             if (name.Contains(".."))
@@ -858,6 +1463,8 @@ namespace Vorx.Modules.Categories.Sound
 
             if (file is string filePath)
                 LoadSoundFromFile(filePath, Play);
+            else if (file is OnlineSound online)
+                LoadOnlineAudio(online.Url, Play);
             else if (file is AudioClip audioClip)
                 Play(audioClip);
         }
@@ -881,7 +1488,7 @@ namespace Vorx.Modules.Categories.Sound
         })[BindMode - 1];
 
         // Runs every frame while the sound is armed. Each sound tracks its own press so several can share one binding.
-        public static void PrepareModernBindAudio(string file, string hash)
+        public static void PrepareModernBindAudio(object source, string hash)
         {
             bool pressed = BindPressed();
             bindHeld.TryGetValue(hash, out bool wasPressed);
@@ -895,14 +1502,14 @@ namespace Vorx.Modules.Categories.Sound
                 StopSoundboardSound(hash);
 
             if (OverlapAudio)
-                Fun.PlayAudio(file);
+                PlaySource(source);
             else if (Audio.activeSounds.ContainsKey(hash))
                 StopSoundboardSound(hash);
             else
-                PlaySoundboardSound(file, hash, LoopAudio, false);
+                PlaySoundboardSound(source, hash, LoopAudio, false);
         }
 
-        public static void PrepareBindAudio(string file)
+        public static void PrepareBindAudio(object source)
         {
             bool[] bindings = {
                 rightPrimary,
@@ -923,7 +1530,7 @@ namespace Vorx.Modules.Categories.Sound
                 if (ManagerRegistry.NetworkSystem.VoiceConnection.PrimaryRecorder.SourceType == Recorder.InputSourceType.AudioClip)
                     Microphone.FixMicrophone();
                 else
-                    Fun.PlayAudio(file);
+                    PlaySource(source);
             }
             lastBindPressed = bindPressed;
         }
