@@ -1,4 +1,4 @@
-[<p align="center">
+<p align="center">
   <a href="#"><img src="Resources/Git/icon.png"></a>
   <a href="#"><img src="Resources/Git/title.png"></a>
 </p>
@@ -111,6 +111,14 @@ irm https://raw.githubusercontent.com/JaxIsWhat/Vorx/master/Resources/Installer/
 
 > ✅ Fully functional ; ⚠️ Limited functionality ; ❌ Not functionable ; ❓ Untested
 
+</details>
+
+<details>
+  <summary><b>🗣️ Contact Information</b></summary>
+	
+Need help or want to collaborate? Here are some of my sources of contact:
+
+</details>
 
 <details open>
   <summary><b>💖 Support</b></summary>
@@ -130,6 +138,8 @@ If you like Vorx, the best ways to support it are to ⭐ the repository, share i
 > Vorx  README.md<br>
 > A mod menu for Gorilla Tag with over 2000+ mods
 >
+> Copyright (C) 2026  Vorx
+> https://github.com/JaxIsWhat/Vorx
 > 
 > This program is free software: you can redistribute it and/or modify
 > it under the terms of the GNU General Public License as published by
@@ -147,4 +157,3 @@ If you like Vorx, the best ways to support it are to ⭐ the repository, share i
 <p align="center">
   <img src="">
 </p>
-](https://github.com/goldentrophy-tj/iis.Stupid.Menu)
