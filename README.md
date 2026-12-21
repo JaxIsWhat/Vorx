@@ -8,7 +8,7 @@
 <p align="center">
 	<a href="https://github.com/JaxIsWhat/Vorx/releases"><img src="https://img.shields.io/github/v/release/JaxIsWhat/Vorx?label=version&style=for-the-badge"></a>
 	<a href="https://github.com/JaxIsWhat/Vorx/releases/latest"><img src="https://img.shields.io/badge/download-latest-brightgreen?style=for-the-badge"></a>
-	<a href="https://discord.gg/vorx"><img src="https://img.shields.io/discord/1500168360787447909?label=discord&style=for-the-badge&color=blueviolet"></a>
+	<a href=""><img src="https://img.shields.io/discord/1500168360787447909?label=discord&style=for-the-badge&color=blueviolet"></a>
 	<br>
 	<a href="https://github.com/JaxIsWhat/Vorx">GitHub</a> - <a href="https://github.com/JaxIsWhat/Vorx/releases">Releases</a>
 </p>
