@@ -58,6 +58,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 using Valve.Newtonsoft.Json;
 using static Vorx.Extensions.GameObj;
 using static Vorx.Frontend.Core;
+using static Vorx.Frontend.Keyboard;
 using static Vorx.Frontend.Prompts;
 using static Vorx.Frontend.Resources.Fonts;
 using static Vorx.Frontend.Settings;
@@ -102,6 +103,86 @@ namespace Vorx.Modules.Categories
         private static ClientWebSocket quickSongSocket;
         private static int quickSongPort;
         private static bool quickSongQuerying;
+
+        private static Process mediaHelperProcess;
+        private static readonly object mediaHelperLock = new object();
+        private static string mediaHelperLatestLine;
+        private static float mediaHelperRetryTime;
+        private static bool iconLoaded;
+
+        // Polls Windows' built-in media session API (SMTC) so media integration works without QuickSong.
+        private const string MediaHelperScript = @"param([int]$ParentPid = 0)
+$ErrorActionPreference = 'SilentlyContinue'
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager, Windows.Media.Control, ContentType=WindowsRuntime]
+$null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties, Windows.Media.Control, ContentType=WindowsRuntime]
+$null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionPlaybackStatus, Windows.Media.Control, ContentType=WindowsRuntime]
+$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
+function Await($op, $type) {
+    $task = $asTaskGeneric.MakeGenericMethod($type).Invoke($null, @($op))
+    $task.Wait(-1) | Out-Null
+    $task.Result
+}
+$manager = $null
+$ticks = 0
+while ($true) {
+    if ($ParentPid -gt 0 -and ($ticks % 8) -eq 0) {
+        try { $null = [System.Diagnostics.Process]::GetProcessById($ParentPid) }
+        catch { break }
+    }
+    $ticks++
+    $result = @{ Title = ''; Artist = ''; StartTime = 0; EndTime = 0; ElapsedTime = 0; Status = 'Stopped'; ThumbnailBase64 = '' }
+    try {
+        if ($null -eq $manager) {
+            $manager = Await ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager])
+        }
+        $chosen = $null
+        $chosenRank = 99
+        foreach ($session in @($manager.GetSessions())) {
+            $app = [string]$session.SourceAppUserModelId
+            $info = $session.GetPlaybackInfo()
+            $status = [string]$info.PlaybackStatus
+            $isSpotify = $app -match 'Spotify'
+            $isPlaying = $status -eq 'Playing'
+            $rank = 3
+            if ($isSpotify -and $isPlaying) { $rank = 0 }
+            elseif ($isPlaying) { $rank = 1 }
+            elseif ($isSpotify) { $rank = 2 }
+            if ($rank -lt $chosenRank) {
+                $chosenRank = $rank
+                $chosen = $session
+            }
+        }
+        if ($null -ne $chosen) {
+            $props = Await ($chosen.TryGetMediaPropertiesAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties])
+            $timeline = $chosen.GetTimelineProperties()
+            $info = $chosen.GetPlaybackInfo()
+            $status = [string]$info.PlaybackStatus
+            $start = [double]$timeline.StartTime.TotalSeconds
+            $end = [double]$timeline.EndTime.TotalSeconds
+            $position = [double]$timeline.Position.TotalSeconds
+            if ($status -eq 'Playing') {
+                $delta = ([DateTimeOffset]::Now - $timeline.LastUpdatedTime).TotalSeconds
+                if ($delta -gt 0 -and $delta -lt 3600) { $position += $delta }
+            }
+            if ($position -lt $start) { $position = $start }
+            if ($end -gt $start -and $position -gt $end) { $position = $end }
+            $result.Title = [string]$props.Title
+            $result.Artist = [string]$props.Artist
+            $result.StartTime = [Math]::Round($start, 3)
+            $result.EndTime = [Math]::Round($end, 3)
+            $result.ElapsedTime = [Math]::Round($position, 3)
+            $result.Status = $status
+        }
+    } catch {
+        $manager = $null
+    }
+    [Console]::Out.WriteLine(($result | ConvertTo-Json -Compress))
+    [Console]::Out.Flush()
+    Start-Sleep -Milliseconds 300
+}
+";
 
         public static string Title { get; private set; } = "Unknown";
         public static string Artist { get; private set; } = "Unknown";
@@ -359,25 +440,106 @@ exit";
         }
         public static void EnsureIntegrationProgram()
         {
-            quickSongExists = File.Exists($"{PluginInfo.BaseDirectory}/QuickSong.exe");
-            if (!quickSongExists)
-                Prompt("This mod requires the \"QuickSong\" library. Would you like to automatically download it? (17.8mb)", () => Vorx.Libraries.Core.Coroutines.instance.StartCoroutine(DownloadQuickSong()), () => Toggle("Media Integration"));
+            quickSongExists = File.Exists(Path.Combine(Files.GetGamePath(), PluginInfo.BaseDirectory, "QuickSong.exe"));
+            if (!quickSongExists && !RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                Logs.LogError("Media Integration requires Windows media sessions or QuickSong.exe");
+                Notifications.SendFormat("red", "ERROR", "Media Integration requires Windows media sessions.");
+            }
         }
 
-        private static IEnumerator DownloadQuickSong()
+        private static string MediaHelperPath =>
+            Path.Combine(Files.GetGamePath(), PluginInfo.BaseDirectory.Replace('/', Path.DirectorySeparatorChar), "VorxMediaHelper.ps1");
+
+        private static void StartMediaHelper()
         {
-            using UnityWebRequest request = UnityWebRequest.Get(PluginInfo.GitMaster[..PluginInfo.GitMaster.LastIndexOf('/')] + "/QuickSongWS/releases/download/latest/QuickSong.exe");
-            yield return request.SendWebRequest();
+            StopMediaHelper();
 
-            if (request.result == UnityWebRequest.Result.Success)
+            try
             {
-                File.WriteAllBytes($"{PluginInfo.BaseDirectory}/QuickSong.exe", request.downloadHandler.data);
-                Notifications.SendFormat("green", "SUCCESS", $"Successfully downloaded QuickSong to {PluginInfo.BaseDirectory}/QuickSong.exe.");
-            }
-            else
-                Notifications.SendFormat("red", "ERROR", $"Could not download QuickSong: {(request.error.IsNullOrEmpty() ? "Unknown error" : request.error)}");
+                string scriptPath = MediaHelperPath;
+                string directory = Path.GetDirectoryName(scriptPath);
+                if (!string.IsNullOrEmpty(directory))
+                    Directory.CreateDirectory(directory);
 
-            quickSongExists = File.Exists($"{PluginInfo.BaseDirectory}/QuickSong.exe");
+                File.WriteAllText(scriptPath, MediaHelperScript, new UTF8Encoding(false));
+
+                string powershell = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "WindowsPowerShell", "v1.0", "powershell.exe");
+                if (!File.Exists(powershell))
+                    powershell = "powershell.exe";
+
+                ProcessStartInfo startInfo = new ProcessStartInfo
+                {
+                    FileName = powershell,
+                    Arguments = $"-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File \"{scriptPath}\" -ParentPid {Process.GetCurrentProcess().Id}",
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WindowStyle = ProcessWindowStyle.Hidden,
+                    RedirectStandardOutput = true,
+                    StandardOutputEncoding = Encoding.UTF8
+                };
+
+                Process process = Process.Start(startInfo);
+                if (process == null)
+                {
+                    Logs.LogError("Could not start the built-in media helper");
+                    return;
+                }
+
+                mediaHelperProcess = process;
+
+                Thread reader = new Thread(() => ReadMediaHelper(process))
+                {
+                    IsBackground = true,
+                    Name = "Vorx Media Helper"
+                };
+                reader.Start();
+            }
+            catch (Exception e)
+            {
+                Logs.LogError($"Could not start the built-in media helper: {e.Message}");
+            }
+        }
+
+        private static void ReadMediaHelper(Process process)
+        {
+            try
+            {
+                string line;
+                while ((line = process.StandardOutput.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(line))
+                        continue;
+
+                    lock (mediaHelperLock)
+                    {
+                        if (ReferenceEquals(mediaHelperProcess, process))
+                            mediaHelperLatestLine = line;
+                    }
+                }
+            }
+            catch (Exception swallowed) { Logs.Debug(swallowed); }
+        }
+
+        private static void StopMediaHelper()
+        {
+            Process process = mediaHelperProcess;
+            mediaHelperProcess = null;
+            lock (mediaHelperLock)
+                mediaHelperLatestLine = null;
+
+            if (process == null)
+                return;
+
+            try
+            {
+                if (!process.HasExited)
+                    process.Kill();
+            }
+            catch (Exception swallowed) { Logs.Debug(swallowed); }
+
+            try { process.Dispose(); }
+            catch (Exception swallowed) { Logs.Debug(swallowed); }
         }
 
         // Picks a random port from the dynamic range that is free and not a round number.
@@ -432,6 +594,8 @@ exit";
 
         public static void StopQuickSongServer()
         {
+            StopMediaHelper();
+
             try { quickSongSocket?.Dispose(); } catch (Exception swallowed) { Logs.Debug(swallowed); }
             quickSongSocket = null;
 
@@ -468,6 +632,62 @@ exit";
             return Encoding.UTF8.GetString(reply.ToArray());
         }
 
+        private static string ReadMediaString(Dictionary<string, object> data, string key)
+        {
+            if (data == null || !data.TryGetValue(key, out object value) || value == null)
+                return "";
+            return Convert.ToString(value) ?? "";
+        }
+
+        private static float ReadMediaFloat(Dictionary<string, object> data, string key)
+        {
+            if (data == null || !data.TryGetValue(key, out object value) || value == null)
+                return 0f;
+            try { return Convert.ToSingle(value); }
+            catch (Exception swallowed) { Logs.Debug(swallowed); return 0f; }
+        }
+
+        private static void ApplyMediaData(Dictionary<string, object> data)
+        {
+            string title = ReadMediaString(data, "Title").Trim();
+            string artist = ReadMediaString(data, "Artist").Trim();
+            string status = ReadMediaString(data, "Status");
+
+            Title = title.Length > 0 ? title : "Unknown";
+            Artist = artist.Length > 0 ? artist : "Unknown";
+            StartTime = ReadMediaFloat(data, "StartTime");
+            EndTime = ReadMediaFloat(data, "EndTime");
+            ElapsedTime = ReadMediaFloat(data, "ElapsedTime");
+            Paused = !string.Equals(status, "Playing", StringComparison.OrdinalIgnoreCase);
+            ValidData = title.Length > 0 && !string.Equals(title, "Unknown", StringComparison.OrdinalIgnoreCase);
+
+            string thumbnail = ReadMediaString(data, "ThumbnailBase64");
+            iconLoaded = false;
+            if (thumbnail.Length > 0)
+            {
+                try { iconLoaded = Icon.LoadImage(Convert.FromBase64String(thumbnail)); }
+                catch (Exception swallowed) { Logs.Debug(swallowed); }
+            }
+        }
+
+        private static void UpdateDataFromHelper()
+        {
+            string output;
+            lock (mediaHelperLock)
+                output = mediaHelperLatestLine;
+
+            if (string.IsNullOrEmpty(output))
+                return;
+
+            try
+            {
+                Dictionary<string, object> data = JsonConvert.DeserializeObject<Dictionary<string, object>>(output);
+                if (data != null)
+                    ApplyMediaData(data);
+            }
+            catch (Exception swallowed) { Logs.Debug(swallowed); }
+        }
+
         public static async Task UpdateDataAsync()
         {
             if (quickSongQuerying)
@@ -478,27 +698,9 @@ exit";
             try
             {
                 string output = await QueryQuickSong("-all");
-
-                Paused = true;
-                Title = "Unknown";
-                Artist = "Unknown";
-
-                StartTime = 0f;
-                EndTime = 0f;
-                ElapsedTime = 0f;
-
                 Dictionary<string, object> data = JsonConvert.DeserializeObject<Dictionary<string, object>>(output);
-                Title = (string)data["Title"];
-                Artist = (string)data["Artist"];
-
-                StartTime = Convert.ToSingle(data["StartTime"]);
-                EndTime = Convert.ToSingle(data["EndTime"]);
-                ElapsedTime = Convert.ToSingle(data["ElapsedTime"]);
-
-                Paused = (string)data["Status"] != "Playing";
-                Icon.LoadImage(Convert.FromBase64String((string)data["ThumbnailBase64"]));
-
-                ValidData = true;
+                if (data != null)
+                    ApplyMediaData(data);
             }
             catch (Exception swallowed) { Logs.Debug(swallowed); }
             finally
@@ -524,7 +726,9 @@ exit";
 
         public static void PreviousTrack()
         {
-            Coroutines.instance.StartCoroutine(UpdateDataCoroutine(0.1f));
+            if (quickSongExists)
+                Coroutines.instance.StartCoroutine(UpdateDataCoroutine(0.1f));
+            updateDataDelay = 0f;
             ElapsedTime = 0f;
             SendKey(VirtualKeyCodes.PREVIOUS_TRACK);
         }
@@ -532,24 +736,55 @@ exit";
         public static void PauseTrack()
         {
             Paused = !Paused;
+            updateDataDelay = 0f;
             SendKey(VirtualKeyCodes.PLAY_PAUSE);
         }
 
         public static void SkipTrack()
         {
-            Coroutines.instance.StartCoroutine(UpdateDataCoroutine(0.1f));
+            if (quickSongExists)
+                Coroutines.instance.StartCoroutine(UpdateDataCoroutine(0.1f));
+            updateDataDelay = 0f;
             ElapsedTime = 0f;
             SendKey(VirtualKeyCodes.NEXT_TRACK);
         }
 
         public static void MediaIntegration()
         {
-            if (quickSongExists)
+            bool usingHelper = !quickSongExists && RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+
+            if (quickSongExists || usingHelper)
             {
-                if (quickSongServer == null || quickSongServer.HasExited)
+                if (usingHelper)
                 {
-                    StartQuickSongServer();
-                    updateDataDelay = Time.time + 1f;
+                    if (mediaHelperProcess == null || mediaHelperProcess.HasExited)
+                    {
+                        if (Time.time >= mediaHelperRetryTime)
+                        {
+                            mediaHelperRetryTime = Time.time + 5f;
+                            StartMediaHelper();
+                        }
+                    }
+
+                    if (Time.time > updateDataDelay)
+                    {
+                        updateDataDelay = Time.time + 0.25f;
+                        UpdateDataFromHelper();
+                    }
+                }
+                else
+                {
+                    if (quickSongServer == null || quickSongServer.HasExited)
+                    {
+                        StartQuickSongServer();
+                        updateDataDelay = Time.time + 1f;
+                    }
+
+                    if (Time.time > updateDataDelay)
+                    {
+                        updateDataDelay = Time.time + 5f;
+                        Coroutines.instance.StartCoroutine(UpdateDataCoroutine());
+                    }
                 }
 
                 if (mediaIcon == null)
@@ -599,12 +834,6 @@ exit";
                     $@"{Artist} - {Title}
 {(Paused ? "  <sprite name=\"Pause\"> " : "")}{Mathf.Floor(clampedElapsed / 60)}:{Mathf.Floor(clampedElapsed % 60):00} - {Mathf.Floor(EndTime / 60)}:{Mathf.Floor(EndTime % 60):00}";
 
-                if (Time.time > updateDataDelay)
-                {
-                    updateDataDelay = Time.time + 5f;
-                    Coroutines.instance.StartCoroutine(UpdateDataCoroutine());
-                }
-
                 if (!Paused)
                     ElapsedTime += Time.deltaTime;
 
@@ -630,10 +859,14 @@ exit";
                     }
                 }
 
-                Texture2D targetIcon = Icon == null || !ValidData ? null : Icon;
+                Texture2D targetIcon = Icon == null || !ValidData || !iconLoaded ? null : Icon;
                 Renderer icon = mediaIcon.GetComponent<Renderer>();
 
-                if (icon.material.GetTexture("_MainTex") != targetIcon)
+                bool showIcon = targetIcon != null;
+                if (icon.enabled != showIcon)
+                    icon.enabled = showIcon;
+
+                if (showIcon && icon.material.GetTexture("_MainTex") != targetIcon)
                     icon.material.SetTexture("_MainTex", targetIcon);
             }
         }
@@ -642,6 +875,15 @@ exit";
         {
             quickSongExists = false;
             StopQuickSongServer();
+
+            Title = "Unknown";
+            Artist = "Unknown";
+            StartTime = 0f;
+            EndTime = 0f;
+            ElapsedTime = 0f;
+            Paused = true;
+            ValidData = false;
+            iconLoaded = false;
 
             if (mediaIcon != null)
                 Object.Destroy(mediaIcon);
@@ -778,6 +1020,37 @@ exit";
 
         public static void JoinDiscord() =>
             Files.OpenURL(PluginInfo.DiscordInvite);
+
+        public static void OpenExternalWebPage() =>
+            PromptText("Enter the web page URL you want to open. Leave it blank to open the Vorx GitHub page.", () => OpenExternalWebPageUrl(keyboardInput), null, "Open", "Cancel");
+
+        private static void OpenExternalWebPageUrl(string input)
+        {
+            string url = (input ?? "").Trim();
+            if (url.Length == 0)
+                url = PluginInfo.GitMaster;
+            else if (!url.Contains("://"))
+                url = "https://" + url;
+
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uri)
+                || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)
+                || string.IsNullOrWhiteSpace(uri.Host))
+            {
+                Notifications.SendFormat("red", "WEB", "That is not a valid http or https web page URL.");
+                return;
+            }
+
+            try
+            {
+                Files.OpenURL(uri.AbsoluteUri);
+                Notifications.SendFormat("green", "WEB", "Opening the web page in your browser.");
+            }
+            catch (Exception exception)
+            {
+                Logs.Debug(exception);
+                Notifications.SendFormat("red", "WEB", "Could not open the web page.");
+            }
+        }
 
         public static void CopyPlayerPosition()
         {

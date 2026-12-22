@@ -31,6 +31,7 @@ using UnityEngine;
 using static Vorx.Extensions.Random;
 using static Vorx.Frontend.Keyboard;
 using static Vorx.Frontend.Prompts;
+using static Vorx.Frontend.Settings;
 using static Vorx.Libraries.Networking.Rooms;
 using static Vorx.Modules.Categories.Overpowered;
 
@@ -176,6 +177,13 @@ namespace Vorx.Modules.Categories
 
         public static void LobbyHopper()
         {
+            // Only hop while the menu is open so it can never yank you out of a lobby mid-round.
+            if (menu == null)
+            {
+                lobbyHopperDelay = Time.time + LobbyHopperInterval;
+                return;
+            }
+
             if (Time.time < lobbyHopperDelay)
                 return;
 

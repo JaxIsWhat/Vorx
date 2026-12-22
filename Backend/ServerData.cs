@@ -82,6 +82,14 @@ namespace Vorx.Backend
         private static bool BetaBuildWarning;
         public static bool OutdatedVersion;
 
+        private const float GitHubFirstCheckDelay = 12f;
+        private const float GitHubCheckInterval = 600f;
+        private static float GitHubCheckTime = -1f;
+        private static bool githubCheckInProgress;
+        private static bool severeVersionHandled;
+        private static bool updatePromptShown;
+        private static string lastGitHubReleaseTag = "";
+
         private static bool GivenPateronMods;
 
         private static string LastPollAnswered;
@@ -102,6 +110,7 @@ namespace Vorx.Backend
 
             DataLoadTime = Time.time + 5f;
             AuthTimeout = Time.time + 30f;
+            GitHubCheckTime = Time.time + GitHubFirstCheckDelay;
 
             ManagerRegistry.NetworkSystem.OnJoinedRoomEvent += OnJoinRoom;
 
@@ -119,6 +128,13 @@ namespace Vorx.Backend
 
         public void Update()
         {
+            if (GitHubCheckTime > 0f && Time.time >= GitHubCheckTime)
+            {
+                GitHubCheckTime = Time.time + GitHubCheckInterval;
+                if (!githubCheckInProgress)
+                    instance.StartCoroutine(CheckGitHubRelease());
+            }
+
             if (DataLoadTime > 0f && Time.time > DataLoadTime && ReadyToLoad)
             {
                 DataLoadTime = Time.time + 5f;
@@ -220,6 +236,144 @@ namespace Vorx.Backend
             return number;
         }
 
+        // Turns a GitHub release tag such as "v2.0.2", "V1" or "2.0.2-beta" into a comparable version number.
+        public static long ReleaseTagToNumber(string tag)
+        {
+            if (string.IsNullOrWhiteSpace(tag))
+                return -1;
+
+            string trimmed = tag.Trim();
+            if (trimmed.StartsWith("v", StringComparison.OrdinalIgnoreCase))
+                trimmed = trimmed.Substring(1).TrimStart();
+
+            System.Text.RegularExpressions.Match match = System.Text.RegularExpressions.Regex.Match(trimmed, @"^\d+(?:\.\d+){0,3}");
+            if (!match.Success)
+            {
+                match = System.Text.RegularExpressions.Regex.Match(trimmed, @"[vV]?(\d+(?:\.\d+){0,3})");
+                if (!match.Success)
+                    return -1;
+            }
+
+            string versionText = match.Groups.Count > 1 && match.Groups[1].Success ? match.Groups[1].Value : match.Value;
+            if (!char.IsDigit(versionText[0]))
+                versionText = versionText.TrimStart('v', 'V').TrimStart();
+
+            string[] parts = versionText.Split('.');
+            if (parts.Length < 4)
+            {
+                string[] padded = new string[4];
+                for (int i = 0; i < 4; i++)
+                    padded[i] = i < parts.Length ? parts[i] : "0";
+                parts = padded;
+            }
+
+            return VersionToNumber(string.Join(".", parts));
+        }
+
+        private static string GetGitHubRepository()
+        {
+            string gitMaster = PluginInfo.GitMaster;
+            const string prefix = "https://github.com/";
+            if (string.IsNullOrWhiteSpace(gitMaster) || !gitMaster.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            string path = gitMaster.Substring(prefix.Length).Trim('/');
+            int firstSlash = path.IndexOf('/');
+            if (firstSlash <= 0 || firstSlash >= path.Length - 1)
+                return null;
+
+            string owner = path.Substring(0, firstSlash);
+            string name = path.Substring(firstSlash + 1);
+            int secondSlash = name.IndexOf('/');
+            if (secondSlash >= 0)
+                name = name.Substring(0, secondSlash);
+            if (name.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
+                name = name.Substring(0, name.Length - 4);
+
+            return owner.Length > 0 && name.Length > 0 ? owner + "/" + name : null;
+        }
+
+        private IEnumerator CheckGitHubRelease()
+        {
+            if (PluginInfo.BetaBuild)
+                yield break;
+
+            string repository = GetGitHubRepository();
+            if (string.IsNullOrEmpty(repository))
+                yield break;
+
+            githubCheckInProgress = true;
+            string endpoint = $"https://api.github.com/repos/{repository}/releases/latest";
+            using (UnityWebRequest request = UnityWebRequest.Get(endpoint))
+            {
+                request.timeout = 10;
+                request.SetRequestHeader("User-Agent", $"Vorx/{PluginInfo.Version}");
+                request.SetRequestHeader("Accept", "application/vnd.github+json");
+                yield return request.SendWebRequest();
+
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Logs.LogDebug($"GitHub update check failed: {request.error}");
+                    githubCheckInProgress = false;
+                    yield break;
+                }
+
+                JObject release = null;
+                try
+                {
+                    release = JObject.Parse(request.downloadHandler.text);
+                }
+                catch (Exception exception)
+                {
+                    Logs.LogDebug($"GitHub update check returned invalid JSON: {exception.Message}");
+                }
+
+                githubCheckInProgress = false;
+                if (release == null)
+                    yield break;
+
+                string tag = (string)release["tag_name"];
+                string releaseName = (string)release["name"];
+                long latest = ReleaseTagToNumber(tag);
+                if (latest <= 0)
+                    latest = ReleaseTagToNumber(releaseName);
+                long current = VersionToNumber(PluginInfo.Version);
+
+                if (latest <= 0 || current <= 0 || latest <= current)
+                    yield break;
+
+                string displayVersion = !string.IsNullOrWhiteSpace(tag) ? tag.Trim() : releaseName?.Trim();
+                if (string.IsNullOrEmpty(displayVersion))
+                    displayVersion = "latest";
+
+                if (lastGitHubReleaseTag == displayVersion && OutdatedVersion)
+                {
+                    ShowUpdatePrompt(displayVersion);
+                    yield break;
+                }
+
+                lastGitHubReleaseTag = displayVersion;
+
+                if (!OutdatedVersion)
+                {
+                    OutdatedVersion = true;
+                    Console.Log($"GitHub release {displayVersion} is newer than {PluginInfo.Version}");
+                    Console.SendNotification($"{Strings.Bracket("red", "OUTDATED")} A new version of the menu is available on GitHub ({displayVersion}).", 10000);
+                }
+
+                ShowUpdatePrompt(displayVersion);
+            }
+        }
+
+        public static void ShowUpdatePrompt(string version)
+        {
+            if (updatePromptShown)
+                return;
+
+            updatePromptShown = true;
+            Prompts.UpdatePrompt(version);
+        }
+
         public static IEnumerator LoadServerData()
         {
             using (UnityWebRequest request = UnityWebRequest.Get(ServerDataEndpoint))
@@ -276,15 +430,16 @@ namespace Vorx.Backend
                 }
                 else if (VersionToNumber(PluginInfo.Version) < VersionToNumber(minimumVersion))
                 {
-                    if (!OutdatedVersion)
+                    if (!severeVersionHandled)
                     {
+                        severeVersionHandled = true;
                         OutdatedVersion = true;
                         Console.Log("Version is severely outdated");
                         References.Computer.GeneralFailureMessage("Please update your menu. For safety purposes, you have been blocked from joining rooms.");
                         if (Networking.InRoom)
                             ManagerRegistry.NetworkSystem.ReturnToSinglePlayer();
                         Console.SendNotification($"{Strings.Bracket("red", "OUTDATED")} You are using a severely outdated version of the menu. Please update your menu if available. For safety purposes, you have been blocked from joining rooms.", 10000);
-                        Prompts.UpdatePrompt(version);
+                        ShowUpdatePrompt(version);
                     }
                 }
                 else if (VersionToNumber(version) > VersionToNumber(PluginInfo.Version))
@@ -294,7 +449,7 @@ namespace Vorx.Backend
                         OutdatedVersion = true;
                         Console.Log("Version is outdated");
                         Console.SendNotification($"{Strings.Bracket("red", "OUTDATED")} You are using an outdated version of the menu. Please update to version {version}.", 10000);
-                        Prompts.UpdatePrompt(version);
+                        ShowUpdatePrompt(version);
                         shownPrompt = true;
                     }
                 }

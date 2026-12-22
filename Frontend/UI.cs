@@ -73,7 +73,7 @@ namespace Vorx.Frontend
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
             
             // Check if menu key is pressed (external injection requirement)
-            bool menuKeyPressed = keyboard?.GetKey(Settings.menuKey) == true;
+            bool menuKeyPressed = UnityInput.GetKey(Settings.menuKey);
             
             // External injection check: verify inject.key exists in menu directory
             string injectKeyPath = $"{PluginInfo.BaseDirectory}/Vorx_InjectKey.txt";

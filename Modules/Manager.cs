@@ -153,6 +153,7 @@ namespace Vorx.Modules
                 new Module { name = "Script Settings", method =() => CurrentCategoryName = "Script Settings", isTogglable = false, toolTip = "Opens the settings for the scripts.", legal = true},
 
                 new Module { name = "Soundboard Settings", method =() => CurrentCategoryName = "Soundboard Settings", isTogglable = false, toolTip = "Opens the settings for the soundboard."},
+                new Module { name = "Lyrics Settings", method =() => CurrentCategoryName = "Lyrics Settings", isTogglable = false, toolTip = "Opens the settings for Spotify Lyrics.", legal = true},
                 new Module { name = "Room Settings", method =() => CurrentCategoryName = "Room Settings", isTogglable = false, toolTip = "Opens the settings for the room mods.", legal = true},
                 new Module { name = "Safety Settings", method =() => CurrentCategoryName = "Safety Settings", isTogglable = false, toolTip = "Opens the settings for the safety mods."},
                 new Module { name = "Movement Settings", method =() => CurrentCategoryName = "Movement Settings", isTogglable = false, toolTip = "Opens the settings for the movement mods."},
@@ -636,7 +637,7 @@ namespace Vorx.Modules
 
                 new Module { name = "Join Last Room", method =() => JoinRoom(lastRoom), isTogglable = false, toolTip = "Joins the last room you left.", legal = true},
                 new Module { name = "Join Random", method = JoinRandom, isTogglable = false, toolTip = "Joins a random public room.", legal = true},
-                new Module { name = "Lobby Hopper", enableMethod = Room.EnableLobbyHopper, method = Room.LobbyHopper, toolTip = "Joins a random public room every 30 seconds.", legal = true},
+                new Module { name = "Lobby Hopper", enableMethod = Room.EnableLobbyHopper, method = Room.LobbyHopper, toolTip = "Joins a random public room every 30 seconds while the menu is open.", legal = true},
 
 
 
@@ -694,9 +695,11 @@ namespace Vorx.Modules
                 new Module { name = "Exit Gorilla Tag", aliases = new[] { "Quit Gorilla Tag", "Exit Game", "Quit Game", "Exit App", "Quit App", "LOSERCORE Playlist" }, method = () => Prompt("Are you sure you want to exit Gorilla Tag?", () => { Preferences.Save(); Application.Quit(); }), isTogglable = false, toolTip = "Closes Gorilla Tag.", legal = true},
                 new Module { name = "Restart Gorilla Tag", aliases = new[] { "Restart Game", "Restart App" }, method = () => Prompt("Are you sure you want to restart Gorilla Tag?", Important.RestartGame), isTogglable = false, toolTip = "Restarts Gorilla Tag.", legal = true},
                 new Module { name = "Open Gorilla Tag Folder", method = Important.OpenGorillaTagFolder, isTogglable = false, toolTip = "Opens the folder in which your game is located.", legal = true},
+                new Module { name = "Open External Web Page", aliases = new[] { "External Web Page", "Open Web Page", "Open URL", "Open Website", "Open Link" }, method = Important.OpenExternalWebPage, isTogglable = false, toolTip = "Asks for a web page URL and opens it in your default browser. Leave it blank to open the Vorx GitHub page.", legal = true},
 
                 new Module { name = "Discord RPC", aliases = new[] { "Self Tracker" }, method = Important.DiscordRPC, disableMethod = Important.DisableDiscordRPC, toolTip = "Gives you a indicator on Discord that you are using Vorx.", legal = true},
                 new Module { name = "Media Integration", aliases = new[] { "Spotify" }, enableMethod = Important.EnsureIntegrationProgram, method = Important.MediaIntegration, disableMethod = Important.DisableMediaIntegration, toolTip = "Shows you what media you are watching/listening to in the top left. To switch media, open the menu and use your left joystick.", legal = true},
+                new Module { name = "Spotify Lyrics", aliases = new[] { "Lyrics", "Floating Lyrics", "Song Lyrics" }, settings = "Change Lyric Color", enableMethod = Lyrics.Enable, method = Lyrics.Update, disableMethod = Lyrics.Disable, toolTip = "Shows synced lyrics of the song you are listening to on Spotify, floating around you. Automatically enables Media Integration.", legal = true},
 
                 new Module { name = "Anti Hand Tap", enableMethod =() => HandTaps.enabled = true, disableMethod =() => HandTaps.enabled = false, toolTip = "Stops all hand tap sounds from being played."},
                 new Module { name = "First Person Camera", enableMethod = Important.EnableFPC, postMethod = Important.MoveFPC, disableMethod = Important.DisableFPC, toolTip = "Makes your camera output what you see in VR.", legal = true},
@@ -3241,6 +3244,21 @@ namespace Vorx.Modules
 
                 ButtonHelper.CreateNumeric("Change Soundboard Speed", 0, 100, Mathf.RoundToInt(Fun.soundboardSpeedIndex / 0.05f), Fun.ApplySoundboardSpeed, v => (v * 0.05f).ToString(), "Changes the speed of your sounds.", overlapText: "Change Default Soundboard Speed"),
                 new Module { name = "Disable Local Soundboard", enableMethod =() => Soundboard.disableLocalSoundboard = true, disableMethod =()=> Soundboard.disableLocalSoundboard = false, toolTip = "Decides if you should hear your own soundboards or not." },
+            },
+
+            ["Lyrics Settings"] = new[]
+            {
+                new Module { name = "Exit Lyrics Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns you back to the settings menu.", legal = true},
+
+                ButtonHelper.Create("Change Lyric Color", () => Lyrics.WordColorNames, Lyrics.DefaultColorIndex, Lyrics.ApplyLyricColor, "Changes the color of the floating lyrics. Mint is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Change Lyric Size", 50, 150, Lyrics.DefaultSizePercent, Lyrics.ApplyLyricSize, v => v + "%", "Changes the size of the floating words and the now playing card. 100% is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Change Lyric Opacity", 10, 100, Lyrics.DefaultOpacityPercent, Lyrics.ApplyLyricOpacity, v => v + "%", "Changes how opaque the floating lyrics are. 94% is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Change Lyric Hold Time", 5, 80, Lyrics.DefaultHoldUnits, Lyrics.ApplyLyricHoldTime, v => (v * 0.05f).ToString("0.00") + "s", "Changes how long each floating word stays on screen before fading out. 2.15s is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Change Lyric Distance", 50, 150, Lyrics.DefaultDistancePercent, Lyrics.ApplyLyricDistance, v => v + "%", "Changes how far away from you the floating lyrics appear. 100% is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Change Max Floating Words", 1, 10, Lyrics.DefaultMaxWordsSetting, Lyrics.ApplyMaxFloatingWords, v => v.ToString(), "Changes how many floating words can be visible at once. 5 is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Change Lyric Spread", 10, 80, Lyrics.DefaultSpreadDegrees, Lyrics.ApplyLyricSpread, v => v + " deg", "Changes how far to either side of your view floating words can appear. 42 deg is the default.", legal: true),
+                new Module { name = "Disable Now Playing Card", enableMethod =() => Lyrics.SetTitleCardEnabled(false), disableMethod =() => Lyrics.SetTitleCardEnabled(true), toolTip = "Stops the now playing card with the song title and artist from appearing when a song starts.", legal = true},
+                new Module { name = "Disable Lyric Motion", enableMethod =() => Lyrics.SetMotionEnabled(false), disableMethod =() => Lyrics.SetMotionEnabled(true), toolTip = "Stops floating words from rising into place and drifting while they fade out.", legal = true},
             },
 
             ["Overpowered Settings"] = new[]
