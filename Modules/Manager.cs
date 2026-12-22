@@ -121,6 +121,7 @@ namespace Vorx.Modules
                 new Module { name = "Visual Mods", method =() => CurrentCategoryName = "Visual Mods", isTogglable = false, toolTip = "Opens the visual mods.", legal = true},
                 new Module { name = "Fun Mods", method =() => CurrentCategoryName = "Fun Mods", isTogglable = false, toolTip = "Opens the fun mods.", legal = true},
                 new Module { name = "Phone Mods", method =() => CurrentCategoryName = "Phone Mods", isTogglable = false, toolTip = "Opens the phone mods for doomscrolling TikToks.", legal = true},
+                new Module { name = "Gore Mods", method =() => CurrentCategoryName = "Gore Mods", isTogglable = false, toolTip = "Opens the client-side gore mods for spawning ragdolls, tearing limbs, and using gore weapons.", legal = true},
                 new Module { name = "Seasonal Mods", method =() => CurrentCategoryName = "Seasonal Mods", isTogglable = false, toolTip = "Opens the seasonal mods."},
                 new Module { name = "Regional Mods", method =() => CurrentCategoryName = "Regional Mods", isTogglable = false, toolTip = "Opens the regional mods."},
                 new Module { name = "Holdable Mods", method =() => CurrentCategoryName = "Holdable Mods", isTogglable = false, toolTip = "Opens the holdable mods."},
@@ -156,6 +157,7 @@ namespace Vorx.Modules
                 new Module { name = "Soundboard Settings", method =() => CurrentCategoryName = "Soundboard Settings", isTogglable = false, toolTip = "Opens the settings for the soundboard."},
                 new Module { name = "Lyrics Settings", method =() => CurrentCategoryName = "Lyrics Settings", isTogglable = false, toolTip = "Opens the settings for Spotify Lyrics.", legal = true},
                 new Module { name = "Phone Settings", method =() => CurrentCategoryName = "Phone Settings", isTogglable = false, toolTip = "Opens the settings for the client-side in-game phone cosmetic.", legal = true},
+                new Module { name = "Gore Settings", method =() => CurrentCategoryName = "Gore Settings", isTogglable = false, toolTip = "Opens the settings for the client-side gore, ragdoll, and weapon mods.", legal = true},
                 new Module { name = "Room Settings", method =() => CurrentCategoryName = "Room Settings", isTogglable = false, toolTip = "Opens the settings for the room mods.", legal = true},
                 new Module { name = "Safety Settings", method =() => CurrentCategoryName = "Safety Settings", isTogglable = false, toolTip = "Opens the settings for the safety mods."},
                 new Module { name = "Movement Settings", method =() => CurrentCategoryName = "Movement Settings", isTogglable = false, toolTip = "Opens the settings for the movement mods."},
@@ -2002,6 +2004,20 @@ namespace Vorx.Modules
                 new Module { name = "Notify Phone State", method = Extras.NotifyPhoneState, isTogglable = false, toolTip = "Shows the current state of the in-game phone in a notification.", legal = true},
             },
 
+            ["Gore Mods"] = new[]
+            {
+                new Module { name = "Exit Gore Mods", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page.", legal = true},
+
+                new Module { name = "Spawn Gore Ragdoll", aliases = new[] { "Spawn Ragdoll", "Gore Ragdoll", "Ragdoll Dummy", "Gore Dummy" }, method = Gore.SpawnRagdoll, isTogglable = false, clientSided = true, toolTip = "Spawns a client-side procedural gorilla ragdoll in front of you. Only you can see it. Press grip near a limb and pull to rip it off. Change the look and spawn limit in Gore Settings.", legal = true},
+                new Module { name = "Clear Gore Ragdolls", aliases = new[] { "Remove Ragdolls", "Delete Gore Ragdolls" }, method = Gore.ClearRagdolls, isTogglable = false, clientSided = true, toolTip = "Removes every client-side gore ragdoll you spawned.", legal = true},
+                new Module { name = "Clear Gore Blood and Debris", aliases = new[] { "Clear Blood", "Clear Gore Debris", "Clear Gore Effects" }, method = Gore.ClearBloodAndDebris, isTogglable = false, clientSided = true, toolTip = "Removes all client-side gore blood pools, blood particles, and meat or bone debris.", legal = true},
+                new Module { name = "Tear Nearest Limb", aliases = new[] { "Rip Nearest Limb", "Sever Limb" }, method = Gore.TearNearestLimb, isTogglable = false, clientSided = true, toolTip = "Rips the limb closest to you off the nearest gore ragdoll with blood, debris, and exposed bone.", legal = true},
+                new Module { name = "Tear All Limbs", aliases = new[] { "Rip All Limbs", "Dismember Ragdoll" }, method = Gore.TearAllLimbsFromNearest, isTogglable = false, clientSided = true, toolTip = "Rips both arms, both legs, and the head off the nearest gore ragdoll, leaving the torso and pelvis behind.", legal = true},
+
+                new Module { name = "Gore Weapons", aliases = new[] { "Melee Gore", "Gore Melee", "Ragdoll Weapons", "Gore Cleaver" }, settings = "Change Gore Weapon", enableMethod = Gore.EnableWeapons, method = Gore.UpdateWeapons, disableMethod = Gore.DisableWeapons, clientSided = true, toolTip = "Gives you a client-side melee weapon for tearing apart gore ragdolls. Press trigger or swing your hand fast through a limb to hit it. Change the weapon and hand in Gore Settings. Only you can see it.", legal = true},
+                new Module { name = "Gore Gun", aliases = new[] { "Gore Blaster", "Ragdoll Gun", "Gore Hitscan Gun" }, settings = "Gore Weapon Hand", enableMethod = Gore.EnableGun, method = Gore.UpdateGun, disableMethod = Gore.DisableGun, clientSided = true, toolTip = "Gives you a client-side hitscan gore gun for shooting gore ragdolls. Press trigger to fire at whatever your hand is pointing at. Change which hand holds it in Gore Settings. Only you can see it.", legal = true},
+            },
+
             ["Legacy Mods"] = new[]
             {
                 new Module { name = "Exit Legacy Mods", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page.", legal = true},
@@ -3409,6 +3425,25 @@ namespace Vorx.Modules
                 ButtonHelper.CreateNumeric("Phone Brightness", 10, 100, Phone.DefaultBrightnessPercent, Phone.ApplyBrightness, v => v + "%", "Changes the brightness of the in-game phone screen. 100% is the default.", legal: true),
                 ButtonHelper.CreateNumeric("Phone Scale", 50, 150, Phone.DefaultScalePercent, Phone.ApplyScale, v => v + "%", "Changes the size of the in-game phone in your hand. 100% is the default.", legal: true),
                 ButtonHelper.Create("Change Phone Feed", () => Phone.FeedNames, Phone.DefaultFeedIndex, Phone.ApplyFeed, "Changes which American/English TikTok feed the in-game phone loads. For You is the default.", legal: true),
+            },
+
+            ["Gore Settings"] = new[]
+            {
+                new Module { name = "Exit Gore Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns you back to the settings menu.", legal = true},
+
+                ButtonHelper.CreateNumeric("Max Gore Ragdolls", 1, 8, Gore.DefaultMaxRagdolls, Gore.ApplyMaxRagdolls, v => v.ToString(), "Changes how many gore ragdolls can be alive at once. Spawning more removes the oldest one. 3 is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Gore Intensity", 25, 200, Gore.DefaultIntensityPercent, Gore.ApplyIntensity, v => v + "%", "Changes how much blood and debris gore effects spray. 100% is the default.", legal: true, getStep: () => 5),
+                ButtonHelper.CreateNumeric("Gore Ragdoll Scale", 50, 150, Gore.DefaultScalePercent, Gore.ApplyScale, v => v + "%", "Changes the size of newly spawned gore ragdolls. 100% is the default.", legal: true),
+                ButtonHelper.Create("Change Gore Blood Color", () => Gore.BloodColorNames, Gore.DefaultBloodColorIndex, Gore.ApplyBloodColor, "Changes the color of gore blood, pools, wounds, and blood particles. Classic Red is the default.", legal: true),
+                ButtonHelper.Create("Change Gore Ragdoll Style", () => Gore.StyleNames, Gore.DefaultStyleIndex, Gore.ApplyStyle, "Changes the look of newly spawned gore ragdolls. Gorilla Fur is the default.", legal: true),
+                ButtonHelper.Create("Change Gore Weapon", () => Gore.WeaponNames, Gore.DefaultWeaponIndex, Gore.ApplyWeapon, "Changes which melee weapon is shown and used by Gore Weapons. Cleaver is the default.", legal: true),
+                ButtonHelper.Create("Gore Weapon Hand", () => Gore.WeaponHandNames, Gore.DefaultWeaponHandIndex, Gore.ApplyWeaponHand, "Changes which hand holds Gore Weapons and the Gore Gun. Right Hand is the default.", legal: true),
+
+                new Module { name = "Disable Grab Tearing", aliases = new[] { "Grab Tearing", "Disable Gore Tearing" }, enableMethod =() => Gore.SetGrabTearing(false), disableMethod =() => Gore.SetGrabTearing(true), toolTip = "Stops grip and pull tearing from ripping limbs off gore ragdolls. You can still grab and drag them around.", legal = true},
+                new Module { name = "Disable Blood Particles", aliases = new[] { "Blood Particles", "Disable Gore Particles" }, enableMethod =() => Gore.SetBloodParticles(false), disableMethod =() => Gore.SetBloodParticles(true), toolTip = "Stops gore hits and tears from spraying blood particles.", legal = true},
+                new Module { name = "Disable Blood Pools", aliases = new[] { "Blood Pools", "Disable Gore Pools" }, enableMethod =() => Gore.SetBloodPools(false), disableMethod =() => Gore.SetBloodPools(true), toolTip = "Stops blood pools from forming on the ground under gore ragdolls and severed limbs.", legal = true},
+                new Module { name = "Disable Exposed Bones", aliases = new[] { "Exposed Bones", "Disable Gore Bones" }, enableMethod =() => Gore.SetBones(false), disableMethod =() => Gore.SetBones(true), toolTip = "Hides the exposed bones on severed limbs and stumps while keeping the flesh and blood.", legal = true},
+                new Module { name = "Disable Gore Debris", aliases = new[] { "Gore Debris", "Disable Meat Chunks" }, enableMethod =() => Gore.SetDebris(false), disableMethod =() => Gore.SetDebris(true), toolTip = "Stops meat chunks and bone fragments from flying out when limbs are torn off.", legal = true},
             },
 
             ["Overpowered Settings"] = new[]
