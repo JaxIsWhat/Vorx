@@ -22,6 +22,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
@@ -69,10 +70,43 @@ namespace Vorx.Modules.Categories
         public const int DefaultHoldUnits = 43;
         public const int DefaultDistancePercent = 100;
         public const int DefaultSpreadDegrees = 42;
+        public const int DefaultCasingIndex = 0;
+        public const int DefaultFontIndex = 0;
+        public const int DefaultFontStyleIndex = 0;
+        public const int DefaultOutlineWidthUnits = 20;
+        public const int DefaultOutlineColorIndex = 0;
+        public const int DefaultSyncOffsetMs = 0;
+        public const int DefaultFadeSpeedPercent = 100;
+        public const int DefaultMotionAmountPercent = 100;
+        public const int DefaultTitleHoldUnits = 42;
 
         public static readonly string[] WordColorNames =
         {
             "Mint", "White", "Cyan", "Sky Blue", "Purple", "Pink", "Red", "Orange", "Yellow"
+        };
+
+        public static readonly string[] CasingNames =
+        {
+            "Normal", "UPPERCASE", "lowercase", "Title Case"
+        };
+
+        public static readonly string[] FontNames =
+        {
+            "Menu Font", "Agency FB", "FreeSans", "DejaVu Sans", "Utopium", "Comic Sans",
+            "Cascadia Mono", "Candara", "MS Gothic", "Anton", "SimSun", "Minecraft",
+            "Terminal", "OpenDyslexic", "Taiko", "Liberation Sans", "JetBrains Mono Medium",
+            "JetBrains Mono ExtraBold", "JetBrains Mono Light", "Oriental Chicken", "DiloWorld",
+            "BartKey", "Comfortaa"
+        };
+
+        public static readonly string[] FontStyleNames =
+        {
+            "Menu Font Style", "Normal", "Bold", "Italic", "Bold Italic"
+        };
+
+        public static readonly string[] OutlineColorNames =
+        {
+            "Black", "White", "Mint", "Cyan", "Sky Blue", "Purple", "Pink", "Red", "Orange", "Yellow"
         };
 
         private static readonly Color[] WordColorPalette =
@@ -88,6 +122,20 @@ namespace Vorx.Modules.Categories
             new Color(1f, 0.95f, 0.5f, 1f),
         };
 
+        private static readonly Color[] OutlineColorPalette =
+        {
+            new Color(0f, 0f, 0f, 0.9f),
+            new Color(1f, 1f, 1f, 0.9f),
+            new Color(0.6f, 0.98f, 0.72f, 0.9f),
+            new Color(0.45f, 0.93f, 1f, 0.9f),
+            new Color(0.52f, 0.74f, 1f, 0.9f),
+            new Color(0.8f, 0.62f, 1f, 0.9f),
+            new Color(1f, 0.62f, 0.86f, 0.9f),
+            new Color(1f, 0.56f, 0.56f, 0.9f),
+            new Color(1f, 0.75f, 0.45f, 0.9f),
+            new Color(1f, 0.95f, 0.5f, 0.9f),
+        };
+
         private static readonly Color TitleColor = new Color(0.96f, 0.98f, 1f, 1f);
 
         private static Color wordColor = WordColorPalette[DefaultColorIndex];
@@ -101,6 +149,15 @@ namespace Vorx.Modules.Categories
         private static float maxYawOffset = DefaultMaxYawOffset;
         private static bool showTitleCard = true;
         private static bool motionEnabled = true;
+        private static int casingIndex = DefaultCasingIndex;
+        private static int lyricFontIndex = DefaultFontIndex;
+        private static int lyricFontStyleIndex = DefaultFontStyleIndex;
+        private static float lyricOutlineWidth = DefaultOutlineWidthUnits * 0.01f;
+        private static Color lyricOutlineColor = OutlineColorPalette[DefaultOutlineColorIndex];
+        private static int syncOffsetMs = DefaultSyncOffsetMs;
+        private static float fadeSpeedScale = 1f;
+        private static float motionAmount = 1f;
+        private static float titleHoldTime = TitleHoldTime;
         private static readonly Regex TimestampRegex = new Regex(@"\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]", RegexOptions.Compiled);
         private static readonly Regex WordTimestampRegex = new Regex(@"<(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?>", RegexOptions.Compiled);
         private static readonly Regex VoiceTagRegex = new Regex(@"\{[^}]*\}", RegexOptions.Compiled);
@@ -223,6 +280,7 @@ namespace Vorx.Modules.Categories
             public float BaseFontSize = DefaultWordFontSize;
             public int FallbackChars;
             public int FallbackLines = 1;
+            public string BaseText = "";
         }
 
         private static readonly List<Floater> floaters = new List<Floater>();
@@ -315,13 +373,7 @@ namespace Vorx.Modules.Categories
                 if (!floater.Active || floater.Text == null)
                     continue;
 
-                float fontSize = floater.IsTitle ? floater.BaseFontSize * lyricSizeScale : wordFontSize;
-                floater.Text.SafeSetFontSize(fontSize);
-                int fallbackChars = floater.FallbackChars > 0 ? floater.FallbackChars : Mathf.Max(1, floater.Text.text.Length);
-                int fallbackLines = floater.FallbackLines > 0 ? floater.FallbackLines : 1;
-                Vector2 preferred = PreferredSize(floater.Text, floater.Text.text, fontSize, fallbackChars, fallbackLines);
-                floater.WidthWorld = Mathf.Max(0.1f, preferred.x * floater.WorldScale);
-                floater.HeightWorld = Mathf.Max(0.1f, preferred.y * floater.WorldScale);
+                RefreshFloaterLayout(floater);
             }
         }
 
@@ -354,6 +406,151 @@ namespace Vorx.Modules.Categories
 
         public static void ApplyLyricSpread(int degrees) =>
             maxYawOffset = Mathf.Clamp(degrees, 10, 80);
+
+        public static void ApplyLyricCasing(int index)
+        {
+            casingIndex = Mathf.Clamp(index, 0, CasingNames.Length - 1);
+            foreach (Floater floater in floaters)
+            {
+                if (!floater.Active || floater.Text == null)
+                    continue;
+
+                floater.Text.SafeSetText(ApplyCasing(floater.BaseText ?? ""));
+                RefreshFloaterLayout(floater);
+            }
+        }
+
+        public static void ApplyLyricFont(int index)
+        {
+            lyricFontIndex = Mathf.Clamp(index, 0, FontNames.Length - 1);
+            foreach (Floater floater in floaters)
+            {
+                if (!floater.Active || floater.Text == null)
+                    continue;
+
+                floater.Text.SafeSetFont(GetLyricFont());
+                RefreshFloaterLayout(floater);
+            }
+
+            if (statusText != null)
+                statusText.SafeSetFont(GetLyricFont());
+        }
+
+        public static void ApplyLyricFontStyle(int index)
+        {
+            lyricFontStyleIndex = Mathf.Clamp(index, 0, FontStyleNames.Length - 1);
+            foreach (Floater floater in floaters)
+            {
+                if (!floater.Active || floater.Text == null)
+                    continue;
+
+                floater.Text.SafeSetFontStyle(GetLyricFontStyle());
+                RefreshFloaterLayout(floater);
+            }
+
+            if (statusText != null)
+                statusText.SafeSetFontStyle(GetLyricFontStyle());
+        }
+
+        public static void ApplyLyricOutlineWidth(int units)
+        {
+            lyricOutlineWidth = Mathf.Clamp(units, 0, 100) * 0.01f;
+            ApplyOutlineToAll();
+        }
+
+        public static void ApplyLyricOutlineColor(int index)
+        {
+            lyricOutlineColor = OutlineColorPalette[Mathf.Clamp(index, 0, OutlineColorPalette.Length - 1)];
+            ApplyOutlineToAll();
+        }
+
+        public static void ApplyLyricSyncOffset(int milliseconds) =>
+            syncOffsetMs = Mathf.Clamp(milliseconds, -500, 500);
+
+        public static void ApplyLyricFadeSpeed(int percent) =>
+            fadeSpeedScale = Mathf.Clamp(percent, 50, 200) / 100f;
+
+        public static void ApplyLyricMotionAmount(int percent) =>
+            motionAmount = Mathf.Clamp(percent, 0, 200) / 100f;
+
+        public static void ApplyTitleCardHoldTime(int units)
+        {
+            titleHoldTime = Mathf.Clamp(units, 0, 100) * 0.1f;
+            foreach (Floater floater in floaters)
+            {
+                if (floater.Active && floater.IsTitle && floater.LeaveTime < 0f)
+                    floater.HoldTime = titleHoldTime;
+            }
+        }
+
+        private static TMP_FontAsset GetLyricFont()
+        {
+            if (lyricFontIndex > 0)
+            {
+                TMP_FontAsset font = GetFont(lyricFontIndex - 1);
+                if (font != null)
+                    return font;
+            }
+
+            return activeFont != null ? activeFont : LiberationSans;
+        }
+
+        private static FontStyles GetLyricFontStyle() =>
+            lyricFontStyleIndex > 0 ? GetFontStyle(lyricFontStyleIndex - 1) : activeFontStyle;
+
+        private static string ApplyCasing(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return "";
+
+            switch (casingIndex)
+            {
+                case 1: return text.ToUpperInvariant();
+                case 2: return text.ToLowerInvariant();
+                case 3: return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(text.ToLowerInvariant());
+                default: return text;
+            }
+        }
+
+        private static void ApplyOutline(TextMeshPro text)
+        {
+            if (text == null)
+                return;
+
+            if (Mathf.Abs(text.outlineWidth - lyricOutlineWidth) < 0.00001f && text.outlineColor == lyricOutlineColor)
+                return;
+
+            text.outlineWidth = lyricOutlineWidth;
+            text.outlineColor = lyricOutlineColor;
+            text.UpdateMeshPadding();
+            text.SetAllDirty();
+        }
+
+        private static void ApplyOutlineToAll()
+        {
+            foreach (Floater floater in floaters)
+            {
+                if (floater.Active && floater.Text != null)
+                    ApplyOutline(floater.Text);
+            }
+
+            if (statusText != null)
+                ApplyOutline(statusText);
+        }
+
+        private static void RefreshFloaterLayout(Floater floater)
+        {
+            if (floater == null || floater.Text == null)
+                return;
+
+            float fontSize = floater.IsTitle ? floater.BaseFontSize * lyricSizeScale : wordFontSize;
+            floater.Text.SafeSetFontSize(fontSize);
+            int fallbackChars = floater.FallbackChars > 0 ? floater.FallbackChars : Mathf.Max(1, floater.Text.text.Length);
+            int fallbackLines = floater.FallbackLines > 0 ? floater.FallbackLines : 1;
+            Vector2 preferred = PreferredSize(floater.Text, floater.Text.text, fontSize, fallbackChars, fallbackLines);
+            floater.WidthWorld = Mathf.Max(0.1f, preferred.x * floater.WorldScale);
+            floater.HeightWorld = Mathf.Max(0.1f, preferred.y * floater.WorldScale);
+        }
 
         public static void SetTitleCardEnabled(bool enabled)
         {
@@ -468,7 +665,7 @@ namespace Vorx.Modules.Categories
                 return;
             }
 
-            float song = Important.ElapsedTime;
+            float song = Important.ElapsedTime + syncOffsetMs / 1000f;
             if (hasLastSongPosition && song < lastSongPosition - 1.5f)
                 spawnedWords.Clear();
             lastSongPosition = song;
@@ -940,7 +1137,7 @@ namespace Vorx.Modules.Categories
             floater.BaseFontSize = fontSize;
             floater.FallbackChars = longest;
             floater.FallbackLines = 3;
-            Vector2 preferred = PreferredSize(floater.Text, text, fontSize, longest, 3);
+            Vector2 preferred = PreferredSize(floater.Text, floater.Text.text, fontSize, longest, 3);
             float worldWidth = preferred.x * playerScale;
             float worldHeight = preferred.y * playerScale;
 
@@ -968,7 +1165,7 @@ namespace Vorx.Modules.Categories
             floater.WidthWorld = worldWidth;
             floater.HeightWorld = worldHeight;
             floater.BornTime = now;
-            floater.HoldTime = TitleHoldTime;
+            floater.HoldTime = titleHoldTime;
             floater.LeaveTime = -1f;
             floater.YawOffset = 0f;
             floater.Active = true;
@@ -993,7 +1190,7 @@ namespace Vorx.Modules.Categories
                 wordScale *= Mathf.Clamp(12f / word.Length, 0.65f, 1f);
 
             float worldScale = playerScale * wordScale;
-            Vector2 preferred = PreferredSize(floater.Text, word, wordFontSize, word.Length, 1);
+            Vector2 preferred = PreferredSize(floater.Text, floater.Text.text, wordFontSize, word.Length, 1);
             float worldWidth = Mathf.Max(0.1f, preferred.x * worldScale);
             float worldHeight = Mathf.Max(0.1f, preferred.y * worldScale);
 
@@ -1100,7 +1297,7 @@ namespace Vorx.Modules.Categories
             {
                 if (!floater.Active)
                     continue;
-                if (floater.LeaveTime >= 0f && now - floater.LeaveTime > FadeOutTime * 0.6f)
+                if (floater.LeaveTime >= 0f && now - floater.LeaveTime > (FadeOutTime / Mathf.Max(0.01f, fadeSpeedScale)) * 0.6f)
                     continue;
                 visibleScratch.Add(floater);
             }
@@ -1192,20 +1389,22 @@ namespace Vorx.Modules.Categories
                 if (!floater.Active)
                     continue;
 
+                float fadeInTime = FadeInTime / Mathf.Max(0.01f, fadeSpeedScale);
+                float fadeOutTime = FadeOutTime / Mathf.Max(0.01f, fadeSpeedScale);
                 float age = now - floater.BornTime;
-                if (floater.LeaveTime < 0f && age > FadeInTime + floater.HoldTime)
+                if (floater.LeaveTime < 0f && age > fadeInTime + floater.HoldTime)
                     floater.LeaveTime = now;
 
                 float outT = floater.LeaveTime < 0f
                     ? 0f
-                    : Mathf.Clamp01((now - floater.LeaveTime) / FadeOutTime);
+                    : Mathf.Clamp01((now - floater.LeaveTime) / fadeOutTime);
                 if (outT >= 1f)
                 {
                     DeactivateFloater(floater);
                     continue;
                 }
 
-                float inT = Mathf.Clamp01(age / FadeInTime);
+                float inT = Mathf.Clamp01(age / fadeInTime);
                 float inEase = OutCubic(inT);
                 float fadeOut = InOutSine(outT);
                 float alpha = floater.Opacity * inEase * (1f - fadeOut);
@@ -1217,8 +1416,9 @@ namespace Vorx.Modules.Categories
                     continue;
                 }
 
-                float lift = motionEnabled
-                    ? (-(1f - OutQuint(inT)) * RiseBlocks
+                float motion = motionEnabled ? motionAmount : 0f;
+                float lift = motion > 0f
+                    ? motion * (-(1f - OutQuint(inT)) * RiseBlocks
                         + fadeOut * RiseBlocks
                         + Mathf.Sin(age * 1.2f + floater.YawOffset) * DriftBlocks) * floater.WorldScale
                     : 0f;
@@ -1227,7 +1427,7 @@ namespace Vorx.Modules.Categories
                 transform.position = floater.WorldPosition + Vector3.up * lift;
                 transform.rotation = floater.WorldRotation;
 
-                float scale = floater.WorldScale * (0.9f + 0.1f * inEase) * (1f + (motionEnabled ? 0.05f * fadeOut : 0f));
+                float scale = floater.WorldScale * (0.9f + 0.1f * inEase) * (1f + 0.05f * motion * fadeOut);
                 transform.localScale = new Vector3(scale, scale, scale);
 
                 if (floater.Renderer != null && !floater.Renderer.enabled)
@@ -1241,18 +1441,20 @@ namespace Vorx.Modules.Categories
                     floater.LastAlpha = alpha;
                 }
 
-                floater.Text.SafeSetFont(activeFont);
-                floater.Text.SafeSetFontStyle(activeFontStyle);
+                floater.Text.SafeSetFont(GetLyricFont());
+                floater.Text.SafeSetFontStyle(GetLyricFontStyle());
             }
         }
 
         private static void ConfigureText(Floater floater, string text, float fontSize, Color color, float opacity)
         {
-            floater.Text.SafeSetFont(activeFont);
-            floater.Text.SafeSetFontStyle(activeFontStyle);
+            floater.BaseText = text;
+            floater.Text.SafeSetFont(GetLyricFont());
+            floater.Text.SafeSetFontStyle(GetLyricFontStyle());
             floater.Text.SafeSetFontSize(fontSize);
             floater.Text.richText = false;
-            floater.Text.SafeSetText(text);
+            ApplyOutline(floater.Text);
+            floater.Text.SafeSetText(ApplyCasing(text));
             floater.Text.color = new Color(color.r, color.g, color.b, 0f);
             floater.LastAlpha = 0f;
             floater.Opacity = opacity;
@@ -1280,8 +1482,9 @@ namespace Vorx.Modules.Categories
             transform.localScale = Vector3.one * scale;
             transform.rotation = Quaternion.LookRotation(forward, camera.transform.up);
 
-            statusText.SafeSetFont(activeFont);
-            statusText.SafeSetFontStyle(activeFontStyle);
+            statusText.SafeSetFont(GetLyricFont());
+            statusText.SafeSetFontStyle(GetLyricFontStyle());
+            ApplyOutline(statusText);
             statusText.SafeSetText(statusMessage);
 
             Color color = new Color(1f, 1f, 1f, 0.72f);
@@ -1320,10 +1523,9 @@ namespace Vorx.Modules.Categories
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Overflow;
             text.color = new Color(1f, 1f, 1f, 0.72f);
-            text.SafeSetFont(activeFont);
-            text.SafeSetFontStyle(activeFontStyle);
-            text.outlineWidth = 0.2f;
-            text.outlineColor = new Color(0f, 0f, 0f, 0.9f);
+            text.SafeSetFont(GetLyricFont());
+            text.SafeSetFontStyle(GetLyricFontStyle());
+            ApplyOutline(text);
             text.text = statusMessage;
 
             statusText = text;
@@ -1348,10 +1550,9 @@ namespace Vorx.Modules.Categories
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Overflow;
             text.color = new Color(1f, 1f, 1f, 0f);
-            text.SafeSetFont(activeFont);
-            text.SafeSetFontStyle(activeFontStyle);
-            text.outlineWidth = 0.2f;
-            text.outlineColor = new Color(0f, 0f, 0f, 0.9f);
+            text.SafeSetFont(GetLyricFont());
+            text.SafeSetFontStyle(GetLyricFontStyle());
+            ApplyOutline(text);
             text.text = "";
             go.SetActive(false);
 
