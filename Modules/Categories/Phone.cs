@@ -50,18 +50,28 @@ namespace Vorx.Modules.Categories
 
         private const int RenderWidth = 720;
         private const int RenderHeight = 1280;
-        private const float ScreenWidthUnits = 0.28f;
+        private const float ScreenWidthUnits = 0.09f;
         private const float ScreenHeightUnits = ScreenWidthUnits * RenderHeight / RenderWidth;
         private const int MaxCacheFiles = 60;
         private const long MaxCacheBytes = 350L * 1024L * 1024L;
         private const long MinVideoBytes = 1024L;
 
-        private const float PhoneUpOffsetFraction = 0.46f;
-        private const float PhoneForwardOffset = 0.028f;
-        private const float TouchHorizontalPadding = 0.018f;
-        private const float TouchVerticalPadding = 0.018f;
-        private const float TouchFrontDepth = 0.05f;
-        private const float TouchBackDepth = 0.02f;
+        private const float PhoneBodyThickness = 0.010f;
+        private const float PhoneBezelSide = 0.006f;
+        private const float PhoneBezelVertical = 0.009f;
+        private const float PhoneCornerRadius = 0.011f;
+        private const float PhoneCameraIslandSize = 0.034f;
+        private const float PhoneCameraIslandThickness = 0.0024f;
+        private const float PhoneCameraLensThickness = 0.0018f;
+        private const float PhoneRearExtent = PhoneBodyThickness * 0.5f + PhoneCameraIslandThickness + PhoneCameraLensThickness;
+        // Distance from the palm.01 bone origin to the grip surface, and the gap left between that surface and the rear-most point of the phone.
+        private const float PhonePalmSurfaceOffset = 0.042f;
+        private const float PhonePalmSurfaceGap = 0.002f;
+        private const float PhonePalmYOffset = 0.048f;
+        private const float TouchHorizontalPadding = 0.006f;
+        private const float TouchVerticalPadding = 0.006f;
+        private const float TouchFrontDepth = 0.035f;
+        private const float TouchBackDepth = 0.010f;
         private const float SwipeDistanceFraction = 0.16f;
         private const float SwipeCooldown = 0.28f;
 
@@ -117,7 +127,12 @@ namespace Vorx.Modules.Categories
         private static GameObject screenGo;
         private static RenderTexture renderTexture;
         private static Material screenMaterial;
-        private static Material frameMaterial;
+        private static Material bodyMaterial;
+        private static Material trimMaterial;
+        private static Material lensMaterial;
+        private static Material flashMaterial;
+        private static Mesh bodyMesh;
+        private static Mesh cameraIslandMesh;
         private static VideoPlayer videoPlayer;
         private static AudioSource audioSource;
         private static TextMeshPro statusText;
@@ -133,7 +148,6 @@ namespace Vorx.Modules.Categories
         private static Vector3 touchLastLocal;
         private static bool touchSwiped;
         private static float lastSwipeTime = -100f;
-        private static bool renderHookActive;
 
         private static string statusMessage = "";
         private static string lastShownStatus = null;
@@ -199,13 +213,11 @@ namespace Vorx.Modules.Categories
             try
             {
                 SetupScene();
-                HookRender();
             }
             catch (Exception exception)
             {
                 Logs.Debug(exception);
                 active = false;
-                UnhookRender();
                 DestroyScene();
                 Notifications.SendFormat("red", "PHONE", "Could not create the in-game phone.");
                 return;
@@ -250,7 +262,6 @@ namespace Vorx.Modules.Categories
             lastLeftSecondary = false;
             joystickLatched = false;
             ResetTouch();
-            UnhookRender();
             DestroyScene();
         }
 
@@ -1182,27 +1193,60 @@ namespace Vorx.Modules.Categories
 
             sceneRoot = new GameObject("Vorx_InGamePhone");
 
-            Shader frameShader = Vorx.Extensions.GameObj.FindShader("Universal Render Pipeline/Unlit")
+            float bodyWidth = ScreenWidthUnits + PhoneBezelSide * 2f;
+            float bodyHeight = ScreenHeightUnits + PhoneBezelVertical * 2f;
+            float halfThickness = PhoneBodyThickness * 0.5f;
+            float screenZ = -halfThickness - 0.0005f;
+
+            Shader bodyShader = Vorx.Extensions.GameObj.FindShader("Universal Render Pipeline/Lit")
+                ?? Vorx.Extensions.GameObj.FindShader("Universal Render Pipeline/Simple Lit")
+                ?? Vorx.Extensions.GameObj.FindShader("Universal Render Pipeline/Unlit")
                 ?? Vorx.Extensions.GameObj.FindShader("Unlit/Color")
                 ?? Vorx.Extensions.GameObj.FindShader("Sprites/Default");
-            frameMaterial = new Material(frameShader);
-            SetMaterialColor(frameMaterial, new Color(0.02f, 0.02f, 0.025f, 1f));
+            bodyMaterial = CreatePhoneMaterial(bodyShader, new Color(0.055f, 0.058f, 0.07f, 1f), 0.35f, 0.55f);
+            trimMaterial = CreatePhoneMaterial(bodyShader, new Color(0.16f, 0.17f, 0.2f, 1f), 0.65f, 0.7f);
+            lensMaterial = CreatePhoneMaterial(bodyShader, new Color(0.01f, 0.014f, 0.024f, 1f), 0.2f, 0.9f);
+            flashMaterial = CreatePhoneMaterial(bodyShader, new Color(0.62f, 0.59f, 0.5f, 1f), 0.1f, 0.4f);
 
-            GameObject frameGo = new GameObject("Frame");
-            frameGo.transform.SetParent(sceneRoot.transform, false);
-            frameGo.transform.localPosition = new Vector3(0f, 0f, 0.004f);
-            frameGo.transform.localScale = new Vector3(ScreenWidthUnits + 0.024f, ScreenHeightUnits + 0.032f, 1f);
-            MeshFilter frameFilter = frameGo.AddComponent<MeshFilter>();
-            frameFilter.mesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
-            MeshRenderer frameRenderer = frameGo.AddComponent<MeshRenderer>();
-            frameRenderer.material = frameMaterial;
+            bodyMesh = CreateRoundedBoxMesh("Vorx_PhoneBodyMesh", bodyWidth, bodyHeight, PhoneBodyThickness, PhoneCornerRadius, 6);
+            CreateMeshPart("Body", bodyMesh, bodyMaterial, Vector3.zero, Quaternion.identity, Vector3.one);
+
+            CreateBoxPart("Earpiece", new Vector3(0f, bodyHeight * 0.5f - 0.0045f, screenZ - 0.0002f),
+                new Vector3(0.014f, 0.0014f, 0.0006f), Quaternion.identity, lensMaterial);
+            CreateCylinderPart("FrontCamera", new Vector3(0.026f, bodyHeight * 0.5f - 0.0045f, screenZ - 0.0001f),
+                0.0026f, 0.0006f, lensMaterial);
+
+            CreateBoxPart("PowerButton", new Vector3(bodyWidth * 0.5f + 0.0006f, 0.018f, 0f),
+                new Vector3(0.0018f, 0.028f, 0.0045f), Quaternion.identity, trimMaterial);
+            CreateBoxPart("VolumeUp", new Vector3(-bodyWidth * 0.5f - 0.0006f, 0.034f, 0f),
+                new Vector3(0.0018f, 0.015f, 0.0045f), Quaternion.identity, trimMaterial);
+            CreateBoxPart("VolumeDown", new Vector3(-bodyWidth * 0.5f - 0.0006f, 0.014f, 0f),
+                new Vector3(0.0018f, 0.015f, 0.0045f), Quaternion.identity, trimMaterial);
+            CreateBoxPart("BottomPort", new Vector3(0f, -bodyHeight * 0.5f - 0.0002f, 0f),
+                new Vector3(0.008f, 0.0010f, 0.0030f), Quaternion.identity, lensMaterial);
+
+            float islandX = -bodyWidth * 0.5f + 0.006f + PhoneCameraIslandSize * 0.5f;
+            float islandY = bodyHeight * 0.5f - 0.006f - PhoneCameraIslandSize * 0.5f;
+            float islandZ = halfThickness + PhoneCameraIslandThickness * 0.5f;
+            cameraIslandMesh = CreateRoundedBoxMesh("Vorx_PhoneCameraIslandMesh", PhoneCameraIslandSize, PhoneCameraIslandSize,
+                PhoneCameraIslandThickness, PhoneCameraIslandSize * 0.24f, 4);
+            CreateMeshPart("CameraIsland", cameraIslandMesh, bodyMaterial, new Vector3(islandX, islandY, islandZ),
+                Quaternion.identity, Vector3.one);
+
+            float lensZ = islandZ + PhoneCameraIslandThickness * 0.5f + PhoneCameraLensThickness * 0.5f;
+            CreateCylinderPart("CameraLens1", new Vector3(islandX - 0.0068f, islandY + 0.0068f, lensZ),
+                0.0125f, PhoneCameraLensThickness, lensMaterial);
+            CreateCylinderPart("CameraLens2", new Vector3(islandX + 0.0068f, islandY - 0.0068f, lensZ),
+                0.0125f, PhoneCameraLensThickness, lensMaterial);
+            CreateCylinderPart("CameraFlash", new Vector3(islandX + 0.0105f, islandY + 0.0105f, lensZ + 0.0001f),
+                0.0052f, 0.0010f, flashMaterial);
 
             screenGo = new GameObject("Screen");
             screenGo.transform.SetParent(sceneRoot.transform, false);
-            screenGo.transform.localPosition = Vector3.zero;
+            screenGo.transform.localPosition = new Vector3(0f, 0f, screenZ);
             screenGo.transform.localScale = new Vector3(ScreenWidthUnits, ScreenHeightUnits, 1f);
             MeshFilter screenFilter = screenGo.AddComponent<MeshFilter>();
-            screenFilter.mesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+            screenFilter.sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
             MeshRenderer screenRenderer = screenGo.AddComponent<MeshRenderer>();
 
             Shader screenShader = Vorx.Extensions.GameObj.FindShader("Universal Render Pipeline/Unlit")
@@ -1212,7 +1256,7 @@ namespace Vorx.Modules.Categories
             screenMaterial.mainTexture = renderTexture;
             if (screenMaterial.HasProperty("_BaseMap"))
                 screenMaterial.SetTexture("_BaseMap", renderTexture);
-            screenRenderer.material = screenMaterial;
+            screenRenderer.sharedMaterial = screenMaterial;
             ApplyScreenBrightness();
 
             videoPlayer = sceneRoot.AddComponent<VideoPlayer>();
@@ -1241,8 +1285,167 @@ namespace Vorx.Modules.Categories
             videoPlayer.errorReceived += OnVideoError;
             videoPlayer.prepareCompleted += OnVideoPrepared;
 
-            statusText = CreatePhoneText("Status", 0.026f, new Vector3(0f, 0.02f, -0.012f), TextAlignmentOptions.Center);
-            descText = CreatePhoneText("Description", 0.017f, new Vector3(0f, -0.16f, -0.012f), TextAlignmentOptions.Top);
+            float textZ = screenZ - 0.0006f;
+            statusText = CreatePhoneText("Status", ScreenWidthUnits * 0.093f,
+                new Vector3(0f, ScreenHeightUnits * 0.04f, textZ), TextAlignmentOptions.Center);
+            descText = CreatePhoneText("Description", ScreenWidthUnits * 0.061f,
+                new Vector3(0f, -ScreenHeightUnits * 0.321f, textZ), TextAlignmentOptions.Top);
+        }
+
+        private static Material CreatePhoneMaterial(Shader shader, Color color, float metallic, float smoothness)
+        {
+            Material material = new Material(shader);
+            SetMaterialColor(material, color);
+            if (material.HasProperty("_Metallic"))
+                material.SetFloat("_Metallic", metallic);
+            if (material.HasProperty("_Smoothness"))
+                material.SetFloat("_Smoothness", smoothness);
+            if (material.HasProperty("_Glossiness"))
+                material.SetFloat("_Glossiness", smoothness);
+            return material;
+        }
+
+        private static GameObject CreateMeshPart(string name, Mesh mesh, Material material, Vector3 localPosition,
+            Quaternion localRotation, Vector3 localScale)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(sceneRoot.transform, false);
+            go.transform.localPosition = localPosition;
+            go.transform.localRotation = localRotation;
+            go.transform.localScale = localScale;
+            MeshFilter filter = go.AddComponent<MeshFilter>();
+            filter.sharedMesh = mesh;
+            MeshRenderer renderer = go.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            return go;
+        }
+
+        private static GameObject CreateBoxPart(string name, Vector3 localPosition, Vector3 localScale,
+            Quaternion localRotation, Material material)
+        {
+            return CreateMeshPart(name, Resources.GetBuiltinResource<Mesh>("Cube.fbx"), material,
+                localPosition, localRotation, localScale);
+        }
+
+        private static GameObject CreateCylinderPart(string name, Vector3 localPosition, float diameter, float thickness,
+            Material material)
+        {
+            return CreateMeshPart(name, Resources.GetBuiltinResource<Mesh>("Cylinder.fbx"), material,
+                localPosition, Quaternion.Euler(90f, 0f, 0f), new Vector3(diameter, thickness * 0.5f, diameter));
+        }
+
+        private static Mesh CreateRoundedBoxMesh(string name, float width, float height, float depth,
+            float radius, int cornerSegments)
+        {
+            float halfWidth = width * 0.5f;
+            float halfHeight = height * 0.5f;
+            float halfDepth = depth * 0.5f;
+            radius = Mathf.Clamp(radius, 0.0001f, Mathf.Min(halfWidth, halfHeight) - 0.0001f);
+            cornerSegments = Mathf.Max(2, cornerSegments);
+
+            List<Vector2> outline = new List<Vector2>();
+            List<Vector2> outlineNormals = new List<Vector2>();
+            Vector2[] centers =
+            {
+                new Vector2(halfWidth - radius, -halfHeight + radius),
+                new Vector2(halfWidth - radius, halfHeight - radius),
+                new Vector2(-halfWidth + radius, halfHeight - radius),
+                new Vector2(-halfWidth + radius, -halfHeight + radius),
+            };
+            float[] startAngles = { -90f, 0f, 90f, 180f };
+            for (int corner = 0; corner < 4; corner++)
+            {
+                for (int segment = 0; segment <= cornerSegments; segment++)
+                {
+                    float angle = (startAngles[corner] + 90f * segment / cornerSegments) * Mathf.Deg2Rad;
+                    Vector2 normal = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    outline.Add(centers[corner] + normal * radius);
+                    outlineNormals.Add(normal);
+                }
+            }
+
+            int count = outline.Count;
+            List<Vector3> vertices = new List<Vector3>(4 * count + count * 2);
+            List<Vector3> normals = new List<Vector3>(4 * count + count * 2);
+            List<Vector2> uvs = new List<Vector2>(4 * count + count * 2);
+            List<int> triangles = new List<int>();
+
+            // Front face (local -Z).
+            int frontCenter = vertices.Count;
+            vertices.Add(new Vector3(0f, 0f, -halfDepth));
+            normals.Add(Vector3.back);
+            uvs.Add(new Vector2(0.5f, 0.5f));
+            int frontRimStart = vertices.Count;
+            for (int i = 0; i < count; i++)
+            {
+                vertices.Add(new Vector3(outline[i].x, outline[i].y, -halfDepth));
+                normals.Add(Vector3.back);
+                uvs.Add(new Vector2(outline[i].x / width + 0.5f, outline[i].y / height + 0.5f));
+            }
+            for (int i = 0; i < count; i++)
+            {
+                int next = (i + 1) % count;
+                triangles.Add(frontCenter);
+                triangles.Add(frontRimStart + next);
+                triangles.Add(frontRimStart + i);
+            }
+
+            // Back face (local +Z).
+            int backCenter = vertices.Count;
+            vertices.Add(new Vector3(0f, 0f, halfDepth));
+            normals.Add(Vector3.forward);
+            uvs.Add(new Vector2(0.5f, 0.5f));
+            int backRimStart = vertices.Count;
+            for (int i = 0; i < count; i++)
+            {
+                vertices.Add(new Vector3(outline[i].x, outline[i].y, halfDepth));
+                normals.Add(Vector3.forward);
+                uvs.Add(new Vector2(outline[i].x / width + 0.5f, outline[i].y / height + 0.5f));
+            }
+            for (int i = 0; i < count; i++)
+            {
+                int next = (i + 1) % count;
+                triangles.Add(backCenter);
+                triangles.Add(backRimStart + i);
+                triangles.Add(backRimStart + next);
+            }
+
+            // Rounded side wall.
+            for (int i = 0; i < count; i++)
+            {
+                int next = (i + 1) % count;
+                int baseIndex = vertices.Count;
+                Vector2 normalA = outlineNormals[i];
+                Vector2 normalB = outlineNormals[next];
+
+                vertices.Add(new Vector3(outline[i].x, outline[i].y, -halfDepth));
+                vertices.Add(new Vector3(outline[next].x, outline[next].y, -halfDepth));
+                vertices.Add(new Vector3(outline[next].x, outline[next].y, halfDepth));
+                vertices.Add(new Vector3(outline[i].x, outline[i].y, halfDepth));
+                normals.Add(new Vector3(normalA.x, normalA.y, 0f));
+                normals.Add(new Vector3(normalB.x, normalB.y, 0f));
+                normals.Add(new Vector3(normalB.x, normalB.y, 0f));
+                normals.Add(new Vector3(normalA.x, normalA.y, 0f));
+                uvs.Add(new Vector2((float)i / count, 0f));
+                uvs.Add(new Vector2((float)(i + 1) / count, 0f));
+                uvs.Add(new Vector2((float)(i + 1) / count, 1f));
+                uvs.Add(new Vector2((float)i / count, 1f));
+
+                triangles.Add(baseIndex);
+                triangles.Add(baseIndex + 1);
+                triangles.Add(baseIndex + 2);
+                triangles.Add(baseIndex);
+                triangles.Add(baseIndex + 2);
+                triangles.Add(baseIndex + 3);
+            }
+
+            Mesh mesh = new Mesh { name = name };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         private static TextMeshPro CreatePhoneText(string name, float fontSize, Vector3 localPosition, TextAlignmentOptions alignment)
@@ -1315,11 +1518,18 @@ namespace Vorx.Modules.Categories
                 screenMaterial = null;
             }
 
-            if (frameMaterial != null)
-            {
-                Object.Destroy(frameMaterial);
-                frameMaterial = null;
-            }
+            DestroyPhoneAsset(bodyMaterial);
+            bodyMaterial = null;
+            DestroyPhoneAsset(trimMaterial);
+            trimMaterial = null;
+            DestroyPhoneAsset(lensMaterial);
+            lensMaterial = null;
+            DestroyPhoneAsset(flashMaterial);
+            flashMaterial = null;
+            DestroyPhoneAsset(bodyMesh);
+            bodyMesh = null;
+            DestroyPhoneAsset(cameraIslandMesh);
+            cameraIslandMesh = null;
 
             if (renderTexture != null)
             {
@@ -1335,6 +1545,15 @@ namespace Vorx.Modules.Categories
 
                 renderTexture = null;
             }
+        }
+
+        private static void DestroyPhoneAsset(Object asset)
+        {
+            if (asset == null)
+                return;
+
+            try { Object.Destroy(asset); }
+            catch (Exception exception) { Logs.Debug(exception); }
         }
 
         private static void SetMaterialColor(Material material, Color color)
@@ -1576,27 +1795,80 @@ namespace Vorx.Modules.Categories
             lastLeftSecondary = leftSecondary;
         }
 
+        private static Transform FindPalmTransform(Transform source, bool leftHand)
+        {
+            if (source == null)
+                return null;
+
+            string palmName = leftHand ? "palm.01.L" : "palm.01.R";
+            if (source.name.StartsWith("palm.", StringComparison.OrdinalIgnoreCase))
+                return source;
+
+            Transform palm = source.Find(palmName);
+            if (palm != null)
+                return palm;
+
+            for (int i = 0; i < source.childCount; i++)
+            {
+                Transform child = source.GetChild(i);
+                if (child != null && child.name.Equals(palmName, StringComparison.OrdinalIgnoreCase))
+                    return child;
+            }
+
+            for (int i = 0; i < source.childCount; i++)
+            {
+                Transform child = source.GetChild(i);
+                if (child != null && child.name.StartsWith("palm.", StringComparison.OrdinalIgnoreCase))
+                    return child;
+            }
+
+            // Dock anchors such as TransferrableItemLeftHand/RightHand are parented under palm.01.
+            Transform parent = source.parent;
+            for (int depth = 0; depth < 4 && parent != null; depth++)
+            {
+                if (parent.name.StartsWith("palm.", StringComparison.OrdinalIgnoreCase))
+                    return parent;
+                parent = parent.parent;
+            }
+
+            return null;
+        }
+
         private static Transform GetPhoneAnchor(VRRig rig)
         {
             if (rig == null)
                 return null;
 
+            bool left = useLeftHand;
+            Transform hand = left ? rig.leftHandTransform : rig.rightHandTransform;
+            if (hand == null)
+                hand = rig.transform.Find(left ? "rig/hand.L" : "rig/hand.R");
+
+            Transform palm = FindPalmTransform(hand, left);
+            if (palm != null)
+                return palm;
+
+            palm = rig.transform.Find(left ? "rig/hand.L/palm.01.L" : "rig/hand.R/palm.01.R");
+            if (palm != null)
+                return palm;
+
             BodyDockPositions dock = rig.myBodyDockPositions;
             if (dock == null)
                 dock = rig.GetComponent<BodyDockPositions>();
-
             if (dock != null)
             {
-                Transform anchor = useLeftHand ? dock.leftHandTransform : dock.rightHandTransform;
-                if (anchor != null)
-                    return anchor;
+                Transform dockAnchor = left ? dock.leftHandTransform : dock.rightHandTransform;
+                if (dockAnchor != null)
+                {
+                    palm = FindPalmTransform(dockAnchor, left);
+                    if (palm != null)
+                        return palm;
+                    if (hand == null)
+                        hand = dockAnchor;
+                }
             }
 
-            Transform hand = useLeftHand ? rig.leftHandTransform : rig.rightHandTransform;
-            if (hand != null)
-                return hand;
-
-            return rig.transform.Find(useLeftHand ? "rig/hand.L" : "rig/hand.R");
+            return hand;
         }
 
         private static void UpdateTransform()
@@ -1630,67 +1902,20 @@ namespace Vorx.Modules.Categories
             if (parentScale.z < 0f) scale.z = -scale.z;
             sceneRoot.transform.localScale = scale;
 
-            ApplyPhonePose();
-        }
-
-        private static void ApplyPhonePose()
-        {
-            if (sceneRoot == null || !sceneRoot.activeSelf)
-                return;
-
-            Camera camera = References.MainCamera;
-            Transform anchor = GetPhoneAnchor(References.LocalRig);
-            if (camera == null || anchor == null)
-                return;
-
-            float worldScale = Mathf.Max(0.01f, Mathf.Abs(sceneRoot.transform.lossyScale.y));
-            Vector3 anchorPosition = anchor.position;
-            Vector3 facing = anchorPosition - camera.transform.position;
-            if (facing.sqrMagnitude < 0.0001f)
-                facing = camera.transform.forward;
-
-            Vector3 up = camera.transform.up;
-            if (Vector3.Cross(facing, up).sqrMagnitude < 0.0001f)
-                up = camera.transform.forward;
-
-            Quaternion rotation = Quaternion.LookRotation(facing, up);
-            sceneRoot.transform.rotation = rotation;
-            sceneRoot.transform.position = anchorPosition
-                + rotation * new Vector3(0f, ScreenHeightUnits * PhoneUpOffsetFraction * worldScale, -PhoneForwardOffset * worldScale);
-        }
-
-        // VRRig maps the local hands in PostTick, after the mod update. Late-latch the
-        // phone pose here so it follows the hand without inheriting its rotation jitter.
-        private static void HookRender()
-        {
-            if (renderHookActive)
-                return;
-
-            renderHookActive = true;
-            try { Application.onBeforeRender += OnBeforeRender; }
-            catch (Exception exception) { Logs.Debug(exception); }
-        }
-
-        private static void UnhookRender()
-        {
-            if (!renderHookActive)
-                return;
-
-            renderHookActive = false;
-            try { Application.onBeforeRender -= OnBeforeRender; }
-            catch (Exception exception) { Logs.Debug(exception); }
-        }
-
-        private static void OnBeforeRender()
-        {
-            if (!active)
-                return;
-
-            try { ApplyPhonePose(); }
-            catch (Exception exception)
+            // Fingers point along palm-local +Y on both hands, so the phone's top (+Y) stays on +Y.
+            // The screen faces phone-local -Z:
+            //   left palm.01 grip surface faces +Z (Ry 180 maps -Z to +Z);
+            //   right palm.01 grip surface faces -X (Ry 90 maps -Z to -X).
+            float rearDistance = PhonePalmSurfaceOffset + PhonePalmSurfaceGap + PhoneRearExtent * phoneScale;
+            if (useLeftHand)
             {
-                Logs.Debug(exception);
-                UnhookRender();
+                sceneRoot.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                sceneRoot.transform.localPosition = new Vector3(0f, PhonePalmYOffset, rearDistance);
+            }
+            else
+            {
+                sceneRoot.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+                sceneRoot.transform.localPosition = new Vector3(-rearDistance, PhonePalmYOffset, 0f);
             }
         }
 
@@ -1703,17 +1928,42 @@ namespace Vorx.Modules.Categories
             touchSwiped = false;
         }
 
+        private static Transform FindFingerEnd(Transform bone, int depth)
+        {
+            if (bone == null || depth > 3)
+                return null;
+
+            Transform nextBone = null;
+            for (int i = 0; i < bone.childCount; i++)
+            {
+                Transform child = bone.GetChild(i);
+                if (child == null)
+                    continue;
+
+                string childName = child.name;
+                if (childName.EndsWith("_end", StringComparison.OrdinalIgnoreCase))
+                    return child;
+                if (childName.EndsWith("_nhd", StringComparison.OrdinalIgnoreCase)
+                    || childName.EndsWith("_skl", StringComparison.OrdinalIgnoreCase)
+                    || childName.EndsWith("_new", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (nextBone == null)
+                    nextBone = child;
+            }
+
+            return FindFingerEnd(nextBone, depth + 1);
+        }
+
         private static Vector3 GetFingerTip(Transform finger, Transform parent)
         {
             if (finger == null)
                 return Vector3.zero;
 
-            if (finger.childCount > 0)
-            {
-                Transform tip = finger.GetChild(0);
-                if (tip != null)
-                    return tip.position;
-            }
+            // Print fingers have _nhd/_skl/_new helper children before the real tip/end bone,
+            // so walk to the named end transform instead of blindly taking child 0.
+            Transform tip = FindFingerEnd(finger, 0);
+            if (tip != null)
+                return tip.position;
 
             Vector3 direction = parent != null ? finger.position - parent.position : finger.forward;
             float length = direction.magnitude;
