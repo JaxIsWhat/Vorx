@@ -56,6 +56,15 @@ namespace Vorx.Modules.Categories
         private const long MaxCacheBytes = 350L * 1024L * 1024L;
         private const long MinVideoBytes = 1024L;
 
+        private const float PhoneUpOffsetFraction = 0.46f;
+        private const float PhoneForwardOffset = 0.028f;
+        private const float TouchHorizontalPadding = 0.018f;
+        private const float TouchVerticalPadding = 0.018f;
+        private const float TouchFrontDepth = 0.05f;
+        private const float TouchBackDepth = 0.02f;
+        private const float SwipeDistanceFraction = 0.16f;
+        private const float SwipeCooldown = 0.28f;
+
         public const int DefaultHandIndex = 0;
         public const int DefaultVolumePercent = 70;
         public const bool DefaultAutoAdvance = true;
@@ -116,6 +125,16 @@ namespace Vorx.Modules.Categories
         private static TMP_FontAsset appliedFont;
         private static FontStyles appliedFontStyle;
 
+        private static readonly Transform[] scrollFingers = new Transform[3];
+        private static readonly Transform[] scrollFingerParents = new Transform[3];
+        private static Transform touchFinger;
+        private static Transform touchFingerParent;
+        private static Vector3 touchStartLocal;
+        private static Vector3 touchLastLocal;
+        private static bool touchSwiped;
+        private static float lastSwipeTime = -100f;
+        private static bool renderHookActive;
+
         private static string statusMessage = "";
         private static string lastShownStatus = null;
         private static string lastShownDesc = null;
@@ -170,6 +189,8 @@ namespace Vorx.Modules.Categories
             lastShownDesc = null;
             appliedFont = null;
             appliedFontStyle = activeFontStyle;
+            lastSwipeTime = -100f;
+            ResetTouch();
 
             StopFeedScrape();
             StopDownload();
@@ -178,11 +199,13 @@ namespace Vorx.Modules.Categories
             try
             {
                 SetupScene();
+                HookRender();
             }
             catch (Exception exception)
             {
                 Logs.Debug(exception);
                 active = false;
+                UnhookRender();
                 DestroyScene();
                 Notifications.SendFormat("red", "PHONE", "Could not create the in-game phone.");
                 return;
@@ -226,11 +249,18 @@ namespace Vorx.Modules.Categories
             lastLeftPrimary = false;
             lastLeftSecondary = false;
             joystickLatched = false;
+            ResetTouch();
+            UnhookRender();
             DestroyScene();
         }
 
-        public static void ApplyHand(int index) =>
+        public static void ApplyHand(int index)
+        {
             useLeftHand = Mathf.Clamp(index, 0, HandNames.Length - 1) == 1;
+            ResetTouch();
+            if (active)
+                UpdateTransform();
+        }
 
         public static void ApplyVolume(int percent)
         {
@@ -1141,6 +1171,9 @@ namespace Vorx.Modules.Categories
             if (sceneRoot != null)
                 return;
 
+            lastShownStatus = null;
+            lastShownDesc = null;
+
             renderTexture = new RenderTexture(RenderWidth, RenderHeight, 0)
             {
                 name = "Vorx_PhoneTexture",
@@ -1148,7 +1181,6 @@ namespace Vorx.Modules.Categories
             renderTexture.Create();
 
             sceneRoot = new GameObject("Vorx_InGamePhone");
-            Object.DontDestroyOnLoad(sceneRoot);
 
             Shader frameShader = Vorx.Extensions.GameObj.FindShader("Universal Render Pipeline/Unlit")
                 ?? Vorx.Extensions.GameObj.FindShader("Unlit/Color")
@@ -1264,9 +1296,11 @@ namespace Vorx.Modules.Categories
             if (sceneRoot != null)
             {
                 sceneRoot.SetActive(false);
+                sceneRoot.transform.SetParent(null, false);
                 Object.Destroy(sceneRoot);
             }
 
+            ResetTouch();
             sceneRoot = null;
             screenGo = null;
             videoPlayer = null;
@@ -1466,6 +1500,25 @@ namespace Vorx.Modules.Categories
             if (!active)
                 return;
 
+            if (sceneRoot == null)
+            {
+                try
+                {
+                    DestroyScene();
+                    SetupScene();
+
+                    if (feed.Count > 0)
+                        PlayVideoAt(Mathf.Clamp(currentIndex, 0, feed.Count - 1));
+                    else if (!loadingFeed)
+                        StartFeedScrape();
+                }
+                catch (Exception exception)
+                {
+                    Logs.Debug(exception);
+                    return;
+                }
+            }
+
             UpdateTransform();
             UpdateFontsIfNeeded();
 
@@ -1489,8 +1542,11 @@ namespace Vorx.Modules.Categories
                 lastLeftPrimary = leftPrimary;
                 lastLeftSecondary = leftSecondary;
                 joystickLatched = Mathf.Abs(rightStick.y) > 0.3f;
+                ResetTouch();
                 return;
             }
+
+            UpdateFingerScrolling();
 
             if (rightPrimary && !lastRightPrimary)
                 Next();
@@ -1520,22 +1576,39 @@ namespace Vorx.Modules.Categories
             lastLeftSecondary = leftSecondary;
         }
 
+        private static Transform GetPhoneAnchor(VRRig rig)
+        {
+            if (rig == null)
+                return null;
+
+            BodyDockPositions dock = rig.myBodyDockPositions;
+            if (dock == null)
+                dock = rig.GetComponent<BodyDockPositions>();
+
+            if (dock != null)
+            {
+                Transform anchor = useLeftHand ? dock.leftHandTransform : dock.rightHandTransform;
+                if (anchor != null)
+                    return anchor;
+            }
+
+            Transform hand = useLeftHand ? rig.leftHandTransform : rig.rightHandTransform;
+            if (hand != null)
+                return hand;
+
+            return rig.transform.Find(useLeftHand ? "rig/hand.L" : "rig/hand.R");
+        }
+
         private static void UpdateTransform()
         {
             if (sceneRoot == null)
                 return;
 
             Camera camera = References.MainCamera;
-            if (camera == null || References.Tagger == null)
+            Transform anchor = GetPhoneAnchor(References.LocalRig);
+            if (camera == null || anchor == null)
             {
-                if (sceneRoot.activeSelf)
-                    sceneRoot.SetActive(false);
-                return;
-            }
-
-            Transform hand = useLeftHand ? References.LeftHand : References.RightHand;
-            if (hand == null)
-            {
+                ResetTouch();
                 if (sceneRoot.activeSelf)
                     sceneRoot.SetActive(false);
                 return;
@@ -1544,24 +1617,234 @@ namespace Vorx.Modules.Categories
             if (!sceneRoot.activeSelf)
                 sceneRoot.SetActive(true);
 
-            float playerScale = 1f;
-            if (References.LocalRig != null && References.LocalRig.scaleFactor > 0.05f)
-                playerScale = References.LocalRig.scaleFactor;
+            if (sceneRoot.transform.parent != anchor)
+            {
+                sceneRoot.transform.SetParent(anchor, false);
+                ResetTouch();
+            }
 
-            Vector3 cameraPosition = camera.transform.position;
-            Vector3 handPosition = hand.position;
-            Vector3 towardCamera = cameraPosition - handPosition;
-            if (towardCamera.sqrMagnitude > 0.0001f)
-                towardCamera.Normalize();
+            Vector3 parentScale = anchor.lossyScale;
+            Vector3 scale = new Vector3(phoneScale, phoneScale, phoneScale);
+            if (parentScale.x < 0f) scale.x = -scale.x;
+            if (parentScale.y < 0f) scale.y = -scale.y;
+            if (parentScale.z < 0f) scale.z = -scale.z;
+            sceneRoot.transform.localScale = scale;
 
-            Vector3 position = handPosition
-                + Vector3.up * (0.22f * playerScale)
-                + towardCamera * (0.04f * playerScale);
-            Vector3 facing = position - cameraPosition;
-            sceneRoot.transform.position = position;
-            if (facing.sqrMagnitude > 0.0001f)
-                sceneRoot.transform.rotation = Quaternion.LookRotation(facing, camera.transform.up);
-            sceneRoot.transform.localScale = Vector3.one * (playerScale * phoneScale);
+            ApplyPhonePose();
+        }
+
+        private static void ApplyPhonePose()
+        {
+            if (sceneRoot == null || !sceneRoot.activeSelf)
+                return;
+
+            Camera camera = References.MainCamera;
+            Transform anchor = GetPhoneAnchor(References.LocalRig);
+            if (camera == null || anchor == null)
+                return;
+
+            float worldScale = Mathf.Max(0.01f, Mathf.Abs(sceneRoot.transform.lossyScale.y));
+            Vector3 anchorPosition = anchor.position;
+            Vector3 facing = anchorPosition - camera.transform.position;
+            if (facing.sqrMagnitude < 0.0001f)
+                facing = camera.transform.forward;
+
+            Vector3 up = camera.transform.up;
+            if (Vector3.Cross(facing, up).sqrMagnitude < 0.0001f)
+                up = camera.transform.forward;
+
+            Quaternion rotation = Quaternion.LookRotation(facing, up);
+            sceneRoot.transform.rotation = rotation;
+            sceneRoot.transform.position = anchorPosition
+                + rotation * new Vector3(0f, ScreenHeightUnits * PhoneUpOffsetFraction * worldScale, -PhoneForwardOffset * worldScale);
+        }
+
+        // VRRig maps the local hands in PostTick, after the mod update. Late-latch the
+        // phone pose here so it follows the hand without inheriting its rotation jitter.
+        private static void HookRender()
+        {
+            if (renderHookActive)
+                return;
+
+            renderHookActive = true;
+            try { Application.onBeforeRender += OnBeforeRender; }
+            catch (Exception exception) { Logs.Debug(exception); }
+        }
+
+        private static void UnhookRender()
+        {
+            if (!renderHookActive)
+                return;
+
+            renderHookActive = false;
+            try { Application.onBeforeRender -= OnBeforeRender; }
+            catch (Exception exception) { Logs.Debug(exception); }
+        }
+
+        private static void OnBeforeRender()
+        {
+            if (!active)
+                return;
+
+            try { ApplyPhonePose(); }
+            catch (Exception exception)
+            {
+                Logs.Debug(exception);
+                UnhookRender();
+            }
+        }
+
+        private static void ResetTouch()
+        {
+            touchFinger = null;
+            touchFingerParent = null;
+            touchStartLocal = Vector3.zero;
+            touchLastLocal = Vector3.zero;
+            touchSwiped = false;
+        }
+
+        private static Vector3 GetFingerTip(Transform finger, Transform parent)
+        {
+            if (finger == null)
+                return Vector3.zero;
+
+            if (finger.childCount > 0)
+            {
+                Transform tip = finger.GetChild(0);
+                if (tip != null)
+                    return tip.position;
+            }
+
+            Vector3 direction = parent != null ? finger.position - parent.position : finger.forward;
+            float length = direction.magnitude;
+            if (length < 0.0001f)
+                return finger.position;
+
+            return finger.position + direction;
+        }
+
+        private static bool TryGetTouchLocal(Transform finger, Transform parent, out Vector3 local)
+        {
+            local = Vector3.zero;
+            if (finger == null || sceneRoot == null)
+                return false;
+
+            local = sceneRoot.transform.InverseTransformPoint(GetFingerTip(finger, parent));
+            float halfWidth = ScreenWidthUnits * 0.5f + TouchHorizontalPadding;
+            float halfHeight = ScreenHeightUnits * 0.5f + TouchVerticalPadding;
+            if (Mathf.Abs(local.x) > halfWidth || Mathf.Abs(local.y) > halfHeight)
+                return false;
+
+            return local.z <= TouchBackDepth && local.z >= -TouchFrontDepth;
+        }
+
+        private static Transform FindTouchingFinger(out Vector3 local, out Transform parent)
+        {
+            local = Vector3.zero;
+            parent = null;
+            VRRig rig = References.LocalRig;
+            if (rig == null || sceneRoot == null)
+                return null;
+
+            if (useLeftHand)
+            {
+                scrollFingers[0] = rig.rightIndex?.fingerBone3;
+                scrollFingerParents[0] = rig.rightIndex?.fingerBone2;
+                scrollFingers[1] = rig.rightMiddle?.fingerBone3;
+                scrollFingerParents[1] = rig.rightMiddle?.fingerBone2;
+                scrollFingers[2] = rig.rightThumb?.fingerBone2;
+                scrollFingerParents[2] = rig.rightThumb?.fingerBone1;
+            }
+            else
+            {
+                scrollFingers[0] = rig.leftIndex?.fingerBone3;
+                scrollFingerParents[0] = rig.leftIndex?.fingerBone2;
+                scrollFingers[1] = rig.leftMiddle?.fingerBone3;
+                scrollFingerParents[1] = rig.leftMiddle?.fingerBone2;
+                scrollFingers[2] = rig.leftThumb?.fingerBone2;
+                scrollFingerParents[2] = rig.leftThumb?.fingerBone1;
+            }
+
+            for (int i = 0; i < scrollFingers.Length; i++)
+            {
+                Transform finger = scrollFingers[i];
+                if (TryGetTouchLocal(finger, scrollFingerParents[i], out local))
+                {
+                    parent = scrollFingerParents[i];
+                    return finger;
+                }
+            }
+
+            return null;
+        }
+
+        private static void UpdateFingerScrolling()
+        {
+            if (sceneRoot == null || !sceneRoot.activeInHierarchy)
+            {
+                ResetTouch();
+                return;
+            }
+
+            if (touchFinger != null)
+            {
+                if (!TryGetTouchLocal(touchFinger, touchFingerParent, out Vector3 local))
+                {
+                    if (!touchSwiped)
+                        TryCompleteSwipe(touchLastLocal);
+                    ResetTouch();
+                    return;
+                }
+
+                touchLastLocal = local;
+                if (!touchSwiped)
+                    TryCompleteSwipe(local);
+                return;
+            }
+
+            Transform finger = FindTouchingFinger(out Vector3 touchLocal, out Transform touchParent);
+            if (finger == null)
+                return;
+
+            if (Time.unscaledTime - lastSwipeTime < SwipeCooldown)
+                return;
+
+            touchFinger = finger;
+            touchFingerParent = touchParent;
+            touchStartLocal = touchLocal;
+            touchLastLocal = touchLocal;
+            touchSwiped = false;
+        }
+
+        private static void TryCompleteSwipe(Vector3 local)
+        {
+            float deltaY = local.y - touchStartLocal.y;
+            float deltaX = local.x - touchStartLocal.x;
+            float threshold = ScreenHeightUnits * SwipeDistanceFraction;
+            if (Mathf.Abs(deltaY) < threshold || Mathf.Abs(deltaY) < Mathf.Abs(deltaX) * 0.6f)
+                return;
+
+            touchSwiped = true;
+            lastSwipeTime = Time.unscaledTime;
+            if (deltaY > 0f)
+                Next();
+            else
+                Previous();
+
+            TryScrollHaptic();
+        }
+
+        private static void TryScrollHaptic()
+        {
+            try
+            {
+                if (References.Tagger != null)
+                    References.Tagger.StartVibration(!useLeftHand, References.Tagger.tagHapticStrength / 2f, 0.045f);
+            }
+            catch (Exception exception)
+            {
+                Logs.Debug(exception);
+            }
         }
 
         private static void UpdateFontsIfNeeded()

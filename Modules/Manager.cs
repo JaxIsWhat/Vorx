@@ -155,7 +155,7 @@ namespace Vorx.Modules
 
                 new Module { name = "Soundboard Settings", method =() => CurrentCategoryName = "Soundboard Settings", isTogglable = false, toolTip = "Opens the settings for the soundboard."},
                 new Module { name = "Lyrics Settings", method =() => CurrentCategoryName = "Lyrics Settings", isTogglable = false, toolTip = "Opens the settings for Spotify Lyrics.", legal = true},
-                new Module { name = "Phone Settings", method =() => CurrentCategoryName = "Phone Settings", isTogglable = false, toolTip = "Opens the settings for the in-game phone.", legal = true},
+                new Module { name = "Phone Settings", method =() => CurrentCategoryName = "Phone Settings", isTogglable = false, toolTip = "Opens the settings for the client-side in-game phone cosmetic.", legal = true},
                 new Module { name = "Room Settings", method =() => CurrentCategoryName = "Room Settings", isTogglable = false, toolTip = "Opens the settings for the room mods.", legal = true},
                 new Module { name = "Safety Settings", method =() => CurrentCategoryName = "Safety Settings", isTogglable = false, toolTip = "Opens the settings for the safety mods."},
                 new Module { name = "Movement Settings", method =() => CurrentCategoryName = "Movement Settings", isTogglable = false, toolTip = "Opens the settings for the movement mods."},
@@ -1987,7 +1987,7 @@ namespace Vorx.Modules
             {
                 new Module { name = "Exit Phone Mods", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page.", legal = true},
 
-                new Module { name = "In-Game Phone", aliases = new[] { "TikTok", "Phone", "Doomscroll" }, settings = "Phone Hand", enableMethod = Phone.Enable, method = Phone.Update, disableMethod = Phone.Disable, toolTip = "Gives you an in-game phone that doomscrolls TikToks. When the menu is closed, <color=green>right primary</color> is next, <color=green>right secondary</color> is previous, <color=green>left primary</color> pauses, <color=green>left secondary</color> refreshes, and flicking the right joystick up or down changes videos.", legal = true},
+                new Module { name = "In-Game Phone", aliases = new[] { "TikTok", "Phone", "Doomscroll", "Cosmetic Phone", "Finger Scroll" }, settings = "Phone Hand", enableMethod = Phone.Enable, method = Phone.Update, disableMethod = Phone.Disable, toolTip = "Gives you a client-side phone cosmetic that doomscrolls TikToks. It is held in your hand and only you see it. Swipe a finger on your free hand up or down on the screen to scroll. When the menu is closed, <color=green>right primary</color> is next, <color=green>right secondary</color> is previous, <color=green>left primary</color> pauses, <color=green>left secondary</color> refreshes, and flicking the right joystick up or down changes videos.", legal = true},
                 new Module { name = "Next TikTok", method = Phone.Next, isTogglable = false, toolTip = "Moves the in-game phone to the next TikTok video.", legal = true},
                 new Module { name = "Previous TikTok", method = Phone.Previous, isTogglable = false, toolTip = "Moves the in-game phone to the previous TikTok video.", legal = true},
                 new Module { name = "Pause TikTok", method = Phone.TogglePause, isTogglable = false, toolTip = "Pauses or resumes the TikTok currently playing on the in-game phone.", legal = true},
@@ -3399,12 +3399,12 @@ namespace Vorx.Modules
             {
                 new Module { name = "Exit Phone Settings", method =() => CurrentCategoryName = "Settings", isTogglable = false, toolTip = "Returns you back to the settings menu.", legal = true},
 
-                ButtonHelper.Create("Phone Hand", () => Phone.HandNames, Phone.DefaultHandIndex, Phone.ApplyHand, "Changes which hand holds the in-game phone. Right Hand is the default.", legal: true),
+                ButtonHelper.Create("Phone Hand", () => Phone.HandNames, Phone.DefaultHandIndex, Phone.ApplyHand, "Changes which hand holds the client-side in-game phone. Right Hand is the default.", legal: true),
                 ButtonHelper.CreateNumeric("Phone Volume", 0, 100, Phone.DefaultVolumePercent, Phone.ApplyVolume, v => v + "%", "Changes the volume of the in-game phone. 70% is the default.", legal: true),
                 new Module { name = "Disable Phone Auto Advance", enableMethod =() => Phone.SetAutoAdvance(false), disableMethod =() => Phone.SetAutoAdvance(true), toolTip = "Stops the in-game phone from automatically moving to the next TikTok when a video ends.", legal = true},
                 new Module { name = "Loop Phone Video", enableMethod =() => Phone.SetLoop(true), disableMethod =() => Phone.SetLoop(false), toolTip = "Loops the current TikTok video on the in-game phone instead of moving on.", legal = true},
                 ButtonHelper.CreateNumeric("Phone Brightness", 10, 100, Phone.DefaultBrightnessPercent, Phone.ApplyBrightness, v => v + "%", "Changes the brightness of the in-game phone screen. 100% is the default.", legal: true),
-                ButtonHelper.CreateNumeric("Phone Scale", 50, 150, Phone.DefaultScalePercent, Phone.ApplyScale, v => v + "%", "Changes the size of the in-game phone. 100% is the default.", legal: true),
+                ButtonHelper.CreateNumeric("Phone Scale", 50, 150, Phone.DefaultScalePercent, Phone.ApplyScale, v => v + "%", "Changes the size of the in-game phone in your hand. 100% is the default.", legal: true),
                 ButtonHelper.Create("Change Phone Feed", () => Phone.FeedNames, Phone.DefaultFeedIndex, Phone.ApplyFeed, "Changes which TikTok feed the in-game phone loads. For You is the default.", legal: true),
             },
 
