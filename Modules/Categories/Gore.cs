@@ -39,6 +39,8 @@ namespace Vorx.Modules.Categories
         public const int DefaultStyleIndex = 0;
         public const int DefaultWeaponIndex = 0;
         public const int DefaultWeaponHandIndex = 0;
+        public const int DefaultDecalSeconds = 90;
+        public const int DefaultSoundVolumePercent = 70;
         public const int MaxBloodPools = 36;
 
         public static readonly string[] BloodColorNames =
@@ -68,12 +70,20 @@ namespace Vorx.Modules.Categories
         public static int styleIndex = DefaultStyleIndex;
         public static int weaponIndex = DefaultWeaponIndex;
         public static int weaponHandIndex = DefaultWeaponHandIndex;
+        public static int decalSeconds = DefaultDecalSeconds;
+        public static int soundVolumePercent = DefaultSoundVolumePercent;
 
         public static bool grabTearingEnabled = true;
         public static bool bloodParticlesEnabled = true;
         public static bool bloodPoolsEnabled = true;
+        public static bool bloodDecalsEnabled = true;
+        public static bool bloodSoundsEnabled = true;
         public static bool bonesEnabled = true;
         public static bool debrisEnabled = true;
+        public static bool screenBloodEnabled = true;
+        public static bool livePlayerGoreEnabled = true;
+        public static bool tagGoreEnabled = true;
+        public static bool furStainsEnabled;
 
         public static bool weaponsEnabled;
         public static bool gunEnabled;
@@ -82,6 +92,7 @@ namespace Vorx.Modules.Categories
 
         public static float RagdollScale => Mathf.Clamp(scalePercent, 50, 150) / 100f;
         public static float IntensityMultiplier => Mathf.Clamp(intensityPercent / 100f, 0.25f, 2.2f);
+        public static float SoundVolume => Mathf.Clamp01(soundVolumePercent / 100f);
         public static int RaycastMask => GameObj.NoInvisLayerMask() | (1 << References.PhysicsLayer);
 
         public static void SpawnRagdoll()
@@ -111,7 +122,7 @@ namespace Vorx.Modules.Categories
                 if (!shownSpawnTip)
                 {
                     shownSpawnTip = true;
-                    Notifications.SendFormat("red", "GORE", "Spawned a client-side gore ragdoll. Grip and pull a limb with your hand to rip it off, or enable Gore Weapons or Gore Gun.");
+                    Notifications.SendFormat("red", "GORE", "Spawned a networked gore ragdoll. Other Vorx players in the room can see and interact with it. Grip and pull a limb to rip it off, or enable Gore Weapons or Gore Gun.");
                 }
             }
             catch (Exception exception)
@@ -183,12 +194,24 @@ namespace Vorx.Modules.Categories
 
         public static void ClearRagdolls()
         {
-            GoreRagdoll.DestroyAll();
+            GoreRagdoll.ClearAllNetworked();
             if (GoreRuntime.instance != null)
                 GoreRuntime.instance.ForgetGrabs();
         }
 
-        public static void ClearBloodAndDebris() => GoreEffects.ClearAll();
+        public static void ClearBloodAndDebris()
+        {
+            GoreEffects.ClearAll();
+            GoreLivePlayer.ClearAll();
+            GoreNetwork.BroadcastClearLive();
+            GoreNetwork.BroadcastClearFx();
+        }
+
+        public static void ClearLiveWounds()
+        {
+            GoreLivePlayer.ClearAll();
+            GoreNetwork.BroadcastClearLive();
+        }
 
         public static void TearNearestLimb()
         {
@@ -344,12 +367,35 @@ namespace Vorx.Modules.Categories
         public static void SetGrabTearing(bool enabled) => grabTearingEnabled = enabled;
         public static void SetBloodParticles(bool enabled) => bloodParticlesEnabled = enabled;
         public static void SetBloodPools(bool enabled) => bloodPoolsEnabled = enabled;
+        public static void SetBloodDecals(bool enabled) => bloodDecalsEnabled = enabled;
+        public static void SetBloodSounds(bool enabled) => bloodSoundsEnabled = enabled;
         public static void SetBones(bool enabled)
         {
             bonesEnabled = enabled;
             GoreRagdoll.SetBonesVisible(enabled);
         }
         public static void SetDebris(bool enabled) => debrisEnabled = enabled;
+        public static void SetScreenBlood(bool enabled)
+        {
+            screenBloodEnabled = enabled;
+            if (!enabled)
+                GoreEffects.ClearScreenBlood();
+        }
+        public static void SetLivePlayerGore(bool enabled)
+        {
+            livePlayerGoreEnabled = enabled;
+            if (!enabled)
+                GoreLivePlayer.ClearAll();
+        }
+        public static void SetTagGore(bool enabled) => tagGoreEnabled = enabled;
+        public static void SetFurStains(bool enabled)
+        {
+            furStainsEnabled = enabled;
+            if (!enabled)
+                GoreLivePlayer.ClearStains();
+        }
+        public static void ApplyDecalSeconds(int seconds) => decalSeconds = Mathf.Clamp(seconds, 15, 300);
+        public static void ApplySoundVolume(int percent) => soundVolumePercent = Mathf.Clamp(percent, 0, 100);
 
         public static void EnsureRuntime() => GoreRuntime.Ensure();
 

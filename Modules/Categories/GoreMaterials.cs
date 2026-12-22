@@ -91,6 +91,10 @@ namespace Vorx.Modules.Categories
             if (furMaterial != null)
                 return true;
 
+            bool hasAssets = false;
+            try { hasAssets = GoreAssets.EnsureLoaded(); }
+            catch { hasAssets = false; }
+
             opaqueShader = FindShader("Universal Render Pipeline/Lit")
                 ?? FindShader("Universal Render Pipeline/Simple Lit")
                 ?? FindShader("Standard")
@@ -104,12 +108,25 @@ namespace Vorx.Modules.Categories
                 ?? FindShader("Unlit/Transparent")
                 ?? opaqueShader;
 
-            furMaterial = CreateOpaqueMaterial(Color.gray, 0.18f, 0f);
-            darkFurMaterial = CreateOpaqueMaterial(Color.gray, 0.15f, 0f);
-            faceMaterial = CreateOpaqueMaterial(Color.gray, 0.28f, 0f);
-            mouthMaterial = CreateOpaqueMaterial(Color.gray, 0.3f, 0f);
-            goreMaterial = CreateOpaqueMaterial(Color.red, 0.48f, 0f);
-            boneMaterial = CreateOpaqueMaterial(Color.white, 0.35f, 0f);
+            if (hasAssets)
+            {
+                furMaterial = CreateAssetCopy(GoreAssets.Fur, Color.gray);
+                darkFurMaterial = CreateAssetCopy(GoreAssets.Fur, Color.gray);
+                faceMaterial = CreateAssetCopy(GoreAssets.Face, Color.gray);
+                goreMaterial = CreateAssetCopy(GoreAssets.Flesh, Color.white);
+                boneMaterial = CreateAssetCopy(GoreAssets.Bone, Color.white);
+                mouthMaterial = CreateOpaqueMaterial(Color.gray, 0.3f, 0f);
+            }
+            else
+            {
+                furMaterial = CreateOpaqueMaterial(Color.gray, 0.18f, 0f);
+                darkFurMaterial = CreateOpaqueMaterial(Color.gray, 0.15f, 0f);
+                faceMaterial = CreateOpaqueMaterial(Color.gray, 0.28f, 0f);
+                mouthMaterial = CreateOpaqueMaterial(Color.gray, 0.3f, 0f);
+                goreMaterial = CreateOpaqueMaterial(Color.red, 0.48f, 0f);
+                boneMaterial = CreateOpaqueMaterial(Color.white, 0.35f, 0f);
+            }
+
             eyeMaterial = CreateOpaqueMaterial(Color.white, 0.78f, 0f);
             pupilMaterial = CreateOpaqueMaterial(Color.black, 0.68f, 0f);
             weaponMetalMaterial = CreateOpaqueMaterial(new Color(0.43f, 0.46f, 0.5f), 0.68f, 0.72f);
@@ -126,6 +143,17 @@ namespace Vorx.Modules.Categories
             return true;
         }
 
+        private static Material CreateAssetCopy(Material source, Color fallback)
+        {
+            if (source != null)
+            {
+                Material copy = new Material(source);
+                SetMaterialColor(copy, Color.white);
+                return copy;
+            }
+            return CreateOpaqueMaterial(fallback, 0.2f, 0f);
+        }
+
         public static void ApplyLook()
         {
             if (furMaterial == null)
@@ -135,25 +163,25 @@ namespace Vorx.Modules.Categories
             switch (Mathf.Clamp(Vorx.Modules.Categories.Gore.styleIndex, 0, 2))
             {
                 case 1:
-                    fur = new Color(0.3f, 0.4f, 0.25f);
-                    darkFur = new Color(0.16f, 0.24f, 0.14f);
-                    face = new Color(0.45f, 0.56f, 0.34f);
+                    fur = new Color(0.54f, 0.68f, 0.45f);
+                    darkFur = new Color(0.22f, 0.31f, 0.19f);
+                    face = new Color(0.7f, 0.82f, 0.56f);
                     mouth = new Color(0.16f, 0.09f, 0.1f);
-                    bone = new Color(0.78f, 0.75f, 0.6f);
+                    bone = new Color(0.8f, 0.77f, 0.62f);
                     break;
                 case 2:
-                    fur = new Color(0.66f, 0.63f, 0.58f);
-                    darkFur = new Color(0.43f, 0.4f, 0.38f);
-                    face = new Color(0.8f, 0.76f, 0.71f);
+                    fur = new Color(0.8f, 0.77f, 0.72f);
+                    darkFur = new Color(0.48f, 0.45f, 0.43f);
+                    face = new Color(0.9f, 0.87f, 0.82f);
                     mouth = new Color(0.2f, 0.1f, 0.11f);
-                    bone = new Color(0.95f, 0.92f, 0.84f);
+                    bone = new Color(0.96f, 0.93f, 0.85f);
                     break;
                 default:
-                    fur = new Color(0.2f, 0.155f, 0.14f);
-                    darkFur = new Color(0.105f, 0.078f, 0.07f);
-                    face = new Color(0.36f, 0.27f, 0.225f);
+                    fur = new Color(0.48f, 0.4f, 0.36f);
+                    darkFur = new Color(0.22f, 0.17f, 0.15f);
+                    face = new Color(0.68f, 0.58f, 0.5f);
                     mouth = new Color(0.14f, 0.055f, 0.06f);
-                    bone = new Color(0.91f, 0.875f, 0.78f);
+                    bone = new Color(0.92f, 0.88f, 0.79f);
                     break;
             }
 
@@ -161,10 +189,16 @@ namespace Vorx.Modules.Categories
             SetMaterialColor(darkFurMaterial, darkFur);
             SetMaterialColor(faceMaterial, face);
             SetMaterialColor(mouthMaterial, mouth);
-            SetMaterialColor(goreMaterial, BloodColor);
+            SetMaterialColor(goreMaterial, Color.white);
             SetMaterialColor(boneMaterial, bone);
             SetMaterialColor(eyeMaterial, new Color(0.94f, 0.86f, 0.62f));
             SetMaterialColor(pupilMaterial, new Color(0.025f, 0.018f, 0.015f));
+
+            if (GoreAssets.IsLoaded)
+            {
+                GoreAssets.ApplyBloodTint(BloodColor);
+                GoreAssets.ApplyBodyTint(fur, face, bone);
+            }
         }
 
         public static void SetMaterialColor(Material material, Color color)

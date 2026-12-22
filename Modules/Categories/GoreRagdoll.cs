@@ -34,7 +34,15 @@ namespace Vorx.Modules.Categories
         public readonly List<GorePart> Parts = new List<GorePart>();
         public float scale = 1f;
 
+        public int ownerActor;
+        public int sequence;
+        public bool hasNetworkId;
+        public bool suppressNetworkUpdate;
+
+        private static int sequenceCounter;
         private static PhysicsMaterial sharedPhysicsMaterial;
+
+        public bool IsLocallyOwned => !hasNetworkId || ownerActor == GoreNetwork.LocalActorNumber;
 
         private static PhysicsMaterial SharedPhysicsMaterial
         {
@@ -77,6 +85,37 @@ namespace Vorx.Modules.Categories
             root.transform.rotation = facing;
             GoreRagdoll ragdoll = root.AddComponent<GoreRagdoll>();
             ragdoll.scale = s;
+            ragdoll.ownerActor = GoreNetwork.LocalActorNumber;
+            ragdoll.sequence = NextSequence();
+            ragdoll.hasNetworkId = GoreNetwork.InRoomNow && ragdoll.ownerActor > 0;
+            try
+            {
+                ragdoll.Build();
+            }
+            catch
+            {
+                Object.Destroy(root);
+                throw;
+            }
+            if (ragdoll.hasNetworkId)
+                GoreNetwork.BroadcastRagdollSpawn(ragdoll);
+            return ragdoll;
+        }
+
+        public static GoreRagdoll SpawnRemote(int ownerActor, int sequence, Vector3 rootPosition, Quaternion facing, float ragdollScale)
+        {
+            if (!GoreMaterials.EnsureCreated() || ownerActor <= 0 || sequence <= 0)
+                return null;
+
+            float s = Mathf.Clamp(ragdollScale, 0.45f, 2.2f);
+            GameObject root = new GameObject("VorxGoreRagdoll");
+            root.transform.position = rootPosition;
+            root.transform.rotation = facing;
+            GoreRagdoll ragdoll = root.AddComponent<GoreRagdoll>();
+            ragdoll.scale = s;
+            ragdoll.ownerActor = ownerActor;
+            ragdoll.sequence = sequence;
+            ragdoll.hasNetworkId = true;
             try
             {
                 ragdoll.Build();
@@ -89,16 +128,65 @@ namespace Vorx.Modules.Categories
             return ragdoll;
         }
 
+        private static int NextSequence()
+        {
+            unchecked
+            {
+                sequenceCounter++;
+                if (sequenceCounter <= 0)
+                    sequenceCounter = 1;
+            }
+            return sequenceCounter;
+        }
+
+        public static GoreRagdoll FindByNetworkId(int ownerActor, int sequence)
+        {
+            if (ownerActor <= 0 || sequence <= 0)
+                return null;
+            for (int i = 0; i < All.Count; i++)
+            {
+                GoreRagdoll ragdoll = All[i];
+                if (ragdoll != null && ragdoll.hasNetworkId && ragdoll.ownerActor == ownerActor && ragdoll.sequence == sequence)
+                    return ragdoll;
+            }
+            return null;
+        }
+
         public static void TrimTo(int max)
         {
             Prune();
-            while (All.Count > max)
+            int localCount = 0;
+            for (int i = 0; i < All.Count; i++)
+                if (All[i] != null && All[i].IsLocallyOwned)
+                    localCount++;
+
+            while (localCount > max)
             {
-                GoreRagdoll oldest = All[0];
-                All.RemoveAt(0);
-                if (oldest != null)
-                    Object.Destroy(oldest.gameObject);
+                GoreRagdoll oldest = null;
+                for (int i = 0; i < All.Count; i++)
+                {
+                    GoreRagdoll candidate = All[i];
+                    if (candidate != null && candidate.IsLocallyOwned)
+                    {
+                        oldest = candidate;
+                        break;
+                    }
+                }
+                if (oldest == null)
+                    break;
+                RemoveRagdoll(oldest, true);
+                localCount--;
             }
+        }
+
+        private static void RemoveRagdoll(GoreRagdoll ragdoll, bool broadcast)
+        {
+            if (ragdoll == null)
+                return;
+            if (broadcast && ragdoll.hasNetworkId)
+                GoreNetwork.BroadcastRagdollRemove(ragdoll.ownerActor, ragdoll.sequence);
+            All.Remove(ragdoll);
+            Object.Destroy(ragdoll.gameObject);
         }
 
         public static void DestroyAll()
@@ -107,6 +195,33 @@ namespace Vorx.Modules.Categories
                 if (All[i] != null)
                     Object.Destroy(All[i].gameObject);
             All.Clear();
+        }
+
+        public static void ClearAllNetworked()
+        {
+            GoreNetwork.BroadcastClearRagdolls();
+            DestroyAll();
+        }
+
+        public static void DestroyAllByOwner(int actor)
+        {
+            if (actor <= 0)
+                return;
+
+            for (int i = All.Count - 1; i >= 0; i--)
+            {
+                GoreRagdoll ragdoll = All[i];
+                if (ragdoll == null)
+                {
+                    All.RemoveAt(i);
+                    continue;
+                }
+                if (ragdoll.hasNetworkId && ragdoll.ownerActor == actor)
+                {
+                    All.RemoveAt(i);
+                    Object.Destroy(ragdoll.gameObject);
+                }
+            }
         }
 
         public static void SetBonesVisible(bool visible)
@@ -507,6 +622,8 @@ namespace Vorx.Modules.Categories
             return false;
         }
 
+        public int PartIndex => ragdoll != null ? ragdoll.Parts.IndexOf(this) : -1;
+
         public bool TakeHit(float damage, Vector3 hitPoint, Vector3 hitDirection, float knockback, float hitScale = -1f)
         {
             if (this == null)
@@ -529,15 +646,49 @@ namespace Vorx.Modules.Categories
             Vector3 spray = direction * 0.55f + outward * 0.85f + Vector3.up * 0.35f + Random.insideUnitSphere * 0.25f;
             GoreEffects.SpawnBloodBurst(hitPoint, spray, false, s);
 
-            if (attached && health <= 0f)
+            bool sever = attached && health <= 0f;
+            BroadcastHit(damage, hitPoint, direction, knockback, s, sever, false);
+
+            if (sever)
             {
-                Sever(direction * Mathf.Max(1.6f, knockback * 1.25f) + Vector3.up * 0.55f + outward * 0.6f, hitPoint, false);
+                SeverInternal(direction * Mathf.Max(1.6f, knockback * 1.25f) + Vector3.up * 0.55f + outward * 0.6f,
+                    hitPoint, false, true);
                 return true;
             }
 
             if (Random.value < 0.35f)
                 GoreEffects.SpawnBloodPool(hitPoint, s * Random.Range(0.45f, 0.75f), 0.8f);
             return false;
+        }
+
+        public void ApplyNetworkHit(float damage, Vector3 hitPoint, Vector3 hitDirection, float knockback, float hitScale,
+            bool severed, bool fromGrab)
+        {
+            if (this == null)
+                return;
+            float s = hitScale > 0f ? hitScale : (ragdoll != null ? ragdoll.scale : 1f);
+            Vector3 direction = hitDirection.sqrMagnitude > 0.0001f ? hitDirection.normalized : transform.up;
+            bool attached = IsAttached;
+            if (attached)
+                health = Mathf.Max(0f, health - damage / Mathf.Max(0.2f, tearResistance));
+
+            AddWound(hitPoint, s);
+            if (body != null && body.gameObject.activeInHierarchy)
+            {
+                body.AddForceAtPosition(direction * knockback, hitPoint, ForceMode.VelocityChange);
+                body.WakeUp();
+            }
+
+            Vector3 outward = (hitPoint - Center);
+            outward = outward.sqrMagnitude > 0.0001f ? outward.normalized : direction;
+            Vector3 spray = direction * 0.55f + outward * 0.85f + Vector3.up * 0.35f + Random.insideUnitSphere * 0.25f;
+            GoreEffects.SpawnBloodBurst(hitPoint, spray, false, s);
+
+            if (attached && health <= 0f)
+                health = 0f;
+
+            if (Random.value < 0.35f)
+                GoreEffects.SpawnBloodPool(hitPoint, s * Random.Range(0.45f, 0.75f), 0.8f);
         }
 
         public bool ApplyGrabDamage(float damage, Vector3 pullDirection)
@@ -561,16 +712,32 @@ namespace Vorx.Modules.Categories
             Vector3 local = transform.InverseTransformPoint(worldPoint);
             if (local.sqrMagnitude < 0.0001f)
                 local = Vector3.forward * (0.05f * s);
-            Vector3 inward = local.sqrMagnitude > 0.0001f ? -local.normalized : Vector3.back;
-            local += inward * (0.012f * s);
-            float size = Random.Range(0.055f, 0.09f) * s;
-            GoreMaterials.CreateShape(PrimitiveType.Sphere, "Wound", transform, local,
-                Quaternion.Euler(Random.Range(0f, 360f), Random.Range(0f, 360f), Random.Range(0f, 360f)),
-                new Vector3(size, size * Random.Range(0.62f, 0.9f), size * 0.55f), GoreMaterials.Gore, false);
+            Vector3 outwardLocal = local.sqrMagnitude > 0.0001f ? local.normalized : Vector3.forward;
+            Vector3 inward = -outwardLocal;
+            float size = Random.Range(0.085f, 0.14f) * s;
+            int seed = Random.Range(1, int.MaxValue);
+            Vector3 worldNormal = transform.TransformDirection(outwardLocal);
+            if (GoreEffects.SpawnAttachedWound(transform, worldPoint, worldNormal, size, seed, false) == null)
+            {
+                Vector3 coreLocal = local + inward * (0.012f * s);
+                GoreMaterials.CreateShape(PrimitiveType.Sphere, "Wound", transform, coreLocal,
+                    Quaternion.Euler(Random.Range(0f, 360f), Random.Range(0f, 360f), Random.Range(0f, 360f)),
+                    new Vector3(size * 0.6f, size * 0.55f, size * 0.4f), GoreMaterials.Gore, false);
+            }
             woundsAdded++;
         }
 
         public void Sever(Vector3 deltaVelocity, Vector3 hitPoint, bool fromGrab)
+        {
+            SeverInternal(deltaVelocity, hitPoint, fromGrab, true);
+        }
+
+        public void ApplyNetworkSever(Vector3 deltaVelocity, Vector3 hitPoint, bool fromGrab)
+        {
+            SeverInternal(deltaVelocity, hitPoint, fromGrab, false);
+        }
+
+        private void SeverInternal(Vector3 deltaVelocity, Vector3 hitPoint, bool fromGrab, bool broadcast)
         {
             if (detached || attachedParent == null)
                 return;
@@ -598,6 +765,13 @@ namespace Vorx.Modules.Categories
             if (ragdoll != null)
                 ragdoll.RefreshCollisionsAfterDetach(this);
 
+            if (broadcast && ragdoll != null && ragdoll.hasNetworkId && GoreNetwork.InRoomNow)
+            {
+                int index = PartIndex;
+                if (index >= 0)
+                    GoreNetwork.BroadcastRagdollSever(ragdoll, index, deltaVelocity, worldAnchor, fromGrab);
+            }
+
             Vector3 childDirection = localAnchor.sqrMagnitude > 0.0001f ? localAnchor.normalized : Vector3.up;
             Vector3 parentDirection = parentLocalAnchor.sqrMagnitude > 0.0001f ? parentLocalAnchor.normalized : Vector3.down;
             AddBoneStump(this, localAnchor, childDirection, s);
@@ -605,9 +779,20 @@ namespace Vorx.Modules.Categories
 
             Vector3 burstDirection = deltaVelocity.sqrMagnitude > 0.001f ? deltaVelocity.normalized : Vector3.up;
             GoreEffects.SpawnBloodBurst(worldAnchor, burstDirection + Vector3.up * 0.5f + Random.insideUnitSphere * 0.45f, true, s);
+            GoreEffects.SpawnSound(worldAnchor, GoreAssets.Tear, 0.8f);
             GoreEffects.SpawnBloodPool(worldAnchor, s * Random.Range(0.95f, 1.35f));
             int chunkCount = Mathf.CeilToInt((fromGrab ? 2.2f : 3.2f) * Mathf.Clamp(Gore.intensityPercent / 100f, 0.25f, 2f));
             GoreEffects.SpawnGoreChunks(worldAnchor, burstDirection + Vector3.up * 0.55f, s, Mathf.Clamp(chunkCount, 1, 6), true);
+        }
+
+        private void BroadcastHit(float damage, Vector3 hitPoint, Vector3 direction, float knockback, float hitScale, bool severed, bool fromGrab)
+        {
+            if (ragdoll == null || !ragdoll.hasNetworkId || !GoreNetwork.InRoomNow)
+                return;
+            int index = PartIndex;
+            if (index < 0)
+                return;
+            GoreNetwork.BroadcastRagdollHit(ragdoll, index, damage, hitPoint, direction, knockback, hitScale, severed, fromGrab);
         }
 
         private static void AddBoneStump(GorePart owner, Vector3 localPosition, Vector3 localDirection, float scale)
@@ -639,6 +824,25 @@ namespace Vorx.Modules.Categories
             AddBoneVisual(owner, exposedBone, showBones);
             AddBoneVisual(owner, boneKnob, showBones);
             AddBoneVisual(owner, boneShard, showBones);
+
+            if (Random.value < 0.65f)
+            {
+                bool gut = Random.value < 0.22f;
+                float strandLength = Random.Range(0.08f, 0.17f) * scale * (gut ? 1.35f : 1f);
+                float strandThickness = Mathf.Max(0.006f, radius * Random.Range(0.22f, 0.4f));
+                GoreEffects.SpawnDangle(parent, localPosition + direction * (0.008f * scale), strandLength, strandThickness, gut);
+            }
+
+            if (Random.value < 0.2f)
+            {
+                GameObject organ = GoreAssets.CreateOrgan(Random.Range(0, 5), parent);
+                if (organ != null)
+                {
+                    organ.transform.localPosition = localPosition + direction * (0.03f * scale);
+                    organ.transform.localRotation = Random.rotationUniform;
+                    organ.transform.localScale = Vector3.one * (scale * Random.Range(0.7f, 1.1f));
+                }
+            }
         }
 
         private static void AddBoneVisual(GorePart owner, GameObject bone, bool visible)

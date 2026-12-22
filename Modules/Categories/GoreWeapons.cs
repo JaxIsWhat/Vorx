@@ -131,6 +131,8 @@ namespace Vorx.Modules.Categories
 
             try { GoreRagdoll.DestroyAll(); }
             catch (Exception exception) { Logs.Debug(exception); }
+            try { GoreLivePlayer.ClearAll(); }
+            catch (Exception exception) { Logs.Debug(exception); }
             try { GoreEffects.ClearAll(); }
             catch (Exception exception) { Logs.Debug(exception); }
             DestroyGunRoot();
@@ -649,10 +651,45 @@ namespace Vorx.Modules.Categories
                 }
             }
 
+            VRRig liveTarget = null;
+            Vector3 livePoint = Vector3.zero;
+            Vector3 liveNormal = Vector3.zero;
+            float liveSqr = float.MaxValue;
+            if (Gore.livePlayerGoreEnabled
+                && GoreLivePlayer.TryFindMeleeTarget(start, tip, radius, out VRRig foundRig, out Vector3 foundPoint, out Vector3 foundNormal))
+            {
+                for (int sampleIndex = 0; sampleIndex < 4; sampleIndex++)
+                {
+                    float t = sampleIndex / 3f;
+                    Vector3 sample = Vector3.Lerp(start, tip, t);
+                    float sqr = (foundPoint - sample).sqrMagnitude;
+                    if (sqr < liveSqr)
+                        liveSqr = sqr;
+                }
+                if (best == null || liveSqr < bestSqr)
+                {
+                    liveTarget = foundRig;
+                    livePoint = foundPoint;
+                    liveNormal = foundNormal;
+                }
+            }
+
+            Vector3 lineOrigin = pose.position + pose.forward * (0.04f * scale);
+            if (liveTarget != null)
+            {
+                if (IsLineBlockedToRig(lineOrigin, livePoint, liveTarget))
+                    return false;
+
+                Vector3 fromHandLive = livePoint - pose.position;
+                Vector3 liveDirection = pose.forward * 0.72f + (fromHandLive.sqrMagnitude > 0.0001f ? fromHandLive.normalized * 0.28f : Vector3.zero) + Vector3.down * 0.1f;
+                liveDirection = liveDirection.sqrMagnitude > 0.0001f ? liveDirection.normalized : pose.forward;
+                return GoreLivePlayer.TryHitRigFromWorld(liveTarget, livePoint, liveNormal, liveDirection,
+                    MeleeDamage[safeIndex], scale, false);
+            }
+
             if (best == null)
                 return false;
 
-            Vector3 lineOrigin = pose.position + pose.forward * (0.04f * scale);
             if (IsLineBlocked(lineOrigin, bestPoint, best))
                 return false;
 
@@ -702,6 +739,17 @@ namespace Vorx.Modules.Categories
                         part.TakeHit(GunDamage, hit.point, hitDirection, GunKnockback, pose.scale);
                         hitPart = true;
                     }
+                    else
+                    {
+                        VRRig rig = GoreLivePlayer.GetRigFromCollider(collider);
+                        if (rig != null)
+                        {
+                            Vector3 liveDirection = (direction + Vector3.down * 0.08f).normalized;
+                            if (GoreLivePlayer.TryHitRigFromWorld(rig, hit.point, hit.normal, liveDirection,
+                                GunDamage, pose.scale, true))
+                                hitPart = true;
+                        }
+                    }
                     break;
                 }
             }
@@ -734,6 +782,32 @@ namespace Vorx.Modules.Categories
                 GorePart hitPart = collider.GetComponentInParent<GorePart>();
                 if (hitPart == expected)
                     continue;
+                if (hits[i].distance < distance - 0.025f)
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool IsLineBlockedToRig(Vector3 origin, Vector3 target, VRRig targetRig)
+        {
+            Vector3 delta = target - origin;
+            float distance = delta.magnitude;
+            if (distance < 0.001f)
+                return false;
+
+            RaycastHit[] hits = Physics.RaycastAll(origin, delta / distance, distance + 0.05f, Gore.RaycastMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider collider = hits[i].collider;
+                if (collider == null || IsLocalPlayerCollider(collider))
+                    continue;
+                if (targetRig != null)
+                {
+                    if (collider.transform == targetRig.transform || collider.transform.IsChildOf(targetRig.transform))
+                        continue;
+                    if (collider.GetComponentInParent<VRRig>() == targetRig)
+                        continue;
+                }
                 if (hits[i].distance < distance - 0.025f)
                     return true;
             }
