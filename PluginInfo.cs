@@ -26,7 +26,7 @@ namespace Vorx
         public const string GUID = "org.vorx.gorillatag.vorx";
         public const string Name = "Vorx";
         public const string Description = "Created by @JaxIsWhat with love <3";
-        public const string BuildTimestamp = "2026-12-22T04:56:34Z";
+        public const string BuildTimestamp = "2026-12-22T05:01:23Z";
 
         public const string Version = "2.0.1.2";
         public const string Platform = "PC";
