@@ -45,8 +45,9 @@ namespace Vorx.Modules.Categories
     public static class Phone
     {
         private const string DesktopUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-        private const string ForYouUrl = "https://www.tiktok.com/foryou";
+        private const string ForYouUrl = "https://www.tiktok.com/foryou?lang=en&region=US&app_language=en";
         private const string EmbedTagBase = "https://www.tiktok.com/embed/tag/";
+        private const string EmbedQuery = "?lang=en&region=US";
 
         private const int RenderWidth = 720;
         private const int RenderHeight = 1280;
@@ -75,6 +76,14 @@ namespace Vorx.Modules.Categories
         private const float SwipeDistanceFraction = 0.16f;
         private const float SwipeCooldown = 0.28f;
 
+        private const float PhoneMass = 0.18f;
+        private const float PhonePickupRadius = 0.2f;
+        private const float PhoneMaxThrowSpeed = 6f;
+        private const float PhoneMaxSpinSpeed = 20f;
+        private const float PhoneGripCooldown = 0.2f;
+        private const float ProgressBarWidth = ScreenWidthUnits * 0.82f;
+        private const float ProgressBarHeight = 0.0016f;
+
         public const int DefaultHandIndex = 0;
         public const int DefaultVolumePercent = 70;
         public const bool DefaultAutoAdvance = true;
@@ -86,12 +95,22 @@ namespace Vorx.Modules.Categories
 
         public static readonly string[] FeedNames =
         {
-            "For You", "fyp", "foryou", "foryoupage", "memes", "funny", "gorillatag", "cats", "satisfying"
+            "For You", "USA", "American", "foryoupage", "memes", "funny", "gorillatag", "cats", "satisfying"
         };
 
-        private static readonly string[] FeedTags =
+        // Every feed is built from US/English tags and filtered again after parsing so the phone
+        // never serves random region-locked or non-English videos such as the Arabic #fyp page.
+        private static readonly string[][] FeedTagGroups =
         {
-            "fyp", "fyp", "foryou", "foryoupage", "memes", "funny", "gorillatag", "cats", "satisfying"
+            new[] { "usa_tiktok", "usa", "foryoupage", "memes" },
+            new[] { "usa_tiktok", "usa", "america", "american" },
+            new[] { "usafunny", "americanmemes", "usamemes", "americangottalent" },
+            new[] { "foryoupage", "usa_tiktok" },
+            new[] { "memes", "americanmemes", "usamemes" },
+            new[] { "funny", "usafunny", "americanmemes" },
+            new[] { "gorillatag" },
+            new[] { "cats" },
+            new[] { "satisfying" },
         };
 
         private static readonly Regex FrontityScriptRegex = new Regex(
@@ -102,6 +121,51 @@ namespace Vorx.Modules.Categories
             "<script[^>]*id\\s*=\\s*\"__UNIVERSAL_DATA_FOR_REHYDRATION__\"[^>]*>([\\s\\S]*?)</script>",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+        private static readonly Regex WordRegex = new Regex(@"[A-Za-z\u00C0-\u024F']+", RegexOptions.Compiled);
+
+        private static readonly HashSet<string> NonEnglishStopWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "el", "los", "las", "una", "unos", "unas", "del", "que", "por", "para", "con", "como", "pero",
+            "más", "mas", "muy", "sus", "al", "lo", "les", "sin", "sobre", "entre", "cuando", "donde", "todo",
+            "todos", "toda", "todas", "tiene", "tienes", "soy", "eres", "fue", "hay", "otra", "otro", "porque",
+            "también", "tambien", "hasta", "desde", "quien", "quién", "cual", "cuál", "ganó", "gano",
+            "favorito", "nuevo", "nueva", "mira", "jajaja", "jaja", "comedia",
+            "não", "nao", "você", "voce", "uma", "com", "dos", "das", "seu", "sua", "ele", "ela", "foi",
+            "são", "sao", "em", "da", "no", "na", "os", "as", "ao", "aos", "tambem", "isso", "isto", "esse",
+            "essa", "este", "esta", "meu", "minha", "obrigado", "obrigada", "kkk", "kkkk",
+            "des", "une", "pour", "avec", "dans", "est", "pas", "sur", "mais", "qui", "ce", "cette", "sont",
+            "vous", "nous", "je", "tu", "il", "elle", "au", "aux", "du", "et", "en", "très", "tres", "bien",
+            "tout", "tous", "faire", "peut", "avoir", "été", "ete",
+            "der", "und", "ist", "nicht", "ich", "du", "er", "sie", "es", "wir", "ihr", "mit", "für", "fur",
+            "auf", "ein", "eine", "einen", "dem", "den", "von", "zu", "sich", "auch", "aber", "wie", "was",
+            "wenn", "noch", "nur", "oder", "habe", "sind", "wird", "werden",
+            "gli", "della", "che", "è", "non", "sono", "come", "più", "piu", "questo", "questa", "quello",
+            "quella", "molto", "anche", "nel", "nella", "alla", "dei", "delle"
+        };
+
+        private static readonly HashSet<string> EnglishStopWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "the", "and", "you", "that", "this", "with", "for", "have", "what", "when", "your", "from", "they",
+            "just", "like", "not", "are", "was", "but", "how", "why", "who", "get", "can", "all", "out", "his",
+            "her", "she", "him", "one", "my", "of", "to", "in", "is", "it", "on", "at", "be", "we", "he", "do",
+            "so", "if", "or", "as", "an", "by", "up", "us", "go", "me", "no", "yes", "omg", "lol", "bro", "then",
+            "than", "them", "these", "those", "there", "their", "here", "where", "will", "would", "could",
+            "should", "about", "into", "over", "after", "before", "because", "been", "being", "has", "had",
+            "did", "does", "doing", "really", "very", "much", "many", "some", "any", "more", "most", "other",
+            "only", "also", "even", "still", "back", "now", "new", "day", "time", "good", "best", "love",
+            "life", "look", "see", "know", "think", "want", "need", "make", "made", "take", "give", "video",
+            "watch", "follow", "comment", "share", "funny", "cat", "cats", "dog", "dogs", "baby", "guy", "girl",
+            "man", "woman", "people", "world", "today", "never", "ever", "every", "everything", "something",
+            "nothing", "thing", "things", "way", "well", "right", "left", "first", "last", "next", "going",
+            "gonna", "wanna", "got", "let", "say", "said", "tell", "told", "ask", "asked", "try", "trying",
+            "keep", "kept", "put", "putting", "come", "came", "coming", "went", "gone", "our", "ours", "mine",
+            "yours", "hers", "theirs", "its", "die", "hat", "see", "saw", "seen", "did", "done", "don't",
+            "can't", "won't", "didn't", "doesn't", "isn't", "aren't", "wasn't", "weren't", "that's", "what's",
+            "let's", "you're", "we're", "they're", "i've", "you've", "we've", "they've", "i'll", "you'll",
+            "he'll", "she'll", "we'll", "they'll", "i'd", "you'd", "he'd", "she'd", "we'd", "they'd", "there's",
+            "here's", "who's", "how's", "when's", "where's", "why's"
+        };
+
         private sealed class TikTokVideo
         {
             public string id;
@@ -109,6 +173,8 @@ namespace Vorx.Modules.Categories
             public string desc;
             public string author;
             public string coverUrl;
+            public string language;
+            public string location;
         }
 
         private static readonly List<TikTokVideo> feed = new List<TikTokVideo>();
@@ -131,14 +197,32 @@ namespace Vorx.Modules.Categories
         private static Material trimMaterial;
         private static Material lensMaterial;
         private static Material flashMaterial;
+        private static Material overlayMaterial;
+        private static Material accentMaterial;
         private static Mesh bodyMesh;
         private static Mesh cameraIslandMesh;
         private static VideoPlayer videoPlayer;
         private static AudioSource audioSource;
         private static TextMeshPro statusText;
         private static TextMeshPro descText;
+        private static TextMeshPro feedText;
+        private static Transform progressFill;
         private static TMP_FontAsset appliedFont;
         private static FontStyles appliedFontStyle;
+
+        private static Rigidbody phoneRigidbody;
+        private static Collider[] phoneColliders;
+        private static PhysicsMaterial phonePhysicsMaterial;
+        private static bool phoneDropped;
+        private static bool gripDropEnabled = true;
+        private static float lastDropTime = -100f;
+        private static float lastPickupTime = -100f;
+        private static Vector3 heldSamplePosition;
+        private static Quaternion heldSampleRotation;
+        private static float heldSampleTime;
+        private static bool hasHeldSample;
+        private static Vector3 heldSampleLinearVelocity;
+        private static Vector3 heldSampleAngularVelocity;
 
         private static readonly Transform[] scrollFingers = new Transform[3];
         private static readonly Transform[] scrollFingerParents = new Transform[3];
@@ -152,6 +236,7 @@ namespace Vorx.Modules.Categories
         private static string statusMessage = "";
         private static string lastShownStatus = null;
         private static string lastShownDesc = null;
+        private static string lastShownFeed = null;
 
         private static bool loadingFeed;
         private static Coroutine feedCoroutine;
@@ -176,9 +261,12 @@ namespace Vorx.Modules.Categories
         private static bool lastRightSecondary;
         private static bool lastLeftPrimary;
         private static bool lastLeftSecondary;
+        private static bool lastLeftGrab;
+        private static bool lastRightGrab;
         private static bool joystickLatched;
 
         public static bool IsActive => active;
+        public static bool IsDropped => phoneDropped;
         public static int FeedCount => feed.Count;
         public static string CachePath => CacheDirectory;
 
@@ -199,8 +287,13 @@ namespace Vorx.Modules.Categories
             transitioning = false;
             currentVideo = null;
             currentIndex = -1;
+            phoneDropped = false;
+            hasHeldSample = false;
+            lastDropTime = -100f;
+            lastPickupTime = -100f;
             lastShownStatus = null;
             lastShownDesc = null;
+            lastShownFeed = null;
             appliedFont = null;
             appliedFontStyle = activeFontStyle;
             lastSwipeTime = -100f;
@@ -227,6 +320,8 @@ namespace Vorx.Modules.Categories
             lastRightSecondary = Controllers.rightSecondary;
             lastLeftPrimary = Controllers.leftPrimary;
             lastLeftSecondary = Controllers.leftSecondary;
+            lastLeftGrab = Controllers.leftGrab;
+            lastRightGrab = Controllers.rightGrab;
             joystickLatched = Mathf.Abs(Controllers.rightJoystick.y) > 0.3f;
 
             statusMessage = feed.Count > 0 ? "" : "Loading feed...";
@@ -254,13 +349,18 @@ namespace Vorx.Modules.Categories
             statusMessage = "";
             lastShownStatus = null;
             lastShownDesc = null;
+            lastShownFeed = null;
             feed.Clear();
             customVideos.Clear();
             lastRightPrimary = false;
             lastRightSecondary = false;
             lastLeftPrimary = false;
             lastLeftSecondary = false;
+            lastLeftGrab = false;
+            lastRightGrab = false;
             joystickLatched = false;
+            phoneDropped = false;
+            hasHeldSample = false;
             ResetTouch();
             DestroyScene();
         }
@@ -269,9 +369,12 @@ namespace Vorx.Modules.Categories
         {
             useLeftHand = Mathf.Clamp(index, 0, HandNames.Length - 1) == 1;
             ResetTouch();
-            if (active)
+            if (active && !phoneDropped)
                 UpdateTransform();
         }
+
+        public static void SetGripDrop(bool enabled) =>
+            gripDropEnabled = enabled;
 
         public static void ApplyVolume(int percent)
         {
@@ -308,6 +411,8 @@ namespace Vorx.Modules.Categories
                 return;
 
             feedIndex = index;
+            lastShownFeed = null;
+            UpdatePhoneTextContent();
             if (active)
                 StartFeedScrape();
         }
@@ -383,6 +488,54 @@ namespace Vorx.Modules.Categories
             }
 
             StartFeedScrape();
+        }
+
+        public static void DropFromMenu()
+        {
+            if (!active)
+            {
+                Notifications.SendFormat("yellow", "PHONE", "Enable In-Game Phone first.");
+                return;
+            }
+
+            if (phoneDropped)
+            {
+                Notifications.SendFormat("yellow", "PHONE", "The phone is already dropped.");
+                return;
+            }
+
+            if (!DropPhoneInternal())
+            {
+                Notifications.SendFormat("red", "PHONE", "Could not drop the phone.");
+                return;
+            }
+
+            Notifications.SendFormat("cyan", "PHONE", "Phone dropped. Press grip near it with either hand or use Pick Up Phone to pick it back up.");
+        }
+
+        public static void PickUpFromMenu()
+        {
+            if (!active)
+            {
+                Notifications.SendFormat("yellow", "PHONE", "Enable In-Game Phone first.");
+                return;
+            }
+
+            if (!phoneDropped)
+            {
+                Notifications.SendFormat("yellow", "PHONE", "The phone is already in your hand.");
+                return;
+            }
+
+            if (!PickUpPhoneInternal(useLeftHand, false))
+            {
+                Notifications.SendFormat("red", "PHONE", "Could not pick up the phone.");
+                return;
+            }
+
+            lastLeftGrab = Controllers.leftGrab;
+            lastRightGrab = Controllers.rightGrab;
+            Notifications.SendFormat("green", "PHONE", "Phone picked up.");
         }
 
         public static void PromptCustomLink() =>
@@ -520,8 +673,9 @@ namespace Vorx.Modules.Categories
                 return "Phone is off.";
 
             string state = loadingFeed ? "Loading feed" : currentVideo == null ? "Idle" : loadingVideo ? "Loading video" : pausedByUser ? "Paused" : "Playing";
+            string placement = phoneDropped ? "dropped" : useLeftHand ? "held in left hand" : "held in right hand";
             string video = currentVideo == null ? "none" : string.IsNullOrEmpty(currentVideo.author) ? currentVideo.id : "@" + currentVideo.author;
-            return $"{state}, feed: {feed.Count} video(s), current: {video}";
+            return $"{state}, {placement}, feed: {feed.Count} video(s), current: {video}";
         }
 
         private static void StartFeedScrape()
@@ -584,17 +738,23 @@ namespace Vorx.Modules.Categories
 
         private static List<string> BuildScrapeUrls()
         {
-            List<string> urls = new List<string> { ForYouUrl };
-            int index = Mathf.Clamp(feedIndex, 0, FeedTags.Length - 1);
+            List<string> urls = new List<string>();
+            int index = Mathf.Clamp(feedIndex, 0, FeedTagGroups.Length - 1);
             if (index == 0)
+                urls.Add(ForYouUrl);
+
+            foreach (string tag in FeedTagGroups[index])
             {
-                urls.Add(EmbedTagBase + "fyp");
-                urls.Add(EmbedTagBase + "foryoupage");
+                if (string.IsNullOrEmpty(tag))
+                    continue;
+
+                string url = EmbedTagBase + Uri.EscapeDataString(tag) + EmbedQuery;
+                if (!urls.Contains(url))
+                    urls.Add(url);
             }
-            else
-            {
-                urls.Add(EmbedTagBase + Uri.EscapeDataString(FeedTags[index]));
-            }
+
+            if (urls.Count == 0)
+                urls.Add(ForYouUrl);
 
             return urls;
         }
@@ -616,6 +776,7 @@ namespace Vorx.Modules.Categories
                     request.timeout = 15;
                     request.SetRequestHeader("User-Agent", DesktopUserAgent);
                     request.SetRequestHeader("Accept-Language", "en-US,en;q=0.9");
+                    request.SetRequestHeader("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
                     yield return request.SendWebRequest();
 
                     if (feedRequest == request)
@@ -631,7 +792,16 @@ namespace Vorx.Modules.Categories
                     }
 
                     succeeded++;
-                    AddUniqueVideos(collected, seen, ParseTikTokHtml(request.downloadHandler.text));
+
+                    List<TikTokVideo> parsed = ParseTikTokHtml(request.downloadHandler.text);
+                    List<TikTokVideo> eligible = new List<TikTokVideo>(parsed.Count);
+                    foreach (TikTokVideo video in parsed)
+                    {
+                        if (IsAmericanEnglishVideo(video))
+                            eligible.Add(video);
+                    }
+
+                    AddUniqueVideos(collected, seen, eligible);
                 }
             }
 
@@ -685,6 +855,7 @@ namespace Vorx.Modules.Categories
                 request.timeout = 15;
                 request.SetRequestHeader("User-Agent", DesktopUserAgent);
                 request.SetRequestHeader("Accept-Language", "en-US,en;q=0.9");
+                request.SetRequestHeader("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
                 yield return request.SendWebRequest();
 
                 if (feedRequest == request)
@@ -823,6 +994,15 @@ namespace Vorx.Modules.Categories
                     author = authorObj["nickname"]?.ToString();
             }
 
+            string language = obj["textLanguage"]?.ToString();
+            if (string.IsNullOrEmpty(language) || language.Equals("un", StringComparison.OrdinalIgnoreCase))
+                language = obj["videoLanguage"]?.ToString();
+            if (string.IsNullOrEmpty(language) || language.Equals("un", StringComparison.OrdinalIgnoreCase))
+                language = obj["titleLanguage"]?.ToString();
+            string location = obj["locationCreated"]?.ToString();
+            if (string.IsNullOrEmpty(location) && obj["author"] is JObject authorMeta)
+                location = authorMeta["region"]?.ToString();
+
             string id = idToken.ToString();
             if (string.IsNullOrEmpty(id))
                 return;
@@ -834,6 +1014,8 @@ namespace Vorx.Modules.Categories
                 desc = obj["desc"]?.ToString() ?? "",
                 author = author ?? "",
                 coverUrl = cover ?? "",
+                language = language ?? "",
+                location = location ?? "",
             });
         }
 
@@ -883,6 +1065,52 @@ namespace Vorx.Modules.Categories
             return !string.IsNullOrWhiteSpace(value)
                 && Uri.TryCreate(value, UriKind.Absolute, out Uri uri)
                 && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+        }
+
+        private static bool IsLatinLetter(char c) =>
+            (c >= 'A' && c <= 'Z')
+            || (c >= 'a' && c <= 'z')
+            || (c >= '\u00C0' && c <= '\u024F')
+            || (c >= '\u1E00' && c <= '\u1EFF');
+
+        private static bool IsAmericanEnglishVideo(TikTokVideo video)
+        {
+            if (video == null)
+                return false;
+
+            string language = (video.language ?? "").Trim().ToLowerInvariant();
+            if (language.Length > 0 && language != "un" && !language.StartsWith("en", StringComparison.Ordinal))
+                return false;
+
+            string text = ((video.desc ?? "") + " " + (video.author ?? "")).Trim();
+            if (text.Length == 0)
+                return true;
+
+            // Reject Arabic and every other non-Latin script outright so foreign-language videos
+            // can never slip through with a few English hashtags attached.
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (char.IsLetter(c) && !IsLatinLetter(c))
+                    return false;
+            }
+
+            if (text.IndexOf('\u00BF') >= 0 || text.IndexOf('\u00A1') >= 0)
+                return false;
+
+            int foreignScore = 0;
+            int englishScore = 0;
+            MatchCollection words = WordRegex.Matches(text);
+            for (int i = 0; i < words.Count; i++)
+            {
+                string word = words[i].Value.ToLowerInvariant();
+                if (NonEnglishStopWords.Contains(word))
+                    foreignScore++;
+                if (EnglishStopWords.Contains(word))
+                    englishScore++;
+            }
+
+            return foreignScore < 2 || foreignScore <= englishScore;
         }
 
         private static void AddUniqueVideos(List<TikTokVideo> target, HashSet<string> seen, IEnumerable<TikTokVideo> incoming)
@@ -1184,6 +1412,9 @@ namespace Vorx.Modules.Categories
 
             lastShownStatus = null;
             lastShownDesc = null;
+            lastShownFeed = null;
+            phoneDropped = false;
+            hasHeldSample = false;
 
             renderTexture = new RenderTexture(RenderWidth, RenderHeight, 0)
             {
@@ -1207,6 +1438,12 @@ namespace Vorx.Modules.Categories
             trimMaterial = CreatePhoneMaterial(bodyShader, new Color(0.16f, 0.17f, 0.2f, 1f), 0.65f, 0.7f);
             lensMaterial = CreatePhoneMaterial(bodyShader, new Color(0.01f, 0.014f, 0.024f, 1f), 0.2f, 0.9f);
             flashMaterial = CreatePhoneMaterial(bodyShader, new Color(0.62f, 0.59f, 0.5f, 1f), 0.1f, 0.4f);
+
+            Shader overlayShader = Vorx.Extensions.GameObj.FindShader("Sprites/Default")
+                ?? Vorx.Extensions.GameObj.FindShader("Unlit/Transparent")
+                ?? bodyShader;
+            overlayMaterial = CreateOverlayMaterial(overlayShader, new Color(0f, 0f, 0f, 0.45f));
+            accentMaterial = CreateOverlayMaterial(overlayShader, new Color(1f, 0.22f, 0.42f, 0.95f));
 
             bodyMesh = CreateRoundedBoxMesh("Vorx_PhoneBodyMesh", bodyWidth, bodyHeight, PhoneBodyThickness, PhoneCornerRadius, 6);
             CreateMeshPart("Body", bodyMesh, bodyMaterial, Vector3.zero, Quaternion.identity, Vector3.one);
@@ -1289,7 +1526,90 @@ namespace Vorx.Modules.Categories
             statusText = CreatePhoneText("Status", ScreenWidthUnits * 0.093f,
                 new Vector3(0f, ScreenHeightUnits * 0.04f, textZ), TextAlignmentOptions.Center);
             descText = CreatePhoneText("Description", ScreenWidthUnits * 0.061f,
-                new Vector3(0f, -ScreenHeightUnits * 0.321f, textZ), TextAlignmentOptions.Top);
+                new Vector3(0f, -ScreenHeightUnits * 0.262f, textZ), TextAlignmentOptions.Top);
+            feedText = CreatePhoneText("Feed", ScreenWidthUnits * 0.052f,
+                new Vector3(-ScreenWidthUnits * 0.5f + 0.007f, ScreenHeightUnits * 0.5f - 0.0115f, textZ),
+                TextAlignmentOptions.TopLeft);
+            feedText.color = new Color(0.55f, 0.96f, 1f, 0.98f);
+
+            float progressY = -ScreenHeightUnits * 0.5f + 0.0075f;
+            float progressZ = screenZ - 0.0008f;
+            CreateBoxPart("ProgressTrack", new Vector3(0f, progressY, progressZ),
+                new Vector3(ProgressBarWidth, ProgressBarHeight, 0.0004f), Quaternion.identity, overlayMaterial);
+            GameObject progressFillGo = CreateBoxPart("ProgressFill",
+                new Vector3(-ProgressBarWidth * 0.5f, progressY, progressZ - 0.0002f),
+                new Vector3(ProgressBarWidth, ProgressBarHeight * 0.85f, 0.0004f), Quaternion.identity, accentMaterial);
+            progressFill = progressFillGo.transform;
+            progressFillGo.SetActive(false);
+
+            SetupPhonePhysics(bodyWidth, bodyHeight, islandX, islandY);
+        }
+
+        private static Material CreateOverlayMaterial(Shader shader, Color color)
+        {
+            Material material = new Material(shader);
+            SetMaterialColor(material, color);
+            material.renderQueue = 3000;
+            return material;
+        }
+
+        private static void SetupPhonePhysics(float bodyWidth, float bodyHeight, float islandX, float islandY)
+        {
+            phoneDropped = false;
+            hasHeldSample = false;
+
+            GameObject collisionRoot = new GameObject("Collision");
+            collisionRoot.transform.SetParent(sceneRoot.transform, false);
+            collisionRoot.layer = References.PhysicsLayer;
+
+            phonePhysicsMaterial = new PhysicsMaterial("VorxPhonePhysics")
+            {
+                dynamicFriction = 0.55f,
+                staticFriction = 0.65f,
+                bounciness = 0.22f,
+                frictionCombine = PhysicsMaterialCombine.Average,
+                bounceCombine = PhysicsMaterialCombine.Average,
+            };
+
+            BoxCollider bodyCollider = collisionRoot.AddComponent<BoxCollider>();
+            bodyCollider.center = Vector3.zero;
+            bodyCollider.size = new Vector3(bodyWidth, bodyHeight, PhoneBodyThickness);
+            bodyCollider.sharedMaterial = phonePhysicsMaterial;
+            bodyCollider.enabled = false;
+
+            float halfThickness = PhoneBodyThickness * 0.5f;
+            BoxCollider cameraCollider = collisionRoot.AddComponent<BoxCollider>();
+            cameraCollider.center = new Vector3(islandX, islandY, (halfThickness + PhoneRearExtent) * 0.5f);
+            cameraCollider.size = new Vector3(PhoneCameraIslandSize, PhoneCameraIslandSize, PhoneRearExtent - halfThickness);
+            cameraCollider.sharedMaterial = phonePhysicsMaterial;
+            cameraCollider.enabled = false;
+
+            phoneColliders = new Collider[] { bodyCollider, cameraCollider };
+            SetPhoneCollidersEnabled(false);
+
+            phoneRigidbody = sceneRoot.AddComponent<Rigidbody>();
+            phoneRigidbody.mass = PhoneMass;
+            phoneRigidbody.useGravity = true;
+            phoneRigidbody.isKinematic = true;
+            phoneRigidbody.detectCollisions = false;
+            phoneRigidbody.interpolation = RigidbodyInterpolation.None;
+            phoneRigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            phoneRigidbody.linearDamping = 0.35f;
+            phoneRigidbody.angularDamping = 0.65f;
+            phoneRigidbody.maxAngularVelocity = PhoneMaxSpinSpeed;
+        }
+
+        private static void SetPhoneCollidersEnabled(bool enabled)
+        {
+            if (phoneColliders == null)
+                return;
+
+            for (int i = 0; i < phoneColliders.Length; i++)
+            {
+                Collider collider = phoneColliders[i];
+                if (collider != null)
+                    collider.enabled = enabled;
+            }
         }
 
         private static Material CreatePhoneMaterial(Shader shader, Color color, float metallic, float smoothness)
@@ -1504,13 +1824,28 @@ namespace Vorx.Modules.Categories
             }
 
             ResetTouch();
+            if (sceneRoot != null)
+            {
+                try { sceneRoot.transform.SetParent(null, true); }
+                catch (Exception exception) { Logs.Debug(exception); }
+            }
             sceneRoot = null;
             screenGo = null;
             videoPlayer = null;
             audioSource = null;
             statusText = null;
             descText = null;
+            feedText = null;
+            progressFill = null;
+            lastShownFeed = null;
             appliedFont = null;
+
+            phoneDropped = false;
+            hasHeldSample = false;
+            phoneRigidbody = null;
+            phoneColliders = null;
+            DestroyPhoneAsset(phonePhysicsMaterial);
+            phonePhysicsMaterial = null;
 
             if (screenMaterial != null)
             {
@@ -1526,6 +1861,10 @@ namespace Vorx.Modules.Categories
             lensMaterial = null;
             DestroyPhoneAsset(flashMaterial);
             flashMaterial = null;
+            DestroyPhoneAsset(overlayMaterial);
+            overlayMaterial = null;
+            DestroyPhoneAsset(accentMaterial);
+            accentMaterial = null;
             DestroyPhoneAsset(bodyMesh);
             bodyMesh = null;
             DestroyPhoneAsset(cameraIslandMesh);
@@ -1738,8 +2077,18 @@ namespace Vorx.Modules.Categories
                 }
             }
 
-            UpdateTransform();
+            if (phoneDropped)
+            {
+                UpdateDroppedPhone();
+            }
+            else
+            {
+                UpdateTransform();
+                UpdateHeldSample();
+            }
+
             UpdateFontsIfNeeded();
+            UpdateProgressBar();
 
             if (pendingAutoSkipTime > 0f && Time.unscaledTime >= pendingAutoSkipTime)
             {
@@ -1751,6 +2100,8 @@ namespace Vorx.Modules.Categories
             bool rightSecondary = Controllers.rightSecondary;
             bool leftPrimary = Controllers.leftPrimary;
             bool leftSecondary = Controllers.leftSecondary;
+            bool leftGrab = Controllers.leftGrab;
+            bool rightGrab = Controllers.rightGrab;
             Vector2 rightStick = Controllers.rightJoystick;
 
             bool canControl = Vorx.Frontend.Settings.menu == null && !Vorx.Frontend.Keyboard.inTextInput;
@@ -1760,12 +2111,32 @@ namespace Vorx.Modules.Categories
                 lastRightSecondary = rightSecondary;
                 lastLeftPrimary = leftPrimary;
                 lastLeftSecondary = leftSecondary;
+                lastLeftGrab = leftGrab;
+                lastRightGrab = rightGrab;
                 joystickLatched = Mathf.Abs(rightStick.y) > 0.3f;
                 ResetTouch();
                 return;
             }
 
-            UpdateFingerScrolling();
+            if (!phoneDropped)
+            {
+                UpdateFingerScrolling();
+
+                bool heldGrip = useLeftHand ? leftGrab : rightGrab;
+                bool heldGripPreviously = useLeftHand ? lastLeftGrab : lastRightGrab;
+                if (gripDropEnabled
+                    && heldGrip
+                    && !heldGripPreviously
+                    && Time.unscaledTime - lastPickupTime >= PhoneGripCooldown)
+                {
+                    DropPhoneInternal();
+                    TryGripHaptic(useLeftHand, 0.45f);
+                }
+            }
+            else
+            {
+                TryPickupFromGrips(leftGrab, rightGrab);
+            }
 
             if (rightPrimary && !lastRightPrimary)
                 Next();
@@ -1793,6 +2164,289 @@ namespace Vorx.Modules.Categories
             lastRightSecondary = rightSecondary;
             lastLeftPrimary = leftPrimary;
             lastLeftSecondary = leftSecondary;
+            lastLeftGrab = leftGrab;
+            lastRightGrab = rightGrab;
+        }
+
+        private static bool DropPhoneInternal()
+        {
+            if (sceneRoot == null || phoneRigidbody == null)
+                return false;
+
+            bool left = useLeftHand;
+            Vector3 linearVelocity = GetHandLinearVelocity(left, heldSampleLinearVelocity);
+            Vector3 angularVelocity = GetHandAngularVelocity(left, heldSampleAngularVelocity);
+
+            Vector3 worldPosition = sceneRoot.transform.position;
+            Quaternion worldRotation = sceneRoot.transform.rotation;
+            Vector3 worldScale = sceneRoot.transform.lossyScale;
+
+            sceneRoot.transform.SetParent(null, true);
+            sceneRoot.transform.position = worldPosition;
+            sceneRoot.transform.rotation = worldRotation;
+            sceneRoot.transform.localScale = worldScale;
+            if (!sceneRoot.activeSelf)
+                sceneRoot.SetActive(true);
+
+            phoneDropped = true;
+            hasHeldSample = false;
+            lastDropTime = Time.unscaledTime;
+            ResetTouch();
+
+            SetPhoneCollidersEnabled(true);
+            phoneRigidbody.isKinematic = false;
+            phoneRigidbody.useGravity = true;
+            phoneRigidbody.detectCollisions = true;
+            phoneRigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+            phoneRigidbody.linearVelocity = linearVelocity;
+            phoneRigidbody.angularVelocity = angularVelocity;
+            phoneRigidbody.WakeUp();
+
+            lastShownFeed = null;
+            UpdatePhoneTextContent();
+            return true;
+        }
+
+        private static bool PickUpPhoneInternal(bool left, bool silent)
+        {
+            if (sceneRoot == null)
+                return false;
+
+            phoneDropped = false;
+            hasHeldSample = false;
+            lastPickupTime = Time.unscaledTime;
+            ResetTouch();
+
+            if (phoneRigidbody != null)
+            {
+                phoneRigidbody.linearVelocity = Vector3.zero;
+                phoneRigidbody.angularVelocity = Vector3.zero;
+                phoneRigidbody.isKinematic = true;
+                phoneRigidbody.detectCollisions = false;
+                phoneRigidbody.interpolation = RigidbodyInterpolation.None;
+            }
+            SetPhoneCollidersEnabled(false);
+
+            if (useLeftHand != left)
+            {
+                Module handSetting = Manager.GetIndex("Phone Hand");
+                if (handSetting != null)
+                {
+                    string target = HandNames[Mathf.Clamp(left ? 1 : 0, 0, HandNames.Length - 1)];
+                    handSetting.value = target;
+                    try { handSetting.onValueChanged?.Invoke(); }
+                    catch (Exception exception) { Logs.Debug(exception); }
+                    if (!handSetting.excludeFromSave)
+                        Preferences.SaveButton(handSetting);
+                }
+                useLeftHand = left;
+            }
+
+            Transform anchor = GetPhoneAnchor(References.LocalRig, useLeftHand);
+            if (anchor != null)
+            {
+                sceneRoot.transform.SetParent(anchor, false);
+                UpdateTransform();
+            }
+
+            lastShownFeed = null;
+            if (!silent)
+                UpdatePhoneTextContent();
+            return true;
+        }
+
+        private static void UpdateDroppedPhone()
+        {
+            if (sceneRoot == null)
+                return;
+
+            Vector3 position = sceneRoot.transform.position;
+            if (!IsFinite(position) || position.y < -40f)
+            {
+                RecoverDroppedPhone();
+                return;
+            }
+
+            Transform reference = References.MainCamera != null ? References.MainCamera.transform : References.LocalRig != null ? References.LocalRig.transform : null;
+            if (reference != null && Vector3.Distance(position, reference.position) > 160f)
+                RecoverDroppedPhone();
+        }
+
+        private static void RecoverDroppedPhone()
+        {
+            if (!PickUpPhoneInternal(useLeftHand, false))
+                return;
+
+            lastLeftGrab = Controllers.leftGrab;
+            lastRightGrab = Controllers.rightGrab;
+            Notifications.SendFormat("cyan", "PHONE", "Phone recovered.");
+        }
+
+        private static void TryPickupFromGrips(bool leftGrab, bool rightGrab)
+        {
+            if (Time.unscaledTime - lastDropTime < PhoneGripCooldown)
+                return;
+
+            bool leftPressed = leftGrab && !lastLeftGrab;
+            bool rightPressed = rightGrab && !lastRightGrab;
+            if (!leftPressed && !rightPressed)
+                return;
+
+            Vector3 phonePosition = sceneRoot != null ? sceneRoot.transform.position : Vector3.zero;
+            bool pickupLeft = leftPressed && IsHandNearPhone(true, phonePosition);
+            bool pickupRight = rightPressed && IsHandNearPhone(false, phonePosition);
+            if (!pickupLeft && !pickupRight)
+                return;
+
+            bool left = pickupLeft;
+            if (!PickUpPhoneInternal(left, false))
+                return;
+
+            lastLeftGrab = leftGrab;
+            lastRightGrab = rightGrab;
+            TryGripHaptic(left, 0.55f);
+            Notifications.SendFormat("green", "PHONE", "Phone picked up.");
+        }
+
+        private static bool IsHandNearPhone(bool left, Vector3 phonePosition)
+        {
+            Transform anchor = GetPhoneAnchor(References.LocalRig, left);
+            if (anchor != null && Vector3.Distance(anchor.position, phonePosition) <= PhonePickupRadius)
+                return true;
+
+            Transform hand = left ? References.LeftHand : References.RightHand;
+            return hand != null && Vector3.Distance(hand.position, phonePosition) <= PhonePickupRadius;
+        }
+
+        private static void UpdateHeldSample()
+        {
+            if (sceneRoot == null || phoneDropped)
+                return;
+
+            float now = Time.unscaledTime;
+            Vector3 position = sceneRoot.transform.position;
+            Quaternion rotation = sceneRoot.transform.rotation;
+            if (!hasHeldSample)
+            {
+                hasHeldSample = true;
+                heldSamplePosition = position;
+                heldSampleRotation = rotation;
+                heldSampleTime = now;
+                heldSampleLinearVelocity = Vector3.zero;
+                heldSampleAngularVelocity = Vector3.zero;
+                return;
+            }
+
+            float dt = now - heldSampleTime;
+            if (dt < 0.0005f)
+                return;
+
+            if (dt > 0.12f)
+            {
+                // Ignore hitches or teleports so stale motion is not thrown into the physics step.
+                heldSamplePosition = position;
+                heldSampleRotation = rotation;
+                heldSampleTime = now;
+                heldSampleLinearVelocity = Vector3.zero;
+                heldSampleAngularVelocity = Vector3.zero;
+                return;
+            }
+
+            Vector3 linear = (position - heldSamplePosition) / dt;
+            if (IsFinite(linear))
+                heldSampleLinearVelocity = Vector3.Lerp(heldSampleLinearVelocity, Vector3.ClampMagnitude(linear, PhoneMaxThrowSpeed), 0.55f);
+
+            float angle = Quaternion.Angle(heldSampleRotation, rotation);
+            if (angle > 0.01f)
+            {
+                Quaternion delta = rotation * Quaternion.Inverse(heldSampleRotation);
+                delta.ToAngleAxis(out float axisAngle, out Vector3 axis);
+                if (axisAngle > 180f)
+                    axisAngle -= 360f;
+                Vector3 angular = axis * (axisAngle * Mathf.Deg2Rad / dt);
+                if (IsFinite(angular))
+                    heldSampleAngularVelocity = Vector3.Lerp(heldSampleAngularVelocity, Vector3.ClampMagnitude(angular, PhoneMaxSpinSpeed), 0.55f);
+            }
+
+            heldSamplePosition = position;
+            heldSampleRotation = rotation;
+            heldSampleTime = now;
+        }
+
+        private static Vector3 GetHandLinearVelocity(bool left, Vector3 fallback)
+        {
+            Vector3 result = fallback;
+            try
+            {
+                var player = References.Player;
+                if (player != null)
+                {
+                    var hand = left ? player.LeftHand : player.RightHand;
+                    if (hand.velocityTracker != null)
+                    {
+                        Vector3 tracked = hand.velocityTracker.GetAverageVelocity(true, 0f);
+                        if (IsFinite(tracked) && tracked.sqrMagnitude > 0.01f)
+                            result = tracked;
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                Logs.Debug(exception);
+            }
+
+            if (!IsFinite(result))
+                result = Vector3.zero;
+            return Vector3.ClampMagnitude(result, PhoneMaxThrowSpeed);
+        }
+
+        private static Vector3 GetHandAngularVelocity(bool left, Vector3 fallback)
+        {
+            Vector3 result = fallback;
+            try
+            {
+                Transform handTransform = left ? References.LeftHand : References.RightHand;
+                if (handTransform != null)
+                {
+                    GorillaVelocityEstimator estimator = handTransform.GetComponentInParent<GorillaVelocityEstimator>();
+                    if (estimator == null)
+                        estimator = handTransform.GetComponentInChildren<GorillaVelocityEstimator>();
+
+                    if (estimator != null)
+                    {
+                        Vector3 tracked = estimator.angularVelocity;
+                        if (IsFinite(tracked) && tracked.sqrMagnitude > 0.01f)
+                            result = tracked;
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                Logs.Debug(exception);
+            }
+
+            if (!IsFinite(result))
+                result = Vector3.zero;
+            return Vector3.ClampMagnitude(result, PhoneMaxSpinSpeed);
+        }
+
+        private static bool IsFinite(Vector3 value)
+        {
+            return !float.IsNaN(value.x) && !float.IsNaN(value.y) && !float.IsNaN(value.z)
+                && !float.IsInfinity(value.x) && !float.IsInfinity(value.y) && !float.IsInfinity(value.z);
+        }
+
+        private static void TryGripHaptic(bool leftHand, float strength)
+        {
+            try
+            {
+                if (References.Tagger != null)
+                    References.Tagger.StartVibration(leftHand, References.Tagger.tagHapticStrength * strength, 0.05f);
+            }
+            catch (Exception exception)
+            {
+                Logs.Debug(exception);
+            }
         }
 
         private static Transform FindPalmTransform(Transform source, bool leftHand)
@@ -1834,12 +2488,14 @@ namespace Vorx.Modules.Categories
             return null;
         }
 
-        private static Transform GetPhoneAnchor(VRRig rig)
+        private static Transform GetPhoneAnchor(VRRig rig) =>
+            GetPhoneAnchor(rig, useLeftHand);
+
+        private static Transform GetPhoneAnchor(VRRig rig, bool left)
         {
             if (rig == null)
                 return null;
 
-            bool left = useLeftHand;
             Transform hand = left ? rig.leftHandTransform : rig.rightHandTransform;
             if (hand == null)
                 hand = rig.transform.Find(left ? "rig/hand.L" : "rig/hand.R");
@@ -1873,7 +2529,7 @@ namespace Vorx.Modules.Categories
 
         private static void UpdateTransform()
         {
-            if (sceneRoot == null)
+            if (sceneRoot == null || phoneDropped)
                 return;
 
             Camera camera = References.MainCamera;
@@ -1892,6 +2548,7 @@ namespace Vorx.Modules.Categories
             if (sceneRoot.transform.parent != anchor)
             {
                 sceneRoot.transform.SetParent(anchor, false);
+                hasHeldSample = false;
                 ResetTouch();
             }
 
@@ -2097,6 +2754,58 @@ namespace Vorx.Modules.Categories
             }
         }
 
+        private static void UpdateProgressBar()
+        {
+            if (progressFill == null)
+                return;
+
+            float progress = 0f;
+            bool visible = false;
+            if (isVideoPrepared && currentVideo != null && videoPlayer != null)
+            {
+                try
+                {
+                    double duration = 0.0;
+                    if (videoPlayer.frameRate > 0.001f && videoPlayer.frameCount > 0)
+                        duration = videoPlayer.frameCount / (double)videoPlayer.frameRate;
+                    if (duration > 0.001)
+                    {
+                        double time = videoPlayer.time;
+                        if (!double.IsNaN(time) && !double.IsInfinity(time))
+                        {
+                            progress = Mathf.Clamp01((float)(time / duration));
+                            visible = true;
+                        }
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Logs.Debug(exception);
+                }
+            }
+
+            if (progressFill.gameObject.activeSelf != visible)
+                progressFill.gameObject.SetActive(visible);
+            if (!visible)
+                return;
+
+            float width = Mathf.Max(0.0005f, ProgressBarWidth * progress);
+            Vector3 scale = progressFill.localScale;
+            if (Mathf.Abs(scale.x - width) > 0.00005f)
+            {
+                scale.x = width;
+                progressFill.localScale = scale;
+            }
+
+            Vector3 position = progressFill.localPosition;
+            float targetX = -ProgressBarWidth * 0.5f + width * 0.5f;
+            if (Mathf.Abs(position.x - targetX) > 0.00005f)
+            {
+                position.x = targetX;
+                progressFill.localPosition = position;
+            }
+        }
+
         private static void UpdateFontsIfNeeded()
         {
             TMP_FontAsset font = activeFont != null ? activeFont : LiberationSans;
@@ -2108,6 +2817,7 @@ namespace Vorx.Modules.Categories
             appliedFontStyle = style;
             ApplyPhoneFont(statusText, font, style);
             ApplyPhoneFont(descText, font, style);
+            ApplyPhoneFont(feedText, font, style);
         }
 
         private static void ApplyPhoneFont(TextMeshPro text, TMP_FontAsset font, FontStyles style)
@@ -2149,6 +2859,29 @@ namespace Vorx.Modules.Categories
                 bool visible = shown.Length > 0;
                 if (descText.gameObject.activeSelf != visible)
                     descText.gameObject.SetActive(visible);
+            }
+
+            if (feedText != null)
+            {
+                string shown = "";
+                if (active)
+                {
+                    string feedName = FeedNames[Mathf.Clamp(feedIndex, 0, FeedNames.Length - 1)].ToUpperInvariant();
+                    shown = feed.Count > 0 && currentIndex >= 0
+                        ? $"{feedName}  {currentIndex + 1}/{feed.Count}"
+                        : feedName;
+                    if (phoneDropped)
+                        shown += "  DROPPED";
+                }
+
+                if (lastShownFeed != shown)
+                {
+                    lastShownFeed = shown;
+                    feedText.SafeSetText(shown);
+                }
+                bool visible = shown.Length > 0;
+                if (feedText.gameObject.activeSelf != visible)
+                    feedText.gameObject.SetActive(visible);
             }
         }
 

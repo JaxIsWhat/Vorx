@@ -1523,7 +1523,7 @@ namespace Vorx.Modules.Categories
             "Bind your favorite mods with the left grab button in the menu.",
             "Use the Phone Mods category to doomscroll TikToks in-game.",
             "Lyrics Settings lets you change the lyric font, outline, and timing.",
-            "Phone Settings lets you switch hands, change feed, and adjust volume.",
+            "Phone Settings lets you switch hands, change feed, volume, and grip drop.",
             "Use Copy All Enabled Mod Names to share your setup with friends.",
             "You can add mods to Quick Actions with the left trigger in the menu.",
             "Open Custom TikTok Link to play a specific video on the phone.",
