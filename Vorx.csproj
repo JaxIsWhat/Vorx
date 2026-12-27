@@ -34,13 +34,11 @@
     <Compile Remove="Bridges/**" />
     <None Remove="*/LICENSE" />
     <None Remove="Resources/Client/*" />
-    <None Remove="Resources/Gore/*" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="*/LICENSE" />
     <EmbeddedResource Include="Resources/Client/*" />
-    <EmbeddedResource Include="Resources/Gore/*" />
     <EmbeddedResource Include="Resources/Server/Audio/Mods/Fun/Soundboard/Sounds/carol.ogg" />
   </ItemGroup>
 

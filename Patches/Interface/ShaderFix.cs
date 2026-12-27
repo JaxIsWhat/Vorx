@@ -50,7 +50,7 @@ namespace Vorx.Patches.Interface
             else
                 __result.GetComponent<Renderer>().material.shader = GameObj.FindShader(shinyMenu ? "Universal Render Pipeline/Lit" : "GorillaTag/UberShader");
 
-            __result.GetComponent<Renderer>().material.color = backgroundColor.GetColor(0);
+            __result.GetComponent<Renderer>().material.color = menuBackgroundColor.GetColor(0);
         }
     }
 }

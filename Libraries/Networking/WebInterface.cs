@@ -417,7 +417,7 @@ namespace Vorx.Libraries.Networking
                 theme = new
                 {
                     retro,
-                    background = Hex(backgroundColor.GetCurrentColor()),
+                    background = Hex(menuBackgroundColor.GetCurrentColor()),
                     menu = Hex(menuBackgroundColor.GetCurrentColor()),
                     button = Hex(buttonColors[0].GetCurrentColor()),
                     buttonOn = Hex(buttonColors[1].GetCurrentColor()),

@@ -371,7 +371,7 @@ namespace Vorx.Frontend
             if (debugUI != null && debugUI.activeSelf)
             {
                 Image debugImage = debugUI.GetComponent<Image>();
-                if (debugImage != null) debugImage.color = backgroundColor.GetCurrentColor();
+                if (debugImage != null) debugImage.color = menuBackgroundColor.GetCurrentColor();
 
                 List<TextMeshProUGUI> debugTextObjects = new List<TextMeshProUGUI>
                 {

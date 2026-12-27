@@ -1527,7 +1527,6 @@ namespace Vorx.Modules.Categories
             "Use Copy All Enabled Mod Names to share your setup with friends.",
             "You can add mods to Quick Actions with the left trigger in the menu.",
             "Open Custom TikTok Link to play a specific video on the phone.",
-            "Gore Mods lets you spawn client-side ragdolls and rip them apart with gore weapons.",
             "You can adjust menu scale and font from the Menu Settings.",
             "Use the HUD overlays to keep an eye on FPS, ping, and stats."
         };

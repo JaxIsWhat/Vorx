@@ -178,7 +178,7 @@ namespace Vorx.Libraries.Interface
         private static void UpdateHeaderTexture()
         {
             for (int i = 0; i < 32; i++)
-                HeaderTexture.SetPixel(i, 0, backgroundColor.GetCurrentColor(i / 31f));
+                HeaderTexture.SetPixel(i, 0, menuBackgroundColor.GetCurrentColor(i / 31f));
 
             HeaderTexture.Apply();
         }

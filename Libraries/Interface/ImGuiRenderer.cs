@@ -301,6 +301,7 @@ namespace Vorx.Libraries.Interface
         private static void ApplyTheme()
         {
             Color background = backgroundColor.GetCurrentColor();
+            Color menuBackground = menuBackgroundColor.GetCurrentColor();
             Color off = buttonColors[0].GetCurrentColor();
             Color on = buttonColors[1].GetCurrentColor();
             Color text = textColors[0].GetCurrentColor();
@@ -322,13 +323,13 @@ namespace Vorx.Libraries.Interface
 
             style.Colors[(int)ImGuiCol.Text] = ToVec(text);
             style.Colors[(int)ImGuiCol.TextDisabled] = ToVec(text * 0.6f);
-            style.Colors[(int)ImGuiCol.WindowBg] = ToVec(Darken(background, 0.25f), 0.96f);
-            style.Colors[(int)ImGuiCol.ChildBg] = ToVec(Darken(background, 0.18f), 0.6f);
-            style.Colors[(int)ImGuiCol.PopupBg] = ToVec(Darken(background, 0.2f), 0.96f);
+            style.Colors[(int)ImGuiCol.WindowBg] = ToVec(Darken(menuBackground, 0.25f), 0.96f);
+            style.Colors[(int)ImGuiCol.ChildBg] = ToVec(Darken(menuBackground, 0.18f), 0.6f);
+            style.Colors[(int)ImGuiCol.PopupBg] = ToVec(Darken(menuBackground, 0.2f), 0.96f);
             style.Colors[(int)ImGuiCol.Border] = ToVec(background);
-            style.Colors[(int)ImGuiCol.TitleBg] = ToVec(Darken(background, 0.6f));
-            style.Colors[(int)ImGuiCol.TitleBgActive] = ToVec(background);
-            style.Colors[(int)ImGuiCol.TitleBgCollapsed] = ToVec(Darken(background, 0.4f));
+            style.Colors[(int)ImGuiCol.TitleBg] = ToVec(Darken(menuBackground, 0.6f));
+            style.Colors[(int)ImGuiCol.TitleBgActive] = ToVec(menuBackground);
+            style.Colors[(int)ImGuiCol.TitleBgCollapsed] = ToVec(Darken(menuBackground, 0.4f));
             style.Colors[(int)ImGuiCol.FrameBg] = ToVec(Darken(off, 0.55f));
             style.Colors[(int)ImGuiCol.FrameBgHovered] = ToVec(Darken(off, 0.8f));
             style.Colors[(int)ImGuiCol.FrameBgActive] = ToVec(off);
@@ -340,7 +341,7 @@ namespace Vorx.Libraries.Interface
             style.Colors[(int)ImGuiCol.HeaderHovered] = ToVec(Darken(on, 0.8f));
             style.Colors[(int)ImGuiCol.HeaderActive] = ToVec(on);
             style.Colors[(int)ImGuiCol.Separator] = ToVec(background);
-            style.Colors[(int)ImGuiCol.ScrollbarBg] = ToVec(Darken(background, 0.2f));
+            style.Colors[(int)ImGuiCol.ScrollbarBg] = ToVec(Darken(menuBackground, 0.2f));
             style.Colors[(int)ImGuiCol.ScrollbarGrab] = ToVec(off);
             style.Colors[(int)ImGuiCol.ScrollbarGrabHovered] = ToVec(Darken(on, 0.8f));
             style.Colors[(int)ImGuiCol.ScrollbarGrabActive] = ToVec(on);

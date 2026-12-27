@@ -42,37 +42,37 @@ namespace Vorx.Frontend
 
         public static ExtGradient backgroundColor = new ExtGradient
         {
-            colors = ExtGradient.GetSimpleGradient(new Color32(255, 255, 255, 255), new Color32(242, 242, 242, 255))
+            colors = ExtGradient.GetSimpleGradient(new Color32(255, 214, 150, 255), new Color32(255, 154, 62, 255))
         };
 
         public static ExtGradient menuBackgroundColor = new ExtGradient
         {
-            colors = ExtGradient.GetSimpleGradient(new Color32(255, 255, 255, 255), new Color32(248, 248, 248, 255))
+            colors = ExtGradient.GetSimpleGradient(new Color32(14, 19, 28, 255), new Color32(24, 32, 46, 255))
         };
 
         public static ExtGradient[] buttonColors = {
             new ExtGradient
             {
-                colors = ExtGradient.GetSolidGradient(new Color32(0, 122, 255, 255))
+                colors = ExtGradient.GetSimpleGradient(new Color32(38, 48, 67, 255), new Color32(52, 65, 88, 255))
             },
             new ExtGradient
             {
-                colors = ExtGradient.GetSolidGradient(new Color32(0, 102, 220, 255))
+                colors = ExtGradient.GetSimpleGradient(new Color32(142, 56, 14, 255), new Color32(180, 80, 20, 255))
             }
         };
 
         public static ExtGradient[] textColors = {
             new ExtGradient
             {
-                colors = ExtGradient.GetSolidGradient(new Color32(33, 33, 33, 255))
+                colors = ExtGradient.GetSolidGradient(new Color32(255, 241, 222, 255))
             },
             new ExtGradient
             {
-                colors = ExtGradient.GetSolidGradient(new Color32(85, 85, 85, 255))
+                colors = ExtGradient.GetSolidGradient(new Color32(231, 226, 218, 255))
             },
             new ExtGradient
             {
-                colors = ExtGradient.GetSolidGradient(new Color32(117, 117, 117, 255))
+                colors = ExtGradient.GetSolidGradient(new Color32(255, 248, 236, 255))
             }
         };
 
@@ -139,7 +139,7 @@ namespace Vorx.Frontend
         public static bool smallCapsText;
         public static bool innerOutline;
         public static bool smoothLines;
-        public static bool roundMenu;
+        public static bool roundMenu = true;
         public static int menuShape;
         public static bool noPageNumber;
         public static bool disablePageButtons;
@@ -164,9 +164,9 @@ namespace Vorx.Frontend
         public static float menuThickness = 1f;
         public static float menuWidth = 1f;
         public static float menuHeight = 1f;
-        public static float roundingAmount = 8f;  // More rounded corners for Apple-style
-        public static float menuOutlineAmount = 0f;  // Remove outlines for cleaner look
-        public static float textOutlineAmount = 0f;  // Remove text outlines
+        public static float roundingAmount = 1f;  // Matches the 1.0x default of Change Rounding Amount
+        public static float menuOutlineAmount = 1f;  // Matches the 1.0x default of Change Menu Outline Amount
+        public static float textOutlineAmount = 1f;  // Matches the 1.0x default of Change Text Outline Amount
         public static bool customMenuBackground;
         public static bool menuTrail;
         public static bool adaptiveButtons = true;
@@ -176,8 +176,8 @@ namespace Vorx.Frontend
         public static int notificationScale = 30;
         public static int overlayScale = 30;
         public static int arraylistScale = 20;
-        public static bool dynamicGradients;
-        public static bool horizontalGradients;
+        public static bool dynamicGradients = true;
+        public static bool horizontalGradients = true;
         public static bool scrollingGradients;
         public static bool loopGradients;
         public static bool particleSpawnEffect;

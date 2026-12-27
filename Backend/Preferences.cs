@@ -575,6 +575,17 @@ namespace Vorx.Backend
                 }
                 catch (Exception e) { Logs.Log("Error restoring misc settings: " + e.Message); }
 
+                try
+                {
+                    if ((data.buttons == null || !data.buttons.ContainsKey("Change Menu Theme"))
+                        && data.misc != null
+                        && data.misc.TryGetValue("themeType", out object savedTheme))
+                        themeType = Mathf.Clamp(SafeInt(savedTheme, themeType), 0, Modules.Categories.Settings.ThemeCount - 1);
+
+                    Modules.Categories.Settings.ApplyMenuTheme(themeType);
+                }
+                catch (Exception e) { Logs.Log("Error applying menu theme: " + e.Message); }
+
                 try { Modules.Categories.Settings.ApplyMenuTemplate(Modules.Categories.Settings.menuTemplateIndex); }
                 catch (Exception e) { Logs.Log("Error applying menu template: " + e.Message); }
 

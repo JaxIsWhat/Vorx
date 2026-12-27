@@ -170,32 +170,36 @@ namespace Vorx.Modules.Categories
                 Name = "Vorx",
                 Background = () => new ExtGradient
                 {
-                    colors = ExtGradient.GetSimpleGradient(new Color32(255, 128, 0, 128), new Color32(255, 102, 0, 128))
+                    colors = ExtGradient.GetSimpleGradient(new Color32(255, 214, 150, 255), new Color32(255, 154, 62, 255))
+                },
+                MenuBackground = () => new ExtGradient
+                {
+                    colors = ExtGradient.GetSimpleGradient(new Color32(14, 19, 28, 255), new Color32(24, 32, 46, 255))
                 },
                 ButtonColors = () => new[]
                 {
                     new ExtGradient
                     {
-                        colors = ExtGradient.GetSolidGradient(new Color32(170, 85, 0, 255))
+                        colors = ExtGradient.GetSimpleGradient(new Color32(38, 48, 67, 255), new Color32(52, 65, 88, 255))
                     },
                     new ExtGradient
                     {
-                        colors = ExtGradient.GetSolidGradient(new Color32(85, 42, 0, 255))
+                        colors = ExtGradient.GetSimpleGradient(new Color32(142, 56, 14, 255), new Color32(180, 80, 20, 255))
                     }
                 },
                 TextColors = () => new[]
                 {
                     new ExtGradient
                     {
-                        colors = ExtGradient.GetSolidGradient(new Color32(255, 190, 125, 255))
+                        colors = ExtGradient.GetSolidGradient(new Color32(255, 241, 222, 255))
                     },
                     new ExtGradient
                     {
-                        colors = ExtGradient.GetSolidGradient(new Color32(255, 190, 125, 255))
+                        colors = ExtGradient.GetSolidGradient(new Color32(231, 226, 218, 255))
                     },
                     new ExtGradient
                     {
-                        colors = ExtGradient.GetSolidGradient(new Color32(255, 190, 125, 255))
+                        colors = ExtGradient.GetSolidGradient(new Color32(255, 248, 236, 255))
                     }
                 }
             },
@@ -4298,7 +4302,7 @@ exit 0";
         {
             switch (template)
             {
-                case "Vorx": return new (string, object)[] { ("Change Menu Theme", "Tenacity"), ("Round Menu", true), ("Outline Menu", true), ("Outline Text", true), ("Inner Outline Menu", true), ("Dynamic Gradients", true), ("Horizontal Gradients", true), ("Change Page Type", 7), ("Change Page Size", 10), ("Change Menu Thickness", 5), ("Change Rounding Amount", 5), ("Change Font Style Type", 3) };
+                case "Vorx": return new (string, object)[] { ("Change Menu Theme", "Vorx"), ("Round Menu", true), ("Outline Menu", true), ("Outline Text", true), ("Inner Outline Menu", true), ("Dynamic Gradients", true), ("Horizontal Gradients", true), ("Change Page Type", 7), ("Change Arrow Type", 5), ("Change Page Size", 8), ("Change Menu Thickness", 7), ("Change Rounding Amount", 8), ("Change Text Outline Amount", 5), ("Change Font Style Type", 1), ("@TitleGradient", "ffe7bd,ff9f43,ff7a1a"), ("@OutlineBackground", "e58a36"), ("@OutlineButtons", "46536b") };
                 case "Genesis": return new (string, object)[] { ("Change Menu Theme", "Genesis"), ("Change Page Type", 10), ("@Quirks", 19), ("@Name", "ShibaGT Genesis v{v}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
                 case "Rexon": return new (string, object)[] { ("Change Menu Theme", "Rexon"), ("Change Page Type", 7), ("Change Page Size", 7), ("Change Arrow Type", 11), ("@PageColor", "9a30e0"), ("@Name", "Rexon Free [P{p}]"), ("Change Font Type", 1), ("Change Font Style Type", 1) };
                 case "Gold": return new (string, object)[] { ("Change Menu Theme", "Classic ShibaGT Gold"), ("Lock Button Size", true), ("Change Page Type", 2), ("Change Page Size", 6), ("Disable FPS Counter", true), ("@Quirks", 4), ("@Name", "ShibaGT Gold - Page {p1} - Fps {fps}"), ("Change Font Type", 1), ("Change Font Style Type", 0) };
@@ -4777,6 +4781,7 @@ exit 0";
         public static void ApplyTheme(Preferences.CustomThemeData theme)
         {
             ApplyGradientPoints(backgroundColor, theme.Background);
+            ApplyGradientPoints(menuBackgroundColor, theme.Background);
             ApplyGradientPoints(buttonColors[0], theme.ButtonDisabled);
             ApplyGradientPoints(buttonColors[1], theme.ButtonEnabled);
 
@@ -4806,7 +4811,7 @@ exit 0";
 
         public static Preferences.CustomThemeData ExportCustomTheme() => new Preferences.CustomThemeData
         {
-            background = backgroundColor.colors.Select(c => new Preferences.RgbColor(c.color)).ToArray(),
+            background = menuBackgroundColor.colors.Select(c => new Preferences.RgbColor(c.color)).ToArray(),
             buttonDisabled = buttonColors[0].colors.Select(c => new Preferences.RgbColor(c.color)).ToArray(),
             buttonEnabled = buttonColors[1].colors.Select(c => new Preferences.RgbColor(c.color)).ToArray(),
             textTitle = new Preferences.RgbColor(textColors[0].GetColor(0)),
@@ -4814,13 +4819,23 @@ exit 0";
             textEnabled = new Preferences.RgbColor(textColors[2].GetColor(0)),
         };
 
-        public static void WriteCustomTheme() =>
+        public static void WriteCustomTheme()
+        {
+            if (backgroundColor?.colors != null)
+                menuBackgroundColor.colors = backgroundColor.colors.Select(c => new GradientColorKey(c.color, c.time)).ToArray();
+
             Preferences.SaveCustomTheme(ExportCustomTheme());
+        }
 
         public static void CustomMenuTheme()
         {
             if (Preferences.GetCustomTheme() == null)
+            {
+                if (menuBackgroundColor?.colors != null)
+                    backgroundColor.colors = menuBackgroundColor.colors.Select(c => new GradientColorKey(c.color, c.time)).ToArray();
+
                 WriteCustomTheme();
+            }
 
             ReadCustomTheme();
         }
@@ -5694,7 +5709,7 @@ exit 0";
             }
 
             Transform canvasTransform = canvas.gameObject.transform;
-            canvasTransform.Find("Main").AddComponent<UIColors>().colors = backgroundColor;
+            canvasTransform.Find("Main").AddComponent<UIColors>().colors = menuBackgroundColor;
 
             ExtGradient sidebarColor = buttonColors[1].Clone();
             for (int i = 0; i < sidebarColor.colors.Length; i++)
@@ -5874,7 +5889,7 @@ exit 0";
                 GameObject button = Object.Instantiate(buttonTemplate, parent, false);
                 button.SetActive(true);
 
-                ExtGradient buttonBackgroundColor = backgroundColor.Clone();
+                ExtGradient buttonBackgroundColor = menuBackgroundColor.Clone();
                 for (int i = 0; i < buttonBackgroundColor.colors.Length; i++)
                 {
                     GradientColorKey colorKey = buttonBackgroundColor.colors[i];
@@ -6062,7 +6077,7 @@ exit 0";
                     text.Chams();
             }
 
-            ExtGradient buttonBackgroundColor = backgroundColor.Clone();
+            ExtGradient buttonBackgroundColor = menuBackgroundColor.Clone();
             for (int i = 0; i < buttonBackgroundColor.colors.Length; i++)
             {
                 GradientColorKey colorKey = buttonBackgroundColor.colors[i];

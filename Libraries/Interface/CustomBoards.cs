@@ -521,7 +521,7 @@ namespace Vorx.Libraries.Interface
             {
                 do
                 {
-                BoardMaterial.color = CustomBoardsEnabled ? backgroundColor.GetCurrentColor() : (Color)new Color32(0, 59, 4, 255);
+                BoardMaterial.color = CustomBoardsEnabled ? menuBackgroundColor.GetCurrentColor() : (Color)new Color32(0, 59, 4, 255);
 
                 if (motdTitle == null)
                 {
